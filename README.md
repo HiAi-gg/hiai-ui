@@ -5,6 +5,17 @@
 ![license](https://img.shields.io/github/license/HiAi-gg/hiai-ui)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
+## Upgrading from 0.1.3
+
+Import editor components and helpers from `@hiai-gg/hiai-ui/editor`. The main entry can now load during server rendering without importing Tiptap. If your application uses an npm alias, keep the same alias and append `/editor`.
+
+```ts
+import { HiAiEditor, type EditorOutput } from '@hiai-gg/hiai-ui/editor';
+import { hiaiUi } from '@hiai-gg/hiai-ui/vite';
+```
+
+In Vite, add `hiaiUi()` before `sveltekit()` in the plugins array for editor consumers.
+
 ## Why @hiai-gg/hiai-ui
 
 - One source of truth for design tokens across the HiAi ecosystem
@@ -15,7 +26,7 @@
 
 The canonical UI package for the HiAi ecosystem. Design reference — **hiai-docs
 (oklch, shadcn-svelte new-york / slate). Consumers import **compiled `dist/`**
-(`svelte-package`). Install from npm (`@hiai-gg/hiai-ui@0.1.3`), `file:`, or
+(`svelte-package`). Install from npm (`@hiai-gg/hiai-ui@0.2.0`), `file:`, or
 `github:HiAi-gg/hiai-ui#…`. Do not mix with `@webs/ui`.
 
 > See the project documentation for more details.
@@ -34,10 +45,10 @@ Primitives are deep-path only (not in main barrel) to avoid pulling
 
 ## How to connect (contract — enforced by every hiai project)
 
-1. Add dependency (npm 0.1.3, `file:../hiai-ui`, or `github:HiAi-gg/hiai-ui#main` — `workspace:*` only inside a real workspace):
+1. Add dependency (npm 0.2.0, `file:../hiai-ui`, or `github:HiAi-gg/hiai-ui#<full-commit-sha>` — `workspace:*` only inside a real workspace):
    ```jsonc
    // package.json
-   "dependencies": { "@hiai-gg/hiai-ui": "0.1.3" }
+   "dependencies": { "@hiai-gg/hiai-ui": "0.2.0" }
    ```
 2. Import tokens in root `app.css` (after Tailwind). **Do not** load Inter from this package — consumers self-host `@fontsource-variable/inter` (or equivalent):
    ```css
