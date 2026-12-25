@@ -1,10 +1,17 @@
-<script>
-  import '../app.css';
-  let { children } = $props();
+<script lang="ts">
+	import '../app.css';
+	import type { Snippet } from 'svelte';
+	import { ThemeProvider } from '../theme/index.js';
+
+	let { children }: { children?: Snippet } = $props();
 </script>
 
-<svelte:head>
-  <title>hiai-ui Demo</title>
-</svelte:head>
-
-{@render children()}
+<ThemeProvider
+	defaultMode="light"
+	defaultStyle="hiai"
+	defaultPalette="mint-canon"
+	defaultFont="hiai"
+	loadGoogleFonts={true}
+>
+	{@render children?.()}
+</ThemeProvider>

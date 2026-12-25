@@ -1,0 +1,58 @@
+/* @hiai-gg/hiai-ui — EN + PT (latin-ext) + RU (cyrillic) Font Presets
+ * Pair with <FontHead preset="..." /> or self-hosted @fontsource-variable packages.
+ */
+
+:root,
+[data-font="hiai"] {
+	--font-heading: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="modern"] {
+	--font-heading: "Onest", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter", "Onest", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="jakarta"] {
+	--font-heading: "Plus Jakarta Sans", "Onest", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="tech"] {
+	--font-heading: "Syne", "Unbounded", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="broadcast"] {
+	--font-heading: "Space Grotesk", "Unbounded", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="editorial"] {
+	--font-heading: "Newsreader", "Lora", ui-serif, Georgia, serif;
+	--font-body: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="storybook"] {
+	--font-heading: "Fraunces", "Cormorant Garamond", ui-serif, Georgia, serif;
+	--font-body: "Nunito Sans", "Nunito", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="travel"] {
+	--font-heading: "Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="friendly"] {
+	--font-heading: "Rubik", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

@@ -1,0 +1,35 @@
+/* @hiai-gg/hiai-ui — Style: material (Material 3 / Tonal elevation) */
+[data-style="material"] {
+	--radius: 1rem;
+	--radius-control: 9999px;
+	--radius-card: 1.25rem;
+	--radius-panel: 1.75rem;
+	--border-width: 1px;
+	--surface-bg: var(--surface-container-low);
+	--surface-elevated: var(--surface-container-high);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: transparent;
+	--surface-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.06);
+	--surface-shadow-lg: 0 6px 20px -4px rgb(0 0 0 / 0.14), 0 2px 6px 0 rgb(0 0 0 / 0.08);
+	--surface-highlight: 0 0 #0000;
+	--dock-radius: 0px;
+	--dock-margin: 0px;
+}
+
+.dark[data-style="material"],
+[data-mode="dark"][data-style="material"] {
+	--surface-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.35);
+	--surface-shadow-lg: 0 8px 24px -4px rgb(0 0 0 / 0.55);
+}
+
+[data-style="material"] [data-slot="button"] {
+	border-radius: 9999px;
+}
+
+[data-style="material"] [data-slot="card"] {
+	background-color: var(--surface-bg);
+	border-color: transparent;
+	border-radius: var(--radius-card);
+	box-shadow: var(--surface-shadow);
+}

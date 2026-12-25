@@ -1,0 +1,40 @@
+/* @hiai-gg/hiai-ui — Style: glass (Frosted / Liquid Glass) */
+[data-style="glass"] {
+	--radius: 0.875rem;
+	--radius-control: 0.75rem;
+	--radius-card: 1.125rem;
+	--radius-panel: 1.5rem;
+	--border-width: 1px;
+	--surface-bg: color-mix(in oklch, var(--card) 68%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 78%, transparent);
+	--surface-blur: 18px;
+	--surface-saturate: 165%;
+	--surface-border: color-mix(in oklch, var(--foreground) 12%, transparent);
+	--surface-shadow: 0 8px 30px -12px rgb(0 0 0 / 0.18);
+	--surface-shadow-lg: 0 20px 50px -16px rgb(0 0 0 / 0.28);
+	--surface-highlight: inset 0 1px 0 color-mix(in oklch, #ffffff 42%, transparent);
+	--dock-radius: 9999px;
+	--dock-margin: 0.75rem;
+}
+
+.dark[data-style="glass"],
+[data-mode="dark"][data-style="glass"] {
+	--surface-bg: color-mix(in oklch, var(--card) 60%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 72%, transparent);
+	--surface-border: color-mix(in oklch, #ffffff 12%, transparent);
+	--surface-shadow: 0 10px 32px -12px rgb(0 0 0 / 0.55);
+	--surface-shadow-lg: 0 24px 60px -16px rgb(0 0 0 / 0.72);
+	--surface-highlight: inset 0 1px 0 color-mix(in oklch, #ffffff 16%, transparent);
+}
+
+[data-style="glass"] [data-slot="card"],
+[data-style="glass"] [data-slot="popover-content"],
+[data-style="glass"] [data-slot="dropdown-menu-content"],
+[data-style="glass"] [data-slot="select-content"],
+[data-style="glass"] [data-slot="dialog-content"] {
+	background-color: var(--surface-bg);
+	border-color: var(--surface-border);
+	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}

@@ -1,0 +1,46 @@
+/* @hiai-gg/hiai-ui — Style: brutal (Neo-Brutalism / high-contrast offset shadow) */
+[data-style="brutal"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+	--border-width: 2px;
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: var(--foreground);
+	--surface-shadow: 4px 4px 0 0 var(--foreground);
+	--surface-shadow-lg: 6px 6px 0 0 var(--foreground);
+	--surface-highlight: 0 0 #0000;
+	--dock-radius: 0px;
+	--dock-margin: 0px;
+}
+
+[data-style="brutal"] [data-slot="card"],
+[data-style="brutal"] [data-slot="popover-content"],
+[data-style="brutal"] [data-slot="dialog-content"],
+[data-style="brutal"] [data-slot="dropdown-menu-content"] {
+	border-width: 2px;
+	border-color: var(--foreground);
+	border-radius: 0px;
+	box-shadow: var(--surface-shadow);
+}
+
+[data-style="brutal"] [data-slot="button"] {
+	border-width: 2px;
+	border-color: var(--foreground);
+	border-radius: 0px;
+	box-shadow: 3px 3px 0 0 var(--foreground);
+	transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+[data-style="brutal"] [data-slot="button"]:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 0 var(--foreground);
+}
+
+[data-style="brutal"] [data-slot="button"]:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 0 var(--foreground);
+}
