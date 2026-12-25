@@ -72,11 +72,13 @@
 	/* Layout & layering tokens */
 	--z-header: 40;
 	--z-bottom-dock: 45;
+	--z-compare: 48;
 	--z-floating: 50;
-	--z-popover: 60;
-	--z-modal: 70;
-	--z-toast: 80;
+	--z-popover: 80;
+	--z-modal: 90;
+	--z-toast: 100;
 	--bottom-nav-offset: 0px;
+	--compare-tray-offset: 0px;
 	--header-height: 3.5rem;
 
 	/* Typography defaults (EN + PT + RU) */

@@ -1,10 +1,21 @@
 <script lang="ts">
-	import { Home, Layers, Sparkles, ShoppingBag, Newspaper, Settings, Compass, Code2 } from 'lucide-svelte';
+	import {
+		Home,
+		Layers,
+		Sparkles,
+		ShoppingBag,
+		Newspaper,
+		Flag as FlagIcon,
+		ArrowLeft,
+		Check,
+	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
 	import { FloatingDock, FloatingContacts, ScrollToTop, CompareTray, type CompareItem } from '../floating/index.js';
 	import { Emoji, BUILTIN_EMOJI_PACKS } from '../emoji/index.js';
 	import { Flag } from '../flags/index.js';
+	import { CANON_LANGUAGES } from '../flags/catalog.js';
+	import { HiAiUiLogo } from '../icons/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
 	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
 	import { ReadingProgress } from '../chrome/index.js';
@@ -21,6 +32,8 @@
 	let activeSection = $state('overview');
 	let drawerOpen = $state(false);
 	let sheetOpen = $state(false);
+	let compareOpen = $state(false);
+	let previewDockOnDesktop = $state(false);
 	let locale = $state<'en' | 'pt' | 'ru'>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
@@ -28,13 +41,192 @@
 	let emojiSize = $state(36);
 	let copiedEmoji = $state<string | null>(null);
 
+	$effect(() => {
+		if (typeof document !== 'undefined') {
+			document.documentElement.lang = locale;
+		}
+	});
+
+	const COPY = {
+		en: {
+			back: 'hiai.gg',
+			title: 'HiAi-UI Design System',
+			subtitle: 'Test 4-axis themes (mode × style × palette × font), EN/PT/RU typography, 4 verified emoji packs, 24 round flags, mobile dock, and floating stack.',
+			openSheet: 'Open BottomSheet',
+			openDrawer: 'Open MobileDrawer',
+			previewDock: 'Preview Bottom Dock',
+			hideDock: 'Hide Desktop Dock',
+			navOverview: 'Overview',
+			navControls: 'Controls',
+			navEmoji: 'Emoji',
+			navFlags: 'Flags',
+			navCommerce: 'Commerce',
+			navEditorial: 'Editorial',
+			controlsTitle: 'Feedback & Controls',
+			editorialTitle: 'Editorial & Citation',
+			emojiTitle: 'Emoji Collections',
+			emojiHint: 'Click any item to copy its component tag. Switching packs also updates the global ThemeProvider emoji set.',
+			size: 'Size',
+			source: 'Source',
+			author: 'Author',
+			license: 'License',
+			flagsTitle: 'Round SVG Flags (24 languages)',
+			flagsHint: 'Unique-ID safe inline SVGs — zero external CDN calls, zero duplicate mask collisions.',
+			commerceTitle: 'Commerce & Comparison',
+			select: 'Select',
+			selected: 'Selected',
+			compare: 'Compare',
+			clear: 'Clear',
+			compareTitle: 'Side-by-Side Comparison',
+			sheetTitle: 'Bottom Sheet Demo',
+			sheetBody: 'Press Esc or tap outside to dismiss. Respects safe-area-inset-bottom and dvh.',
+			copied: 'Copied!',
+			showingAll: 'Showing all',
+			showingFirst: 'Showing first',
+			of: 'of',
+			navLabel: 'Navigation',
+			language: 'Language',
+			tickerLive: 'Live',
+		},
+		pt: {
+			back: 'hiai.gg',
+			title: 'Sistema de Design HiAi-UI',
+			subtitle: 'Teste temas em 4 eixos (modo × estilo × paleta × fonte), acentuação (ã, õ, ç, é, ê, ô, à), 4 pacotes de emoji, 24 bandeiras redondas e barra móvel.',
+			openSheet: 'Abrir BottomSheet',
+			openDrawer: 'Abrir Menu Lateral',
+			previewDock: 'Visualizar Dock',
+			hideDock: 'Ocultar Dock',
+			navOverview: 'Visão geral',
+			navControls: 'Controles',
+			navEmoji: 'Emojis',
+			navFlags: 'Bandeiras',
+			navCommerce: 'Comércio',
+			navEditorial: 'Editorial',
+			controlsTitle: 'Feedback e Controles',
+			editorialTitle: 'Editorial e Citação',
+			emojiTitle: 'Coleções de Emoji',
+			emojiHint: 'Clique em qualquer item para copiar a tag do componente. Trocar a aba também atualiza o ThemeProvider.',
+			size: 'Tamanho',
+			source: 'Fonte',
+			author: 'Autor',
+			license: 'Licença',
+			flagsTitle: 'Bandeiras SVG Redondas (24 idiomas)',
+			flagsHint: 'SVGs inline sem CDN externo e sem colisão de máscaras.',
+			commerceTitle: 'Comércio e Comparação',
+			select: 'Selecionar',
+			selected: 'Selecionado',
+			compare: 'Comparar',
+			clear: 'Limpar',
+			compareTitle: 'Comparação Lado a Lado',
+			sheetTitle: 'Demonstração de Sheet',
+			sheetBody: 'Pressione Esc ou toque fora para fechar. Respeita safe-area-inset-bottom e dvh.',
+			copied: 'Copiado!',
+			showingAll: 'Exibindo todos os',
+			showingFirst: 'Exibindo os primeiros',
+			of: 'de',
+			navLabel: 'Navegação',
+			language: 'Idioma',
+			tickerLive: 'Ativo',
+		},
+		ru: {
+			back: 'hiai.gg',
+			title: 'Дизайн-система HiAi-UI',
+			subtitle: 'Проверьте 4 оси темизации (режим × стиль × палитра × шрифт), типографику EN/PT/RU, 4 проверенных пака эмоджи, 24 круглых флага, нижний док и плавающий стек.',
+			openSheet: 'Открыть BottomSheet',
+			openDrawer: 'Открыть меню',
+			previewDock: 'Показать док',
+			hideDock: 'Скрыть док',
+			navOverview: 'Обзор',
+			navControls: 'Контролы',
+			navEmoji: 'Эмоджи',
+			navFlags: 'Флаги',
+			navCommerce: 'Коммерция',
+			navEditorial: 'Медиа',
+			controlsTitle: 'Обратная связь и формы',
+			editorialTitle: 'Редакционный блок',
+			emojiTitle: 'Коллекции эмоджи',
+			emojiHint: 'Клик по элементу копирует тег компонента. Переключение вкладок меняет глобальный набор в ThemeProvider.',
+			size: 'Размер',
+			source: 'Источник',
+			author: 'Автор',
+			license: 'Лицензия',
+			flagsTitle: 'Круглые SVG-флаги (24 языка)',
+			flagsHint: 'Inline SVG без внешнего CDN и без конфликта mask id="a".',
+			commerceTitle: 'Карточки и сравнение',
+			select: 'Выбрать',
+			selected: 'Выбрано',
+			compare: 'Сравнить',
+			clear: 'Очистить',
+			compareTitle: 'Сравнение выбранных модулей',
+			sheetTitle: 'Демо BottomSheet',
+			sheetBody: 'Нажмите Esc или тапните снаружи, чтобы закрыть. Учитывает safe-area-inset-bottom и dvh.',
+			copied: 'Скопировано!',
+			showingAll: 'Показаны все',
+			showingFirst: 'Показаны первые',
+			of: 'из',
+			navLabel: 'Навигация',
+			language: 'Язык',
+			tickerLive: 'Live',
+		},
+	} as const;
+
+	const t = $derived(COPY[locale]);
+
+	const PRODUCTS = [
+		{
+			id: 'kit-a',
+			title: 'Core Kit',
+			price: '$49',
+			compareAtPrice: '$79',
+			badge: 'Popular',
+			subtitle: '4-axis tokens & Bits UI primitives',
+			features: ['24 WCAG AA palettes', '6 surface styles', 'Zero-FOUC SSR script'],
+			grad: 'linear-gradient(135deg, #127d77 0%, #3b82f6 100%)',
+		},
+		{
+			id: 'kit-b',
+			title: 'Editor Pack',
+			price: '$89',
+			badge: 'DocsMint',
+			subtitle: 'TipTap v3.35 + Markdown + Export',
+			features: ['DOCX / MD / Print export', 'Optional Yjs collab', 'EN / PT / RU labels'],
+			grad: 'linear-gradient(135deg, #6d28d9 0%, #ec4899 100%)',
+		},
+		{
+			id: 'kit-c',
+			title: 'Mobile Pack',
+			price: '$39',
+			subtitle: 'Scrollable dock, bottom sheet & FAB stack',
+			features: ['HiAi-Sound dock pattern', 'Auto offset clearance', 'Escape & tap dismissal'],
+			grad: 'linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%)',
+		},
+	] as const;
+
+	const dockItems = $derived<MobileDockItem[]>([
+		{ id: 'overview', label: t.navOverview, href: '#overview', icon: Home },
+		{ id: 'controls', label: t.navControls, href: '#controls', icon: Layers },
+		{ id: 'emoji', label: t.navEmoji, href: '#emoji-showcase', icon: Sparkles },
+		{ id: 'flags', label: t.navFlags, href: '#flags-showcase', icon: FlagIcon },
+		{ id: 'commerce', label: t.navCommerce, href: '#commerce', icon: ShoppingBag, badge: compareItems.length || undefined },
+		{ id: 'editorial', label: t.navEditorial, href: '#editorial', icon: Newspaper },
+	]);
+
 	const currentEmojiMeta = $derived(
 		BUILTIN_EMOJI_PACKS.find((p) => p.id === activeEmojiPack) ?? BUILTIN_EMOJI_PACKS[0],
+	);
+
+	const selectedProducts = $derived(
+		PRODUCTS.filter((p) => compareItems.some((c) => c.id === p.id)),
 	);
 
 	function selectEmojiPack(id: string) {
 		activeEmojiPack = id;
 		theme?.setEmojiSet(id);
+	}
+
+	function cycleLocale() {
+		const order: Array<'en' | 'pt' | 'ru'> = ['en', 'pt', 'ru'];
+		locale = order[(order.indexOf(locale) + 1) % order.length];
 	}
 
 	async function copyShortcode(id: string) {
@@ -49,32 +241,6 @@
 		}
 	}
 
-	const COPY = {
-		en: {
-			title: 'Unified Design System Playground',
-			subtitle: 'Test 4-axis themes (mode × style × palette × font), EN/PT/RU typography, mobile bottom dock, floating stack, and OSS components.',
-		},
-		pt: {
-			title: 'Playground do Sistema de Design',
-			subtitle: 'Teste temas em 4 eixos, tipografia com acentuação (ã, õ, ç, é, ê, ô, à), menu inferior móvel e componentes reutilizáveis.',
-		},
-		ru: {
-			title: 'Витрина единой дизайн-системы',
-			subtitle: 'Проверьте 4 оси темизации, кириллицу и латиницу, нижний мобильный док, плавающий стек и базовые компоненты.',
-		},
-	} as const;
-
-	const dockItems: MobileDockItem[] = [
-		{ id: 'overview', label: 'Overview', icon: Home },
-		{ id: 'styles', label: 'Styles', icon: Sparkles },
-		{ id: 'controls', label: 'Controls', icon: Layers },
-		{ id: 'commerce', label: 'Commerce', icon: ShoppingBag, badge: 2 },
-		{ id: 'editorial', label: 'Editorial', icon: Newspaper },
-		{ id: 'mobile', label: 'Mobile', icon: Compass },
-		{ id: 'editor', label: 'Editor', icon: Code2 },
-		{ id: 'settings', label: 'Settings', icon: Settings },
-	];
-
 	function toggleCompare(item: CompareItem) {
 		if (compareItems.some((c) => c.id === item.id)) {
 			compareItems = compareItems.filter((c) => c.id !== item.id);
@@ -86,28 +252,68 @@
 
 <ReadingProgress />
 
-<div class="relative min-h-screen pb-28">
-	<header class="sticky top-0 z-[var(--z-header)] border-b border-[var(--surface-border)] bg-[var(--surface-bg)] backdrop-blur-md">
-		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
-			<div class="flex items-center gap-2.5">
-				<Emoji name="sparkles" size={20} />
-				<span class="font-bold tracking-tight text-foreground">HiAi UI</span>
-				<span class="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">v1.0 alpha</span>
+<div class="relative min-h-screen pb-28 lg:pb-16">
+	<header
+		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] backdrop-blur-md"
+		style="z-index: var(--z-header, 40);"
+	>
+		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
+			<div class="flex min-w-0 items-center gap-2">
+				<a
+					href="https://hiai.gg"
+					class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+					aria-label="Back to hiai.gg"
+				>
+					<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+					<span class="hidden sm:inline">{t.back}</span>
+				</a>
+				<a href="#overview" class="flex min-w-0 items-center gap-2">
+					<HiAiUiLogo size={26} />
+					<span class="truncate text-sm font-bold tracking-tight text-foreground sm:text-base">HiAi-UI</span>
+				</a>
+				<span class="hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground md:inline-flex">
+					v1.0 alpha
+				</span>
 			</div>
 
-			<div class="flex items-center gap-2">
-				<div class="hidden items-center gap-1 rounded-[var(--radius-control)] border border-border p-0.5 sm:flex">
+			<!-- Desktop inline nav (>=1024px) -->
+			<nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+				{#each dockItems as nav (nav.id)}
+					<a
+						href={nav.href}
+						onclick={() => (activeSection = nav.id)}
+						class="rounded-[var(--radius-control)] px-2.5 py-1.5 text-xs font-medium transition-colors {activeSection === nav.id ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground'}"
+					>{nav.label}</a>
+				{/each}
+			</nav>
+
+			<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+				<!-- Mobile compact language cycle button (<640px) -->
+				<button
+					type="button"
+					onclick={cycleLocale}
+					aria-label="{t.language}: {locale.toUpperCase()}"
+					class="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 text-xs font-semibold uppercase text-foreground hover:bg-accent sm:hidden"
+				>
+					<Flag code={locale} size={15} decorative />
+					<span>{locale}</span>
+				</button>
+
+				<!-- Tablet/Desktop language switcher (>=640px) -->
+				<div class="hidden items-center gap-0.5 rounded-[var(--radius-control)] border border-border p-0.5 sm:flex">
 					{#each ['en', 'pt', 'ru'] as code (code)}
 						<button
 							type="button"
+							aria-pressed={locale === code}
 							onclick={() => (locale = code as 'en' | 'pt' | 'ru')}
 							class="inline-flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-1 text-xs font-medium uppercase transition-colors {locale === code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
 						>
-							<Flag {code} size={13} decorative />
-							{code}
+							<Flag {code} size={14} decorative />
+							<span>{code}</span>
 						</button>
 					{/each}
 				</div>
+
 				<ThemeCustomizer includeExtendedPalettes={true} />
 				<ThemeModeToggle allowSystem={true} />
 			</div>
@@ -115,41 +321,54 @@
 	</header>
 
 	<TickerStrip
-		label="Live"
+		label={t.tickerLive}
 		items={[
 			'4-axis theming: mode × style × palette × font',
 			'24 WCAG AA dual-mode palettes (48 schemes)',
 			'9 EN / PT / RU font presets',
+			'4 verified emoji packs (0 blank SVGs)',
+			'24 round SVG flags (zero duplicate IDs)',
 			'Extracted DocsMint TipTap v3.35 editor',
-			'Pluggable EmojiRegistry (zero bundled packs)',
 		]}
 	/>
 
-	<main class="mx-auto max-w-6xl space-y-12 px-4 py-10">
-		<section class="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-8">
+	<main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:space-y-12 sm:py-10">
+		<section
+			id="overview"
+			class="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-6 sm:p-8"
+		>
 			<GlowBlobs />
 			<div class="relative space-y-4">
-				<Breadcrumbs items={[{ label: 'HiAi UI', href: '#' }, { label: 'Playground' }]} />
-				<h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-					{COPY[locale].title}
-				</h1>
+				<Breadcrumbs items={[{ label: 'hiai.gg', href: 'https://hiai.gg' }, { label: 'HiAi-UI' }]} />
+				<div class="flex items-center gap-3.5">
+					<HiAiUiLogo size={48} class="hidden sm:block" />
+					<h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+						{t.title}
+					</h1>
+				</div>
 				<p class="max-w-2xl text-base text-muted-foreground sm:text-lg">
-					{COPY[locale].subtitle}
+					{t.subtitle}
 				</p>
 				<div class="flex flex-wrap items-center gap-2.5 pt-2">
 					<button
 						type="button"
 						onclick={() => (sheetOpen = true)}
 						class="rounded-[var(--radius-control)] bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-					>Open BottomSheet</button>
+					>{t.openSheet}</button>
 					<button
 						type="button"
 						onclick={() => (drawerOpen = true)}
 						class="rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent"
-					>Open MobileDrawer</button>
+					>{t.openDrawer}</button>
+					<button
+						type="button"
+						aria-pressed={previewDockOnDesktop}
+						onclick={() => (previewDockOnDesktop = !previewDockOnDesktop)}
+						class="hidden rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent lg:inline-flex"
+					>{previewDockOnDesktop ? t.hideDock : t.previewDock}</button>
 					{#if theme}
-						<span class="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-							{theme.resolvedMode} · {theme.style} · {theme.palette} · {theme.font}
+						<span class="rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground">
+							{theme.resolvedMode} · {theme.style} · {theme.palette} · {theme.font} · {theme.emojiSet}
 						</span>
 					{/if}
 				</div>
@@ -157,14 +376,14 @@
 		</section>
 
 		<Reveal>
-			<section class="grid gap-4 md:grid-cols-2">
+			<section id="controls" class="grid gap-4 md:grid-cols-2">
 				<div class="hiai-surface space-y-4 p-5" data-slot="card">
-					<h2 class="text-lg font-semibold text-foreground">Feedback & Controls</h2>
-					<Alert variant="info" title="OSS Hygiene Active">
-						All 48 palette combinations pass WCAG AA contrast verification.
+					<h2 class="text-lg font-semibold text-foreground">{t.controlsTitle}</h2>
+					<Alert variant="info" title="OSS Hygiene & WCAG AA">
+						All 48 palette schemes pass WCAG AA contrast verification. Zero private domain/IP leaks.
 					</Alert>
-					<ProgressBar label="Migration readiness" value={82} showValue />
-					<Field label="Email address" forId="pg-email" description="Validates EN/PT/RU input gracefully">
+					<ProgressBar label="Migration readiness" value={88} showValue />
+					<Field label="Email address" forId="pg-email" description="Validates EN / PT / RU input cleanly">
 						<input
 							id="pg-email"
 							type="email"
@@ -173,17 +392,17 @@
 						/>
 					</Field>
 					<Disclosure title="Pluggable Emoji Registry">
-						Use <code>registerEmojiSet()</code> from <code>@hiai-gg/hiai-ui/emoji</code> to plug any custom SVG, WebP, or component emoji pack.
+						Use <code>registerEmojiSet()</code> from <code>@hiai-gg/hiai-ui/emoji</code> to attach any custom SVG, WebP, or component emoji pack alongside the 4 bundled sets.
 					</Disclosure>
 				</div>
 
-				<div class="hiai-surface space-y-4 p-5" data-slot="card">
-					<h2 class="text-lg font-semibold text-foreground">Editorial & Citation</h2>
+				<div id="editorial" class="hiai-surface space-y-4 p-5" data-slot="card">
+					<h2 class="text-lg font-semibold text-foreground">{t.editorialTitle}</h2>
 					<LeadStory
 						kicker="Architecture"
 						title="One design core across docs, admin dashboards, commerce, and newsrooms"
-						summary="Switching data-style swaps every card, popover, header, and bottom dock cleanly without duplicating components."
-						author="HiAi Design Core"
+						summary="Switching data-style swaps every card, popover, header, and mobile dock cleanly without duplicating components."
+						author="HiAi-UI Core"
 						date="2026-12-25"
 					/>
 					<ProvenanceNote source="DocsMint Editor Extraction" updatedAt="v1.0" href="https://docsmint.com" />
@@ -191,17 +410,15 @@
 			</section>
 		</Reveal>
 
-		<Reveal delayMs={60}>
-			<section id="emoji-showcase" class="hiai-surface space-y-5 p-6" data-slot="card">
+		<Reveal delayMs={40}>
+			<section id="emoji-showcase" class="hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div class="space-y-1">
-						<h2 class="text-xl font-bold text-foreground">Emoji Collections ({BUILTIN_EMOJI_PACKS.length} live packs)</h2>
-						<p class="text-xs text-muted-foreground">
-							Click any emoji to copy its component tag. Switching tabs also updates the global <code>ThemeProvider</code> emoji set.
-						</p>
+						<h2 class="text-xl font-bold text-foreground">{t.emojiTitle} ({BUILTIN_EMOJI_PACKS.length})</h2>
+						<p class="text-xs text-muted-foreground">{t.emojiHint}</p>
 					</div>
 					<label class="flex items-center gap-2 text-xs text-muted-foreground">
-						<span>Size: <strong class="tabular-nums text-foreground">{emojiSize}px</strong></span>
+						<span>{t.size}: <strong class="tabular-nums text-foreground">{emojiSize}px</strong></span>
 						<input
 							type="range"
 							min="20"
@@ -213,16 +430,19 @@
 					</label>
 				</div>
 
-				<div class="flex flex-wrap gap-2">
+				<div class="flex flex-wrap gap-2" role="tablist" aria-label={t.emojiTitle}>
 					{#each BUILTIN_EMOJI_PACKS as pack (pack.id)}
+						{@const isActive = activeEmojiPack === pack.id}
 						<button
 							type="button"
+							role="tab"
+							aria-selected={isActive}
 							onclick={() => selectEmojiPack(pack.id)}
-							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors {activeEmojiPack === pack.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:bg-accent'}"
+							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card text-foreground hover:bg-muted'}"
 						>
 							<Emoji name={pack.catalog[0]?.id ?? 'sparkles'} set={pack.id} size={16} />
 							<span>{pack.label}</span>
-							<span class="opacity-75">{pack.countLabel}</span>
+							<span class={isActive ? 'opacity-90' : 'text-muted-foreground'}>{pack.countLabel}</span>
 						</button>
 					{/each}
 				</div>
@@ -233,7 +453,7 @@
 							{currentEmojiMeta.label} — <span class="font-normal text-muted-foreground">{currentEmojiMeta.description}</span>
 						</div>
 						<div class="text-muted-foreground">
-							Author: <span class="text-foreground">{currentEmojiMeta.author}</span> · License: <span class="font-medium text-foreground">{currentEmojiMeta.license}</span>
+							{t.author}: <span class="text-foreground">{currentEmojiMeta.author}</span> · {t.license}: <span class="font-medium text-foreground">{currentEmojiMeta.license}</span>
 						</div>
 					</div>
 					<a
@@ -241,7 +461,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						class="font-medium text-primary underline"
-					>Source ↗</a>
+					>{t.source} ↗</a>
 				</div>
 
 				<div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
@@ -250,53 +470,88 @@
 							type="button"
 							onclick={() => copyShortcode(item.id)}
 							title={item.label}
-							class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 transition-colors hover:border-primary hover:bg-accent"
+							class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 text-foreground transition-colors hover:border-primary hover:bg-accent"
 						>
 							<Emoji name={item.id} set={currentEmojiMeta.id} size={emojiSize} />
 							<span class="w-full truncate text-center text-[10px] text-muted-foreground">
-								{copiedEmoji === item.id ? 'Copied!' : item.id}
+								{copiedEmoji === item.id ? t.copied : item.id}
 							</span>
 						</button>
 					{/each}
 				</div>
 
-				{#if currentEmojiMeta.catalog.length > 60}
-					<p class="text-xs text-muted-foreground">
-						Showing first 60 of {currentEmojiMeta.catalog.length} bundled items in <strong>{currentEmojiMeta.label}</strong>.
-					</p>
-				{/if}
+				<p class="text-xs text-muted-foreground">
+					{#if currentEmojiMeta.catalog.length <= 60}
+						{t.showingAll} {currentEmojiMeta.catalog.length} — <strong>{currentEmojiMeta.label}</strong>.
+					{:else}
+						{t.showingFirst} 60 {t.of} {currentEmojiMeta.catalog.length} — <strong>{currentEmojiMeta.label}</strong>.
+					{/if}
+				</p>
 
 				<Alert variant="warning" title="AssetPolish — Emoji Moments (CC0 1.0)">
-					<code>assetpolish.com/assets/colour-emotions</code> currently returns a Hostinger parked domain page. The adapter helper <code>createAssetPolishEmojiSet(&#123; baseUrl &#125;)</code> is ready in <code>@hiai-gg/hiai-ui/emoji</code> as soon as you supply a local folder or mirror.
+					<code>assetpolish.com/assets/colour-emotions</code> returns a Hostinger parked domain page. The adapter helper <code>createAssetPolishEmojiSet(&#123; baseUrl &#125;)</code> is ready in <code>@hiai-gg/hiai-ui/emoji</code>.
 				</Alert>
 			</section>
 		</Reveal>
 
+		<Reveal delayMs={60}>
+			<section id="flags-showcase" class="hiai-surface space-y-4 p-5 sm:p-6" data-slot="card">
+				<div class="space-y-1">
+					<h2 class="text-xl font-bold text-foreground">{t.flagsTitle}</h2>
+					<p class="text-xs text-muted-foreground">{t.flagsHint}</p>
+				</div>
+				<div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+					{#each CANON_LANGUAGES as lang (lang.code)}
+						<div class="flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-2.5 py-2 text-xs">
+							<Flag code={lang.code} size={20} label={lang.name} />
+							<div class="min-w-0">
+								<div class="font-semibold uppercase text-foreground">{lang.code}</div>
+								<div class="truncate text-[10px] text-muted-foreground">{lang.name}</div>
+							</div>
+						</div>
+					{/each}
+				</div>
+			</section>
+		</Reveal>
+
 		<Reveal delayMs={80}>
-			<section class="space-y-4">
+			<section id="commerce" class="space-y-4">
 				<div class="flex items-center justify-between">
-					<h2 class="text-xl font-bold text-foreground">Commerce Primitives</h2>
+					<h2 class="text-xl font-bold text-foreground">{t.commerceTitle}</h2>
 					<BookmarkButton {saved} onToggle={() => (saved = !saved)} />
 				</div>
 				<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					{#each [
-						{ id: 'kit-a', title: 'Core Kit', price: '$49', compareAtPrice: '$79', badge: 'Popular', subtitle: '4-axis tokens & Bits UI primitives' },
-						{ id: 'kit-b', title: 'Editor Pack', price: '$89', badge: 'DocsMint', subtitle: 'TipTap v3.35 + Markdown + Export' },
-						{ id: 'kit-c', title: 'Mobile Pack', price: '$39', subtitle: 'Scrollable dock, bottom sheet & FAB stack' },
-					] as item (item.id)}
+					{#each PRODUCTS as item (item.id)}
+						{@const isSelected = compareItems.some((c) => c.id === item.id)}
 						<div class="space-y-2">
 							<ProductCard
 								title={item.title}
 								price={item.price}
-								compareAtPrice={item.compareAtPrice}
-								badge={item.badge}
+								compareAtPrice={'compareAtPrice' in item ? item.compareAtPrice : undefined}
+								badge={'badge' in item ? item.badge : undefined}
 								subtitle={item.subtitle}
-								onAction={() => toggleCompare({ id: item.id, title: item.title })}
-								actionLabel="Select"
-							/>
+								selected={isSelected}
+								actionLabel={t.select}
+								selectedLabel={t.selected}
+								onAction={() => toggleCompare({ id: item.id, title: item.title, subtitle: item.price })}
+							>
+								{#snippet cover()}
+									<div
+										class="flex h-full w-full items-center justify-center p-6 text-white"
+										style="background: {item.grad};"
+									>
+										<div class="text-center">
+											<div class="text-2xl font-extrabold tracking-tight drop-shadow-sm">{item.title}</div>
+											<div class="mt-1 text-xs font-medium opacity-90">{item.price}</div>
+										</div>
+									</div>
+								{/snippet}
+							</ProductCard>
 							<CompareButton
-								active={compareItems.some((c) => c.id === item.id)}
-								onToggle={() => toggleCompare({ id: item.id, title: item.title })}
+								active={isSelected}
+								label={t.compare}
+								activeLabel={t.selected}
+								onToggle={() => toggleCompare({ id: item.id, title: item.title, subtitle: item.price })}
 							/>
 						</div>
 					{/each}
@@ -308,9 +563,11 @@
 
 <CompareTray
 	items={compareItems}
+	compareLabel={t.compare}
+	clearLabel={t.clear}
 	onRemove={(id) => (compareItems = compareItems.filter((c) => c.id !== id))}
 	onClear={() => (compareItems = [])}
-	onCompare={() => (sheetOpen = true)}
+	onCompare={() => (compareOpen = true)}
 />
 
 <FloatingDock position="bottom-right">
@@ -318,7 +575,7 @@
 	<FloatingContacts
 		channels={{
 			email: 'hello@example.com',
-			website: 'https://docsmint.com',
+			website: 'https://hiai.gg',
 		}}
 		onOpenInquiry={() => (sheetOpen = true)}
 	/>
@@ -328,34 +585,84 @@
 	items={dockItems}
 	activeId={activeSection}
 	variant="scrollable"
-	mobileOnly={false}
+	mobileOnly={previewDockOnDesktop ? false : 'lg'}
 	showMenuTrigger={true}
 	onMenuTrigger={() => (drawerOpen = true)}
 	onSelect={(item) => (activeSection = item.id)}
 />
 
-<MobileDrawer bind:open={drawerOpen} title="Navigation">
-	<div class="space-y-1">
-		{#each dockItems as item (item.id)}
-			<button
-				type="button"
-				onclick={() => {
-					activeSection = item.id;
-					drawerOpen = false;
-				}}
-				class="flex w-full items-center justify-between rounded-[var(--radius-control)] px-3 py-2 text-left text-sm font-medium {activeSection === item.id ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted'}"
-			>
-				<span>{item.label}</span>
-				{#if item.badge}
-					<span class="text-xs opacity-80">{item.badge}</span>
-				{/if}
-			</button>
-		{/each}
+<MobileDrawer bind:open={drawerOpen} title={t.navLabel}>
+	<div class="space-y-4">
+		<a
+			href="https://hiai.gg"
+			class="flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+		>
+			<ArrowLeft class="h-4 w-4" aria-hidden="true" />
+			<span>hiai.gg</span>
+		</a>
+
+		<div class="space-y-1">
+			{#each dockItems as item (item.id)}
+				<a
+					href={item.href}
+					onclick={() => {
+						activeSection = item.id;
+						drawerOpen = false;
+					}}
+					class="flex w-full items-center justify-between rounded-[var(--radius-control)] px-3 py-2 text-left text-sm font-medium {activeSection === item.id ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted'}"
+				>
+					<span>{item.label}</span>
+					{#if item.badge}
+						<span class="text-xs opacity-80">{item.badge}</span>
+					{/if}
+				</a>
+			{/each}
+		</div>
+
+		<div class="border-t border-border pt-3">
+			<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.language}</div>
+			<div class="grid grid-cols-3 gap-1.5">
+				{#each ['en', 'pt', 'ru'] as code (code)}
+					<button
+						type="button"
+						onclick={() => (locale = code as 'en' | 'pt' | 'ru')}
+						class="inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2 py-2 text-xs font-semibold uppercase {locale === code ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}"
+					>
+						<Flag {code} size={15} decorative />
+						<span>{code}</span>
+					</button>
+				{/each}
+			</div>
+		</div>
 	</div>
 </MobileDrawer>
 
-<BottomSheet bind:open={sheetOpen} title="Bottom Sheet Demo">
-	<p class="text-sm text-muted-foreground">
-		Press <kbd class="rounded border border-border px-1.5 py-0.5 text-xs">Esc</kbd> or tap outside to dismiss. Respects <code>safe-area-inset-bottom</code> and <code>dvh</code>.
-	</p>
+<BottomSheet bind:open={compareOpen} title={t.compareTitle}>
+	{#if selectedProducts.length === 0}
+		<p class="text-sm text-muted-foreground">Select modules above to compare them side by side.</p>
+	{:else}
+		<div class="grid gap-3 {selectedProducts.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'}">
+			{#each selectedProducts as prod (prod.id)}
+				<div class="rounded-[var(--radius-control)] border border-border bg-card p-3.5 space-y-2">
+					<div class="flex items-baseline justify-between gap-2">
+						<h3 class="font-bold text-foreground">{prod.title}</h3>
+						<span class="font-bold tabular-nums text-primary">{prod.price}</span>
+					</div>
+					<p class="text-xs text-muted-foreground">{prod.subtitle}</p>
+					<ul class="space-y-1 text-xs text-foreground">
+						{#each prod.features as feat (feat)}
+							<li class="flex items-center gap-1.5">
+								<Check class="h-3.5 w-3.5 text-success shrink-0" aria-hidden="true" />
+								<span>{feat}</span>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</div>
+	{/if}
+</BottomSheet>
+
+<BottomSheet bind:open={sheetOpen} title={t.sheetTitle}>
+	<p class="text-sm text-muted-foreground">{t.sheetBody}</p>
 </BottomSheet>

@@ -4,12 +4,10 @@
     - variant="scrollable" (default): horizontal scroll without scrollbar, edge fade hints,
       auto-centering active item, 44px touch targets, optional pinned Menu trigger.
     - variant="bar": classic 3–5 tab icon + label bar.
-  Publishes its rendered height to CSS variable `--bottom-nav-offset` via ResizeObserver
-  so FloatingDock / ScrollToTop / page content never collide with the dock.
-  Adapts visually to [data-style="glass" | "material" | "hiai" | "minimal" | "brutal" | "editorial"].
+  Publishes its rendered height to CSS variable `--bottom-nav-offset` via ResizeObserver.
+  Default `mobileOnly="lg"` shows on Mobile & Tablet (<1024px) and hides on Desktop (>=1024px).
 -->
 <script lang="ts">
-	import type { Component } from 'svelte';
 	import { Menu } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 
@@ -17,7 +15,7 @@
 		id: string;
 		label: string;
 		href?: string;
-		// Supports both lucide-svelte 0.5x and Svelte 5 Component icons (including @jis3r/icons)
+		// Supports lucide-svelte 0.5x and Svelte 5 Component icons (including @jis3r/icons)
 		icon?: any;
 		badge?: string | number;
 		onSelect?: () => void;
@@ -27,16 +25,13 @@
 		items: ReadonlyArray<MobileDockItem>;
 		activeId?: string;
 		variant?: 'scrollable' | 'bar';
-		/** Show pinned menu button on the left (opens companion MobileDrawer) */
 		showMenuTrigger?: boolean;
 		menuLabel?: string;
 		onMenuTrigger?: () => void;
 		onSelect?: (item: MobileDockItem) => void;
-		/** Hide dock when scrolling down on mobile */
 		hideOnScroll?: boolean;
-		/** Only show below md breakpoint by default */
-		mobileOnly?: boolean;
-		/** Publish rendered height to :root `--bottom-nav-offset` */
+		/** Responsive visibility: 'lg' (<1024px), 'md' (<768px), 'sm' (<640px), true (alias 'md'), false (always visible) */
+		mobileOnly?: boolean | 'sm' | 'md' | 'lg';
 		publishOffset?: boolean;
 		ariaLabel?: string;
 		class?: string;
@@ -51,7 +46,7 @@
 		onMenuTrigger,
 		onSelect,
 		hideOnScroll = false,
-		mobileOnly = true,
+		mobileOnly = 'lg',
 		publishOffset = true,
 		ariaLabel = 'Bottom navigation',
 		class: className = '',
@@ -61,6 +56,16 @@
 	let scrollEl = $state<HTMLDivElement | null>(null);
 	let hidden = $state(false);
 	let lastScrollY = 0;
+
+	const hideClass = $derived(
+		mobileOnly === false
+			? ''
+			: mobileOnly === 'sm'
+				? 'sm:hidden'
+				: mobileOnly === 'lg'
+					? 'lg:hidden'
+					: 'md:hidden',
+	);
 
 	const tabEls = new Map<string, HTMLElement>();
 
@@ -73,7 +78,6 @@
 		};
 	}
 
-	// Auto-center active pill in scrollable mode (HiAi-Sound scrollDockToMode pattern)
 	$effect(() => {
 		if (variant !== 'scrollable' || !activeId || !scrollEl) return;
 		const el = tabEls.get(activeId);
@@ -86,7 +90,6 @@
 		}
 	});
 
-	// Publish dock height to `--bottom-nav-offset` so FloatingDock stays clear
 	$effect(() => {
 		if (!publishOffset || typeof document === 'undefined' || !dockEl) return;
 		const root = document.documentElement;
@@ -95,9 +98,13 @@
 				root.style.setProperty('--bottom-nav-offset', '0px');
 				return;
 			}
+			const style = getComputedStyle(dockEl);
+			if (style.display === 'none' || style.visibility === 'hidden') {
+				root.style.setProperty('--bottom-nav-offset', '0px');
+				return;
+			}
 			const rect = dockEl.getBoundingClientRect();
-			const visible = rect.height > 0 && getComputedStyle(dockEl).display !== 'none';
-			root.style.setProperty('--bottom-nav-offset', visible ? `${Math.ceil(rect.height)}px` : '0px');
+			root.style.setProperty('--bottom-nav-offset', rect.height > 0 ? `${Math.ceil(rect.height)}px` : '0px');
 		};
 		update();
 		const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
@@ -110,7 +117,6 @@
 		};
 	});
 
-	// Optional hide-on-scroll
 	$effect(() => {
 		if (!hideOnScroll || typeof window === 'undefined') {
 			hidden = false;
@@ -119,13 +125,9 @@
 		lastScrollY = window.scrollY;
 		const onScroll = () => {
 			const y = window.scrollY;
-			if (y < 48) {
-				hidden = false;
-			} else if (y > lastScrollY + 12) {
-				hidden = true;
-			} else if (y < lastScrollY - 12) {
-				hidden = false;
-			}
+			if (y < 48) hidden = false;
+			else if (y > lastScrollY + 12) hidden = true;
+			else if (y < lastScrollY - 12) hidden = false;
 			lastScrollY = y;
 		};
 		window.addEventListener('scroll', onScroll, { passive: true });
@@ -144,17 +146,15 @@
 	data-slot="mobile-bottom-dock"
 	data-variant={variant}
 	class={cn(
-		'fixed inset-x-0 bottom-0 z-[var(--z-bottom-dock)] transition-transform duration-200 ease-out',
-		mobileOnly && 'md:hidden',
+		'fixed inset-x-0 bottom-0 transition-transform duration-200 ease-out',
+		hideClass,
 		hidden && 'translate-y-full pointer-events-none',
 		className,
 	)}
-	style="padding: 0 var(--dock-margin, 0px) calc(var(--dock-margin, 0px) + env(safe-area-inset-bottom));"
+	style="z-index: var(--z-bottom-dock, 45); padding: 0 var(--dock-margin, 0px) calc(var(--dock-margin, 0px) + env(safe-area-inset-bottom));"
 >
 	<div
-		class={cn(
-			'hiai-dock-shell flex items-center border-t border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-2',
-		)}
+		class="hiai-dock-shell flex items-center border-t border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-2"
 		style="
 			border-radius: var(--dock-radius, 0px);
 			border-width: var(--border-width, 1px);
@@ -178,7 +178,7 @@
 		{#if variant === 'scrollable'}
 			<div
 				bind:this={scrollEl}
-				class="hiai-no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth px-0.5"
+				class="hiai-no-scrollbar hiai-dock-fade flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth px-1"
 			>
 				{#each items as item (item.id)}
 					{@const active = item.id === activeId}
@@ -190,7 +190,7 @@
 							onclick={() => handleItemClick(item)}
 							aria-current={active ? 'page' : undefined}
 							class={cn(
-								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 								active
 									? 'border-transparent bg-primary text-primary-foreground'
 									: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
@@ -201,7 +201,7 @@
 							{/if}
 							<span>{item.label}</span>
 							{#if item.badge !== undefined && item.badge !== ''}
-								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/20 px-1.5 text-[11px] font-semibold">
+								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
 									{item.badge}
 								</span>
 							{/if}
@@ -213,7 +213,7 @@
 							onclick={() => handleItemClick(item)}
 							aria-current={active ? 'page' : undefined}
 							class={cn(
-								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 								active
 									? 'border-transparent bg-primary text-primary-foreground'
 									: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
@@ -224,7 +224,7 @@
 							{/if}
 							<span>{item.label}</span>
 							{#if item.badge !== undefined && item.badge !== ''}
-								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/20 px-1.5 text-[11px] font-semibold">
+								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
 									{item.badge}
 								</span>
 							{/if}
@@ -260,7 +260,7 @@
 									</span>
 								{/if}
 							</span>
-							<span class="truncate max-w-full">{item.label}</span>
+							<span class="max-w-full truncate">{item.label}</span>
 						</a>
 					{:else}
 						<button
@@ -285,7 +285,7 @@
 									</span>
 								{/if}
 							</span>
-							<span class="truncate max-w-full">{item.label}</span>
+							<span class="max-w-full truncate">{item.label}</span>
 						</button>
 					{/if}
 				{/each}
@@ -293,3 +293,10 @@
 		{/if}
 	</div>
 </nav>
+
+<style>
+	.hiai-dock-fade {
+		-webkit-mask-image: linear-gradient(to right, transparent 0, black 10px, black calc(100% - 16px), transparent 100%);
+		mask-image: linear-gradient(to right, transparent 0, black 10px, black calc(100% - 16px), transparent 100%);
+	}
+</style>

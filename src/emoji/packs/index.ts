@@ -13,7 +13,7 @@
 import { DEFAULT_EMOJI_UNICODE, registerEmojiSet, type EmojiSetAdapter } from '../registry.js';
 import { DOTTO_BY_CHAR, DOTTO_CATALOG, DOTTO_SVGS } from './dotto-data.js';
 import { ICONIC_DRILLS_BY_CHAR, ICONIC_DRILLS_CATALOG, ICONIC_DRILLS_SVGS, type EmojiCatalogEntry } from './iconic-drills-data.js';
-import { BEEDII_CATALOG, BEEDII_CHARS, BEEDII_MAP } from './beedii-data.js';
+import { BEEDII_CATALOG, BEEDII_CHARS, BEEDII_CHAR_TO_SLUG, BEEDII_CUSTOM_SVGS, BEEDII_MAP } from './beedii-data.js';
 import { FUN_EMOJI_CATALOG, renderFunEmojiSvg } from './fun-emoji.js';
 
 export type { EmojiCatalogEntry };
@@ -67,7 +67,7 @@ export const BUILTIN_EMOJI_PACKS: ReadonlyArray<EmojiPackMeta> = [
 		label: 'Beedii Doodle',
 		author: 'Webkul Design',
 		license: 'CC0 1.0',
-		description: 'Hand-drawn marker doodle font glyphs (adapts to currentColor)',
+		description: 'Hand-drawn marker doodle glyphs & custom SVGs (adapts to currentColor)',
 		countLabel: `${BEEDII_CATALOG.length} glyphs`,
 		sourceUrl: 'https://github.com/webkul/beedii',
 		catalog: BEEDII_CATALOG,
@@ -126,8 +126,13 @@ export const BEEDII_ADAPTER: EmojiSetAdapter = {
 	label: 'Beedii Doodle',
 	resolve(nameOrChar) {
 		const raw = nameOrChar.trim();
-		const key = normalizeKey(raw);
-		const ch = BEEDII_MAP[key] ?? (BEEDII_CHARS.has(raw) ? raw : undefined);
+		const stripped = raw.replace(/\uFE0F/g, '');
+		const key = normalizeKey(stripped);
+		const customSlug = BEEDII_CUSTOM_SVGS[key] ? key : BEEDII_CHAR_TO_SLUG[stripped];
+		if (customSlug && BEEDII_CUSTOM_SVGS[customSlug]) {
+			return { type: 'svg', html: BEEDII_CUSTOM_SVGS[customSlug] };
+		}
+		const ch = BEEDII_MAP[key] ?? (BEEDII_CHARS.has(stripped) ? stripped : undefined);
 		if (ch) {
 			return { type: 'font-glyph', char: ch, fontFamily: 'HiAiBeedii' };
 		}

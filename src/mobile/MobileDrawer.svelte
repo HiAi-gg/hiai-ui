@@ -66,6 +66,7 @@
 {#if open}
 	<div
 		class="fixed inset-0 z-[var(--z-modal)] flex"
+		style="z-index: var(--z-modal, 90);"
 		role="dialog"
 		aria-modal="true"
 		aria-label={title}

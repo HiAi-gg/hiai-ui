@@ -3,13 +3,12 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-  preprocess: vitePreprocess(),
-  kit: {
-    adapter: adapter(),
-    // LAN Caddy `handle /hiai-ui*` → 127.0.0.1:5210. Do not restart
-    // portfolio@hiai-ui from a library change without an explicit ops task.
-    paths: { base: "/hiai-ui" },
-  },
+	preprocess: vitePreprocess(),
+	kit: {
+		adapter: adapter(),
+		// Deployed at https://hiai.gg/ui (override with PUBLIC_BASE_PATH if mounted elsewhere)
+		paths: { base: process.env.PUBLIC_BASE_PATH ?? '/ui' },
+	},
 };
 
 export default config;

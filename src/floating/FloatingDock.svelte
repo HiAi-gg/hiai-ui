@@ -1,8 +1,8 @@
 <!--
   @hiai-gg/hiai-ui — FloatingDock
   Single coordinated fixed stack for ScrollToTop, FloatingContacts, and ChatWidget.
-  Automatically clears `--bottom-nav-offset` (published by MobileBottomDock) and safe-area insets
-  so floating widgets NEVER overlap each other or bottom navigation.
+  Automatically clears BOTH `--bottom-nav-offset` (MobileBottomDock) and `--compare-tray-offset`
+  (CompareTray) plus safe-area insets so floating controls NEVER collide on any viewport.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -25,11 +25,11 @@
 	data-slot="floating-dock"
 	data-position={position}
 	class={cn(
-		'pointer-events-none fixed z-[var(--z-floating)] flex flex-col items-end gap-2.5',
+		'pointer-events-none fixed flex flex-col gap-2.5 transition-[bottom] duration-200 ease-out',
 		position === 'bottom-left' ? 'left-4 items-start' : 'right-4 items-end',
 		className,
 	)}
-	style="bottom: calc(1rem + var(--bottom-nav-offset, 0px) + env(safe-area-inset-bottom));"
+	style="z-index: var(--z-floating, 50); bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));"
 >
 	{@render children?.()}
 </div>
