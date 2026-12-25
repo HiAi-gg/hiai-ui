@@ -6,6 +6,7 @@
 	import type { Snippet } from 'svelte';
 	import { X } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { portal } from '../lib/portal.js';
 
 	interface Props {
 		open?: boolean;
@@ -55,6 +56,7 @@
 
 {#if open}
 	<div
+		use:portal
 		class="fixed inset-0 z-[var(--z-modal)] flex items-end justify-center"
 		style="z-index: var(--z-modal, 90);"
 		role="dialog"

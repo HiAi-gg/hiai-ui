@@ -19,6 +19,7 @@
 	import { FONT_PRESETS, type FontPresetId } from '../lib/fonts.js';
 	import { BUILTIN_EMOJI_PACKS } from '../emoji/packs/index.js';
 	import BottomSheet from '../mobile/BottomSheet.svelte';
+	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
 
 	interface Props {
@@ -271,6 +272,7 @@
 	{#if open && !isMobile}
 		<div
 			bind:this={panelEl}
+			use:portal
 			role="dialog"
 			aria-label={triggerLabel}
 			data-slot="popover-content"

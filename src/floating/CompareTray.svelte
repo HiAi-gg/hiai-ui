@@ -82,14 +82,14 @@
 		)}
 		style="z-index: var(--z-compare, 48); bottom: calc(0.75rem + var(--bottom-nav-offset, 0px) + env(safe-area-inset-bottom));"
 	>
-		<div class="hiai-popover-surface pointer-events-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 rounded-[var(--radius-panel)] px-3 py-2 sm:flex-nowrap sm:rounded-full">
+		<div class="hiai-popover-surface pointer-events-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 rounded-[var(--radius-panel)] px-2.5 py-2 sm:flex-nowrap sm:rounded-full sm:px-3">
 			<div class="hiai-no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">
 				{#each items as item (item.id)}
-					<div class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-medium text-foreground">
+					<div class="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-muted px-2 py-1 text-[11px] font-medium text-foreground sm:gap-1.5 sm:px-2.5 sm:text-xs">
 						{#if item.image}
 							<img src={item.image} alt="" class="h-4 w-4 rounded-full object-cover" />
 						{/if}
-						<span class="max-w-[110px] truncate">{item.title}</span>
+						<span class="whitespace-nowrap">{item.title}</span>
 						{#if onRemove}
 							<button
 								type="button"
