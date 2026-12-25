@@ -15,6 +15,7 @@
 		type EditorialDensity,
 	} from './palettes.js';
 	import { FONT_PRESETS, type FontPresetId } from '../lib/fonts.js';
+	import { BUILTIN_EMOJI_PACKS } from '../emoji/packs/index.js';
 	import { cn } from '../lib/utils.js';
 
 	interface Props {
@@ -196,6 +197,31 @@
 							</div>
 						</div>
 					{/if}
+					<!-- Emoji Pack -->
+					<div>
+						<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							Emoji Pack
+						</div>
+						<div class="grid grid-cols-2 gap-1.5">
+							{#each [{ id: 'native', label: 'System' }, ...BUILTIN_EMOJI_PACKS.map((p) => ({ id: p.id, label: p.label }))] as ep (ep.id)}
+								<button
+									type="button"
+									onclick={() => ctx.setEmojiSet(ep.id)}
+									class={cn(
+										'flex items-center justify-between rounded-[var(--radius-control)] border px-2.5 py-1.5 text-left text-xs transition-colors',
+										ctx.emojiSet === ep.id
+											? 'border-primary bg-accent font-medium text-accent-foreground'
+											: 'border-border hover:bg-muted',
+									)}
+								>
+									<span class="truncate">{ep.label}</span>
+									{#if ctx.emojiSet === ep.id}
+										<Check class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+									{/if}
+								</button>
+							{/each}
+						</div>
+					</div>
 				</div>
 			{/if}
 		</Popover.Content>

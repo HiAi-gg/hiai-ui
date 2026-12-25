@@ -1,3 +1,7 @@
+import { registerBuiltInEmojiPacks } from './packs/index.js';
+
+registerBuiltInEmojiPacks();
+
 export {
 	registerEmojiSet,
 	unregisterEmojiSet,
@@ -9,4 +13,16 @@ export {
 	type EmojiRenderDescriptor,
 	type UrlEmojiSetConfig,
 } from './registry.js';
+export {
+	registerBuiltInEmojiPacks,
+	BUILTIN_EMOJI_PACKS,
+	DOTTO_CATALOG,
+	ICONIC_DRILLS_CATALOG,
+	BEEDII_CATALOG,
+	FUN_EMOJI_CATALOG,
+	createAssetPolishEmojiSet,
+	type EmojiPackMeta,
+	type EmojiCatalogEntry,
+	type AssetPolishOptions,
+} from './packs/index.js';
 export { default as Emoji } from './Emoji.svelte';

@@ -3,7 +3,7 @@
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
 	import { FloatingDock, FloatingContacts, ScrollToTop, CompareTray, type CompareItem } from '../floating/index.js';
-	import { Emoji } from '../emoji/index.js';
+	import { Emoji, BUILTIN_EMOJI_PACKS } from '../emoji/index.js';
 	import { Flag } from '../flags/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
 	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
@@ -24,6 +24,30 @@
 	let locale = $state<'en' | 'pt' | 'ru'>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
+	let activeEmojiPack = $state('dotto');
+	let emojiSize = $state(36);
+	let copiedEmoji = $state<string | null>(null);
+
+	const currentEmojiMeta = $derived(
+		BUILTIN_EMOJI_PACKS.find((p) => p.id === activeEmojiPack) ?? BUILTIN_EMOJI_PACKS[0],
+	);
+
+	function selectEmojiPack(id: string) {
+		activeEmojiPack = id;
+		theme?.setEmojiSet(id);
+	}
+
+	async function copyShortcode(id: string) {
+		try {
+			await navigator.clipboard.writeText(`<Emoji name="${id}" set="${activeEmojiPack}" />`);
+			copiedEmoji = id;
+			setTimeout(() => {
+				if (copiedEmoji === id) copiedEmoji = null;
+			}, 1400);
+		} catch {
+			// clipboard unavailable
+		}
+	}
 
 	const COPY = {
 		en: {
@@ -164,6 +188,87 @@
 					/>
 					<ProvenanceNote source="DocsMint Editor Extraction" updatedAt="v1.0" href="https://docsmint.com" />
 				</div>
+			</section>
+		</Reveal>
+
+		<Reveal delayMs={60}>
+			<section id="emoji-showcase" class="hiai-surface space-y-5 p-6" data-slot="card">
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div class="space-y-1">
+						<h2 class="text-xl font-bold text-foreground">Emoji Collections ({BUILTIN_EMOJI_PACKS.length} live packs)</h2>
+						<p class="text-xs text-muted-foreground">
+							Click any emoji to copy its component tag. Switching tabs also updates the global <code>ThemeProvider</code> emoji set.
+						</p>
+					</div>
+					<label class="flex items-center gap-2 text-xs text-muted-foreground">
+						<span>Size: <strong class="tabular-nums text-foreground">{emojiSize}px</strong></span>
+						<input
+							type="range"
+							min="20"
+							max="64"
+							step="4"
+							bind:value={emojiSize}
+							class="w-28 accent-primary"
+						/>
+					</label>
+				</div>
+
+				<div class="flex flex-wrap gap-2">
+					{#each BUILTIN_EMOJI_PACKS as pack (pack.id)}
+						<button
+							type="button"
+							onclick={() => selectEmojiPack(pack.id)}
+							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors {activeEmojiPack === pack.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:bg-accent'}"
+						>
+							<Emoji name={pack.catalog[0]?.id ?? 'sparkles'} set={pack.id} size={16} />
+							<span>{pack.label}</span>
+							<span class="opacity-75">{pack.countLabel}</span>
+						</button>
+					{/each}
+				</div>
+
+				<div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3.5 py-2.5 text-xs">
+					<div class="space-y-0.5">
+						<div class="font-semibold text-foreground">
+							{currentEmojiMeta.label} — <span class="font-normal text-muted-foreground">{currentEmojiMeta.description}</span>
+						</div>
+						<div class="text-muted-foreground">
+							Author: <span class="text-foreground">{currentEmojiMeta.author}</span> · License: <span class="font-medium text-foreground">{currentEmojiMeta.license}</span>
+						</div>
+					</div>
+					<a
+						href={currentEmojiMeta.sourceUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="font-medium text-primary underline"
+					>Source ↗</a>
+				</div>
+
+				<div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
+					{#each currentEmojiMeta.catalog.slice(0, 60) as item (item.id)}
+						<button
+							type="button"
+							onclick={() => copyShortcode(item.id)}
+							title={item.label}
+							class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 transition-colors hover:border-primary hover:bg-accent"
+						>
+							<Emoji name={item.id} set={currentEmojiMeta.id} size={emojiSize} />
+							<span class="w-full truncate text-center text-[10px] text-muted-foreground">
+								{copiedEmoji === item.id ? 'Copied!' : item.id}
+							</span>
+						</button>
+					{/each}
+				</div>
+
+				{#if currentEmojiMeta.catalog.length > 60}
+					<p class="text-xs text-muted-foreground">
+						Showing first 60 of {currentEmojiMeta.catalog.length} bundled items in <strong>{currentEmojiMeta.label}</strong>.
+					</p>
+				{/if}
+
+				<Alert variant="warning" title="AssetPolish — Emoji Moments (CC0 1.0)">
+					<code>assetpolish.com/assets/colour-emotions</code> currently returns a Hostinger parked domain page. The adapter helper <code>createAssetPolishEmojiSet(&#123; baseUrl &#125;)</code> is ready in <code>@hiai-gg/hiai-ui/emoji</code> as soon as you supply a local folder or mirror.
+				</Alert>
 			</section>
 		</Reveal>
 

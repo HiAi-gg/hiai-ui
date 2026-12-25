@@ -1,14 +1,18 @@
 <!--
   @hiai-gg/hiai-ui — <Emoji />
-  Renders via the pluggable EmojiRegistry (active theme set or explicit `set` prop).
-  Zero bundled artwork packs — defaults cleanly to system Unicode until a custom set is registered.
+  Renders via the active EmojiSetAdapter (built-in: dotto, fun-emoji, iconic-drills, beedii, native;
+  or any custom set registered with registerEmojiSet()).
 -->
 <script lang="ts">
+	import './packs/beedii-font.css';
 	import { getEmojiSet } from './registry.js';
+	import { registerBuiltInEmojiPacks } from './packs/index.js';
 	import { getThemeContext } from '../theme/theme.svelte.js';
 
+	registerBuiltInEmojiPacks();
+
 	interface Props {
-		/** Shortcode (e.g. "rocket") or literal Unicode emoji */
+		/** Shortcode (e.g. "rocket", "happy") or literal Unicode emoji */
 		name: string;
 		/** Optional explicit emoji set id; inherits from ThemeProvider otherwise */
 		set?: string;
@@ -41,14 +45,14 @@
 		aria-hidden={label ? undefined : 'true'}
 		loading="lazy"
 		decoding="async"
-		class="inline-block shrink-0 align-[-0.18em] {className}"
+		class="inline-block shrink-0 align-[-0.18em] {descriptor.pixelated ? 'hiai-emoji-pixelated' : ''} {className}"
 	/>
 {:else if descriptor.type === 'component'}
 	{@const Comp = descriptor.component}
 	<Comp {size} {label} class="inline-block shrink-0 align-[-0.18em] {className}" />
 {:else if descriptor.type === 'svg'}
 	<span
-		class="inline-flex shrink-0 items-center justify-center align-[-0.18em] {className}"
+		class="hiai-emoji-svg inline-flex shrink-0 items-center justify-center align-[-0.18em] {descriptor.pixelated ? 'hiai-emoji-pixelated' : ''} {className}"
 		style="width: {size}px; height: {size}px;"
 		role={label ? 'img' : undefined}
 		aria-label={label}
@@ -56,6 +60,14 @@
 	>
 		{@html descriptor.html}
 	</span>
+{:else if descriptor.type === 'font-glyph'}
+	<span
+		class="inline-block shrink-0 leading-none align-[-0.1em] text-current {className}"
+		style="font-family: '{descriptor.fontFamily}', sans-serif; font-size: {size}px;"
+		role={label ? 'img' : undefined}
+		aria-label={label}
+		aria-hidden={label ? undefined : 'true'}
+	>{descriptor.char}</span>
 {:else}
 	<span
 		class="inline-block shrink-0 leading-none {className}"
@@ -65,3 +77,15 @@
 		aria-hidden={label ? undefined : 'true'}
 	>{descriptor.char}</span>
 {/if}
+
+<style>
+	.hiai-emoji-svg :global(svg) {
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+	.hiai-emoji-pixelated {
+		image-rendering: pixelated;
+		image-rendering: crisp-edges;
+	}
+</style>

@@ -10,6 +10,7 @@
     "README.md",
     "MIGRATION.md",
     "LICENSE",
+    "NOTICE",
     "CHANGELOG.md"
   ],
   "publishConfig": {
@@ -148,6 +149,8 @@
     "test:watch": "node_modules/.bin/vitest"
   },
   "dependencies": {
+    "@dicebear/core": "^9.2.2",
+    "@dicebear/fun-emoji": "^9.4.3",
     "bits-ui": "^2.18.1",
     "clsx": "^2.1.1",
     "lucide-svelte": "^0.577.0",
@@ -229,23 +232,59 @@
     "prosemirror-docx": "^0.6.1"
   },
   "peerDependenciesMeta": {
-    "@sveltejs/kit": { "optional": true },
-    "@tiptap/core": { "optional": true },
-    "@tiptap/extension-code-block-lowlight": { "optional": true },
-    "@tiptap/extension-collaboration": { "optional": true },
-    "@tiptap/extension-collaboration-caret": { "optional": true },
-    "@tiptap/extension-highlight": { "optional": true },
-    "@tiptap/extension-image": { "optional": true },
-    "@tiptap/extension-link": { "optional": true },
-    "@tiptap/extension-list": { "optional": true },
-    "@tiptap/extension-table": { "optional": true },
-    "@tiptap/extension-text-align": { "optional": true },
-    "@tiptap/markdown": { "optional": true },
-    "@tiptap/pm": { "optional": true },
-    "@tiptap/starter-kit": { "optional": true },
-    "lowlight": { "optional": true },
-    "svelte-tiptap": { "optional": true },
-    "docx": { "optional": true },
-    "prosemirror-docx": { "optional": true }
+    "@sveltejs/kit": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-code-block-lowlight": {
+      "optional": true
+    },
+    "@tiptap/extension-collaboration": {
+      "optional": true
+    },
+    "@tiptap/extension-collaboration-caret": {
+      "optional": true
+    },
+    "@tiptap/extension-highlight": {
+      "optional": true
+    },
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-link": {
+      "optional": true
+    },
+    "@tiptap/extension-list": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/extension-text-align": {
+      "optional": true
+    },
+    "@tiptap/markdown": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "lowlight": {
+      "optional": true
+    },
+    "svelte-tiptap": {
+      "optional": true
+    },
+    "docx": {
+      "optional": true
+    },
+    "prosemirror-docx": {
+      "optional": true
+    }
   }
 }

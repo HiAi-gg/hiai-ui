@@ -1,23 +1,14 @@
 /**
- * @hiai-gg/hiai-ui — Pluggable Emoji Registry (no bundled artwork packs)
- *
- * Register any emoji pack (custom SVG URL, inline SVG, WebP/APNG, or Svelte component)
- * without baking artwork licenses or opinions into the UI core.
- *
- * Example:
- *   registerEmojiSet(createUrlEmojiSet({
- *     id: 'custom-svg',
- *     label: 'Custom SVG',
- *     baseUrl: '/emoji',
- *     ext: 'svg',
- *     map: { rocket: '1f680', fire: '1f525' },
- *   }));
+ * @hiai-gg/hiai-ui — Pluggable Emoji Registry
+ * Supports built-in packs (Dotto Pixel, Fun Emoji / DiceBear, Iconic Drills, Beedii Doodle),
+ * system Unicode fallback, and custom packs via `registerEmojiSet()`.
  */
 import type { Component } from 'svelte';
 
 export type EmojiRenderDescriptor =
-	| { type: 'img'; src: string; alt?: string }
-	| { type: 'svg'; html: string }
+	| { type: 'img'; src: string; alt?: string; pixelated?: boolean }
+	| { type: 'svg'; html: string; pixelated?: boolean }
+	| { type: 'font-glyph'; char: string; fontFamily: string }
 	| { type: 'component'; component: Component<{ size?: number; class?: string; label?: string }> }
 	| { type: 'unicode'; char: string };
 
@@ -57,6 +48,13 @@ export const DEFAULT_EMOJI_UNICODE: Readonly<Record<string, string>> = {
 	coffee: '☕',
 	compass: '🧭',
 	shield: '🛡️',
+	smile: '🙂',
+	happy: '😀',
+	laugh: '😂',
+	love: '🥰',
+	cool: '😎',
+	wink: '😉',
+	party: '🎉',
 };
 
 const NATIVE_ADAPTER: EmojiSetAdapter = {
@@ -90,14 +88,11 @@ export function listEmojiSets(): EmojiSetAdapter[] {
 export interface UrlEmojiSetConfig {
 	id: string;
 	label: string;
-	/** Base URL without trailing slash, e.g. "/assets/emoji" or "https://cdn.example.com/emoji" */
 	baseUrl: string;
-	/** File extension without leading dot, e.g. "svg", "webp", "png" */
 	ext: string;
-	/** Optional map from shortcode -> filename stem (e.g. { rocket: "1f680" }) */
 	map?: Readonly<Record<string, string>>;
-	/** Optional unicode fallback map when an entry is missing */
 	fallback?: Readonly<Record<string, string>>;
+	pixelated?: boolean;
 }
 
 export function createUrlEmojiSet(config: UrlEmojiSetConfig): EmojiSetAdapter {
@@ -110,7 +105,12 @@ export function createUrlEmojiSet(config: UrlEmojiSetConfig): EmojiSetAdapter {
 			const key = nameOrChar.replace(/^:+|:+$/g, '').toLowerCase();
 			const stem = config.map?.[key];
 			if (stem) {
-				return { type: 'img', src: `${base}/${stem}.${ext}`, alt: key };
+				return {
+					type: 'img',
+					src: `${base}/${stem}.${ext}`,
+					alt: key,
+					pixelated: config.pixelated,
+				};
 			}
 			const char = config.fallback?.[key] ?? DEFAULT_EMOJI_UNICODE[key] ?? nameOrChar;
 			return { type: 'unicode', char };
