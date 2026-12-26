@@ -3,7 +3,7 @@ import { Popover as PopoverPrimitive } from "bits-ui";
 import type { Snippet } from "svelte";
 
 let {
-	open = $bindable(),
+	open = $bindable(false),
 	children,
 	...restProps
 }: PopoverPrimitive.RootProps & { children?: Snippet } = $props();

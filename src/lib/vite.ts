@@ -62,7 +62,7 @@ function getLucideIconMap(): Map<string, string> {
 }
 
 const IMPORT_LUCIDE_RE =
-	/\bimport\s+(?!type\b)\{([\s\S]*?)\}\s*from\s*(['"])lucide-svelte\2\s*;?/g;
+	/\bimport\s+(?!type\b)\{([^}]*)\}\s*from\s*(['"])lucide-svelte\2\s*;?/g;
 
 export function rewriteLucideImports(code: string, iconMap = getLucideIconMap()): string | null {
 	if (!code.includes("lucide-svelte") || iconMap.size === 0) return null;
@@ -110,6 +110,7 @@ export function rewriteLucideImports(code: string, iconMap = getLucideIconMap())
 export function hiaiUi() {
 	return {
 		name: "hiai-ui",
+		enforce: "pre" as const,
 		config() {
 			return {
 				optimizeDeps: {
