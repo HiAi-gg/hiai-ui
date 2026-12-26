@@ -33,8 +33,8 @@ function getLucideIconMap(): Map<string, string> {
 	const map = new Map<string, string>();
 	try {
 		const req = createRequire(import.meta.url);
-		const pkgPath = req.resolve("lucide-svelte/package.json");
-		const distDir = join(dirname(pkgPath), "dist");
+		const entryPath = req.resolve("lucide-svelte");
+		const distDir = dirname(entryPath);
 
 		const iconsIndex = readFileSync(join(distDir, "icons", "index.js"), "utf8");
 		const iconRe = /default\s+as\s+([A-Za-z0-9_]+)\s*\}\s*from\s*['"]\.\/([^'"]+?)(?:\.svelte|\.js)?['"]/g;
