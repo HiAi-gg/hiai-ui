@@ -188,6 +188,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "svelte-package -i src -o dist",
+    "build:playground": "BUILD_PLAYGROUND=1 PUBLIC_BASE_PATH=/ui vite build",
     "prepublishOnly": "bun run build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:oss": "bun scripts/oss-hygiene-check.ts",
@@ -208,6 +209,7 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "^7.0.1",
+    "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^2.70.3",
     "@sveltejs/package": "^2.3.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",

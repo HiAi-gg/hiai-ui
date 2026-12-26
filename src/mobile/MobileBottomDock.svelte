@@ -78,6 +78,10 @@
 					: 'md:hidden',
 	);
 
+	const mobileOnlyKey = $derived(
+		mobileOnly === false ? 'false' : mobileOnly === true ? 'md' : mobileOnly,
+	);
+
 	const tabEls = new Map<string, HTMLElement>();
 
 	function registerTab(node: HTMLElement, id: string) {
@@ -105,30 +109,44 @@
 		if (!publishOffset || typeof document === 'undefined') return;
 		const root = document.documentElement;
 		if (!dockEl || dismissed || hidden) {
-			root.style.setProperty('--bottom-nav-offset', '0px');
+			root.style.removeProperty('--mobile-dock-height');
 			return;
 		}
 		const update = () => {
 			if (!dockEl || dismissed || hidden) {
-				root.style.setProperty('--bottom-nav-offset', '0px');
+				root.style.removeProperty('--mobile-dock-height');
 				return;
 			}
 			const style = getComputedStyle(dockEl);
 			if (style.display === 'none' || style.visibility === 'hidden') {
-				root.style.setProperty('--bottom-nav-offset', '0px');
 				return;
 			}
 			const rect = dockEl.getBoundingClientRect();
-			root.style.setProperty('--bottom-nav-offset', rect.height > 0 ? `${Math.ceil(rect.height)}px` : '0px');
+			if (rect.height > 0) {
+				root.style.setProperty('--mobile-dock-height', `${Math.ceil(rect.height)}px`);
+			}
 		};
 		update();
+		queueMicrotask(update);
+		const raf = typeof requestAnimationFrame !== 'undefined' ? requestAnimationFrame(update) : 0;
+		const settleTimer = window.setTimeout(update, 60);
 		const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
 		ro?.observe(dockEl);
 		window.addEventListener('resize', update, { passive: true });
+		window.addEventListener('orientationchange', update, { passive: true });
+		const mql =
+			mobileOnly !== false && typeof window.matchMedia === 'function'
+				? window.matchMedia(mobileOnly === 'sm' ? '(max-width: 639px)' : mobileOnly === 'lg' ? '(max-width: 1023px)' : '(max-width: 767px)')
+				: null;
+		mql?.addEventListener?.('change', update);
 		return () => {
+			if (raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(raf);
+			window.clearTimeout(settleTimer);
 			ro?.disconnect();
 			window.removeEventListener('resize', update);
-			root.style.setProperty('--bottom-nav-offset', '0px');
+			window.removeEventListener('orientationchange', update);
+			mql?.removeEventListener?.('change', update);
+			root.style.removeProperty('--mobile-dock-height');
 		};
 	});
 
@@ -177,6 +195,9 @@
 		aria-label={ariaLabel}
 		data-slot="mobile-bottom-dock"
 		data-variant={variant}
+		data-mobile-only={mobileOnlyKey}
+		data-publish-offset={publishOffset ? 'true' : undefined}
+		data-hidden={hidden ? 'true' : undefined}
 		class={cn(
 			'fixed inset-x-0 bottom-0 transition-transform duration-200 ease-out',
 			variant === 'floating-icons' && 'pointer-events-none',

@@ -133,7 +133,7 @@ console.log(km, formatCoords(-9.14, 38.72)); // 5416 "38.72° N, 9.14° W"`;
 	<div class="hiai-surface space-y-5 p-5" data-slot="card">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<div>
-				<h3 class="text-base font-bold text-foreground">Data Visualization (`@hiai-gg/hiai-ui/charts`)</h3>
+				<h3 class="text-base font-bold text-foreground">Data Visualization (<code>@hiai-gg/hiai-ui/charts</code>)</h3>
 				<p class="text-xs text-muted-foreground">Zero-dependency theme-reactive SVG charts with interactive hover &amp; keyboard inspection.</p>
 			</div>
 			<TimeRangeSelector bind:value={timeRange} />
@@ -197,8 +197,8 @@ console.log(km, formatCoords(-9.14, 38.72)); // 5416 "38.72° N, 9.14° W"`;
 			<h3 class="text-sm font-bold uppercase tracking-wider text-muted-foreground">Resizable SplitPane &amp; CodeBlock</h3>
 			<span class="font-mono text-xs text-muted-foreground">Split: {splitRatio}% / {100 - splitRatio}%</span>
 		</div>
-		<div class="h-[220px]">
-			<SplitPane bind:ratio={splitRatio}>
+		<div class="min-h-[300px] md:h-[220px]">
+			<SplitPane bind:ratio={splitRatio} stackOnMobile={true}>
 				{#snippet first()}
 					<div class="flex h-full flex-col justify-center gap-2 p-5">
 						<h4 class="text-sm font-bold text-foreground">Drag the divider or press Arrow keys</h4>

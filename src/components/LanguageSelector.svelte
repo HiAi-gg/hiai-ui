@@ -39,6 +39,8 @@
 		preserveOrder?: boolean;
 		/** localStorage key for persisting the selected language. Pass '' to disable persistence. */
 		storageKey?: string;
+		/** Hide the 2-letter code label on narrow mobile screens (<640px) to save header width. */
+		compactOnMobile?: boolean;
 	}
 
 	let {
@@ -49,7 +51,8 @@
 		align = 'right',
 		rtlLanguages = ['ar', 'he', 'ur', 'fa'],
 		preserveOrder = false,
-		storageKey = 'hiai-language'
+		storageKey = 'hiai-language',
+		compactOnMobile = false
 	}: Props = $props();
 
 	let isOpen = $state(false);
@@ -179,7 +182,8 @@
 		aria-expanded={isOpen}
 		aria-label="Select language"
 		class={cn(
-			'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-sm text-foreground',
+			'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background text-sm text-foreground',
+			compactOnMobile ? 'px-2 sm:px-2.5' : 'px-2.5',
 			'transition-colors hover:bg-accent hover:text-accent-foreground',
 			'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background'
 		)}
@@ -202,7 +206,7 @@
 				{active.code.toUpperCase().slice(0, 2)}
 			</span>
 		{/if}
-		<span class="text-xs font-bold uppercase tracking-wider">{active.code}</span>
+		<span class={cn('text-xs font-bold uppercase tracking-wider', compactOnMobile && 'hidden sm:inline')}>{active.code}</span>
 		<svg
 			class={cn('h-3 w-3 text-muted-foreground transition-transform', isOpen && 'rotate-180')}
 			fill="none"
@@ -220,7 +224,7 @@
 			aria-label="Available languages"
 			dir={isRtl ? 'rtl' : 'ltr'}
 			class={cn(
-				'absolute top-full mt-2 w-56 max-h-[28rem] overflow-y-auto rounded-[var(--radius-control)] border border-border bg-popover py-1 text-popover-foreground shadow-xl',
+				'absolute top-full mt-2 w-56 max-w-[calc(100vw-1.5rem)] max-h-[28rem] overflow-y-auto rounded-[var(--radius-control)] border border-border bg-popover py-1 text-popover-foreground shadow-xl',
 				dropdownAlignClass
 			)}
 			style="z-index: var(--z-popover, 80);"

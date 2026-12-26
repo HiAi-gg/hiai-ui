@@ -30,7 +30,7 @@
 	role="group"
 	aria-label="Preview viewport width"
 	data-slot="viewport-switcher"
-	class={cn('inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/60 p-1', className)}
+	class={cn('inline-flex max-w-full flex-wrap items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/60 p-1', className)}
 >
 	{#each PRESETS as p (p.width)}
 		{@const active = value === p.width}
@@ -39,7 +39,7 @@
 			aria-pressed={active}
 			onclick={() => { value = p.width; onchange?.(p.width); }}
 			class={cn(
-				'inline-flex items-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2.5 py-1 text-[11px] font-semibold transition-colors',
+				'inline-flex items-center gap-1 rounded-[calc(var(--radius-control)-2px)] px-2 py-1 text-[11px] font-semibold transition-colors sm:gap-1.5 sm:px-2.5',
 				active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
 			)}
 		>

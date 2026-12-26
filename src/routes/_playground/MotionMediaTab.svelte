@@ -86,7 +86,7 @@
 	<ScrollScene
 		badge="INTERACTIVE SCROLL VIDEO"
 		title="Scroll-scrubbed frame timeline & milestone reveal"
-		subtitle="Attach any MP4/WebM `videoSrc` to scrub real frames on scroll, or run this built-in zero-network Canvas 2D reel."
+		subtitle="Attach any MP4/WebM videoSrc to scrub real frames on scroll, or run this built-in zero-network Canvas 2D reel."
 	/>
 
 	<div class="grid gap-4 md:grid-cols-3">

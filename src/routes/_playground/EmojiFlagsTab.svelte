@@ -56,13 +56,13 @@
 				<p class="text-xs text-muted-foreground">Every pack renders ALL items with its own sticker icon. Click any item to copy its component tag.</p>
 			</div>
 			<div class="flex flex-wrap items-center gap-3">
-				<div class="relative">
+				<div class="relative flex-1 sm:flex-none">
 					<Search class="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
 					<input
 						type="search"
 						bind:value={emojiSearch}
 						placeholder="Search emoji..."
-						class="h-8 w-44 rounded-[var(--radius-control)] border border-input bg-background pl-8 pr-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+						class="h-8 w-full min-w-[140px] rounded-[var(--radius-control)] border border-input bg-background pl-8 pr-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:w-44"
 					/>
 				</div>
 				<label class="flex items-center gap-2 text-xs text-muted-foreground">

@@ -643,17 +643,17 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 
 <ReadingProgress />
 
-<div class="relative min-h-screen overflow-x-clip pb-28 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
+<div class="relative min-h-screen overflow-x-clip pb-36 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
 	<!-- Clean, Minimal Header -->
 	<header
 		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)]/95 backdrop-blur-md"
 		style="z-index: var(--z-header, 40);"
 	>
-		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
-			<div class="flex min-w-0 items-center gap-2">
+		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-4">
+			<div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
 				<a
 					href="https://hiai.gg"
-					class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+					class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card px-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:px-2.5"
 					aria-label="Back to hiai.gg"
 				>
 					<ArrowLeft class="h-3.5 w-3.5 {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
@@ -663,22 +663,22 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					type="button"
 					onclick={goHome}
 					aria-label="Return to HiAi-UI overview"
-					class="flex min-w-0 items-center gap-2 rounded-md text-left transition-opacity hover:opacity-80"
+					class="flex shrink-0 items-center gap-1.5 rounded-md text-left transition-opacity hover:opacity-80 sm:gap-2"
 				>
 					<HiAiUiLogo size={26} />
-					<span class="truncate text-sm font-bold tracking-tight text-foreground sm:text-base">{t.title}</span>
+					<span class="whitespace-nowrap text-sm font-bold tracking-tight text-foreground sm:text-base">{t.title}</span>
 				</button>
 				<span class="hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground sm:inline-flex">
 					v1.8
 				</span>
 			</div>
 
-			<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+			<div class="flex shrink-0 items-center gap-1 sm:gap-2">
 				<button
 					type="button"
 					onclick={() => (searchOpen = true)}
 					aria-label="Search (Ctrl+K or Command+K)"
-					class="hiai-expand-input inline-flex h-8 items-center justify-between gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs text-muted-foreground hover:border-primary hover:text-foreground active:scale-[0.97] md:w-32 md:hover:w-48 md:focus-visible:w-48"
+					class="hiai-expand-input inline-flex h-8 items-center justify-between gap-1.5 rounded-full border border-border bg-card px-2 text-xs text-muted-foreground hover:border-primary hover:text-foreground active:scale-[0.97] sm:px-2.5 md:w-32 md:hover:w-48 md:focus-visible:w-48"
 				>
 					<span class="inline-flex items-center gap-1.5">
 						<Search class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -691,7 +691,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					onclick={() => (shortcutsOpen = true)}
 					aria-label="Keyboard & touch shortcuts (?)"
 					title="Shortcuts (?)"
-					class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+					class="hidden h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:inline-flex"
 				>
 					<Keyboard class="h-3.5 w-3.5" aria-hidden="true" />
 				</button>
@@ -699,6 +699,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					languages={[...TOP_WORLD_LANGUAGES]}
 					current={locale}
 					preserveOrder={true}
+					compactOnMobile={true}
 					storageKey="hiai-playground-lang"
 					onSelect={(code) => (locale = code as WorldLocaleCode)}
 				/>
@@ -718,11 +719,11 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 			<div class="relative flex flex-col gap-5">
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<Breadcrumbs items={[{ label: 'hiai.gg', href: 'https://hiai.gg' }, { label: 'HiAi-UI' }]} />
-					<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">11 Styles</span>
-						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">38 Palettes · 76 Schemes</span>
-						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">13 Fonts</span>
-						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">Lark 60 · 7 Packs</span>
+					<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold sm:text-[11px]">
+						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">11 Styles</span>
+						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">38 Palettes · 76 Schemes</span>
+						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">13 Fonts</span>
+						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">Lark 60 · 7 Packs</span>
 					</div>
 				</div>
 
@@ -730,16 +731,16 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					<div class="max-w-2xl space-y-2">
 						<div class="flex items-center gap-3">
 							<HiAiUiLogo size={42} class="hidden sm:block" />
-							<h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+							<h1 class="text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
 								HiAi-UI Design System
 							</h1>
 						</div>
 						<p class="text-sm text-muted-foreground sm:text-base">{t.subtitle}</p>
 					</div>
 
-					<div class="flex shrink-0 flex-wrap gap-2">
-						<Button onclick={() => goToWorkspace('carousels')}>Explore Carousels</Button>
-						<Button variant="outline" onclick={() => goToWorkspace('commerce')}>Products &amp; Services</Button>
+					<div class="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">
+						<Button class="flex-1 sm:flex-none" onclick={() => goToWorkspace('carousels')}>Explore Carousels</Button>
+						<Button class="flex-1 sm:flex-none" variant="outline" onclick={() => goToWorkspace('commerce')}>Products &amp; Services</Button>
 					</div>
 				</div>
 
@@ -829,7 +830,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 							loop={true}
 							autoplay={4200}
 							pagination="dots"
-							controls="overlay"
+							controls="bottom"
 							ariaLabel="Overview highlights"
 						>
 							{#snippet slide(s)}

@@ -796,3 +796,23 @@ textarea {
 	animation: none !important;
 	transform: scaleX(1) !important;
 }
+
+/* Zero-FOUC responsive MobileBottomDock clearance — updates instantly on SSR, mount, resize & dismiss */
+:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="false"]:not([data-hidden="true"])) {
+	--bottom-nav-offset: var(--mobile-dock-height, 68px);
+}
+@media (max-width: 1023px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="lg"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}
+@media (max-width: 767px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="md"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}
+@media (max-width: 639px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="sm"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}

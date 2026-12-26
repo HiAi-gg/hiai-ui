@@ -42,8 +42,8 @@
 	data-slot="floating-dock"
 	data-position={position}
 	class={cn(
-		'pointer-events-none fixed flex flex-col gap-2.5 transition-[bottom] duration-200 ease-out',
-		position === 'bottom-left' ? 'left-4 items-start' : 'right-4 items-end',
+		'pointer-events-none fixed flex flex-col gap-2.5',
+		position === 'bottom-left' ? 'left-3 items-start sm:left-4' : 'right-3 items-end sm:right-4',
 		className,
 	)}
 	style="z-index: var(--z-floating, 50); bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom));"

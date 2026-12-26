@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Storefront v2 & privacy controls:** `StorefrontHeader`, `StorefrontHero`, `StorefrontCollection`, `ProductCard` v2 (`variant`, `offerUnavailable`, `affiliateDisclosure`, `favorite`), `PrivacyDataPanel`, and Clear/Delete Data drawer inside `AiAssistantWindow`.
 - **World Map, Charts & Carousels (v1.5–v1.7):** Zero-dep `InteractiveMap` (Equal Earth, 3D Globe, Mercator, wheel zoom), `Sparkline`/`BarChart`/`DonutChart`/`AreaChart` (1:1 SVG, unclipped hover), universal `Carousel`/`MediaCarousel`/`CarouselMenu`, and unified 60-sticker Lark set (`Lark.Tours`).
 - **DocsMint.com TipTap v3.35 editor & drag-and-drop:** Visual/Markdown/JSON modes with synced emoji packs, plus tilted white pencil **H** logo (`HiAiUiLogo`).
+- **Motion & micro-interactions:** Focus-expanding `SearchBar` & `Input`, tactile button press/lift transitions, circular autoplay carousels with WCAG 2.2.2 pause/play toggle & progress bar, 3-layer native CSS Scroll-Driven `ParallaxBand`, 6-preset `Reveal`, and `ScrollScene` scroll-scrubbed reel/video.
+- **Static playground build (`build:playground`):** Standalone `@sveltejs/adapter-static` export mounted cleanly at `/ui` (`https://hiai.gg/ui`).
+- **Mobile polish:** `compactOnMobile` option on `LanguageSelector`, non-truncating `HiAi-UI` mobile header (`360px`/`390px`), `stackOnMobile` on `SplitPane`, responsive `ViewportSwitcher`, and immediate `--bottom-nav-offset` sync in `MobileBottomDock`.
 
 ### Fixed
 - Full-row pointer/touch drag-and-drop in `SortableList` and `HotspotImage` (`window` listeners, 4px click-vs-drag threshold, `position: absolute` ghost immune to `backdrop-filter`).

@@ -19,6 +19,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: OSS hygiene check
+        run: bun run check:oss
+
       # Dist is gitignored. DistConsumerFixture imports package exports that
       # resolve to dist/; svelte-check must run after svelte-package.
       - name: Build package

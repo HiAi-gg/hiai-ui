@@ -12,6 +12,8 @@
 		ratio?: number;
 		min?: number;
 		max?: number;
+		/** Stack horizontal panes vertically on narrow mobile viewports (<768px). */
+		stackOnMobile?: boolean;
 		first: Snippet;
 		second: Snippet;
 		class?: string;
@@ -22,6 +24,7 @@
 		ratio = $bindable(50),
 		min = 20,
 		max = 80,
+		stackOnMobile = false,
 		first,
 		second,
 		class: className = '',
@@ -78,9 +81,16 @@
 	bind:this={containerEl}
 	data-slot="split-pane"
 	data-direction={direction}
-	class={cn('flex h-full w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-card', isH ? 'flex-row' : 'flex-col', className)}
+	class={cn(
+		'flex h-full w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-card',
+		isH ? (stackOnMobile ? 'flex-col md:flex-row' : 'flex-row') : 'flex-col',
+		className,
+	)}
 >
-	<div class="min-h-0 min-w-0 overflow-auto" style={isH ? `width: ${ratio}%;` : `height: ${ratio}%;`}>
+	<div
+		class={cn('min-h-0 min-w-0 overflow-auto', isH && stackOnMobile && 'max-md:!w-full max-md:border-b max-md:border-border')}
+		style={isH ? `width: ${ratio}%;` : `height: ${ratio}%;`}
+	>
 		{@render first()}
 	</div>
 
@@ -99,7 +109,7 @@
 		ondblclick={() => (ratio = 50)}
 		class={cn(
 			'relative shrink-0 bg-border transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none',
-			isH ? 'w-1.5 cursor-col-resize' : 'h-1.5 cursor-row-resize',
+			isH ? (stackOnMobile ? 'hidden md:block md:w-1.5 md:cursor-col-resize' : 'w-1.5 cursor-col-resize') : 'h-1.5 cursor-row-resize',
 			dragging && 'bg-primary',
 		)}
 		style="touch-action: none;"
