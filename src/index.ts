@@ -52,7 +52,11 @@ export {
 } from './components/SiteHeader.svelte';
 export { default as ClassicHeader } from './components/header/ClassicHeader.svelte';
 export { default as HeaderLogo } from './components/header/HeaderLogo.svelte';
-export { default as HeaderNav } from './components/header/HeaderNav.svelte';
+export {
+	default as HeaderNav,
+	type HeaderNavChildItem,
+	type HeaderNavGroup,
+} from './components/header/HeaderNav.svelte';
 export { default as MobileBurger } from './components/header/MobileBurger.svelte';
 export { default as QuickContact } from './components/QuickContact.svelte';
 export { default as LegalPage } from './components/LegalPage.svelte';

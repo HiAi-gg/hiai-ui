@@ -10,6 +10,7 @@
 	} from '../../components/ui/select/index.js';
 	import type { MobileDrawerVariant } from '../../mobile/index.js';
 	import type { WindowPresentationMode } from '../../floating/index.js';
+	import { HeaderNav, type HeaderNavItem } from '../../chrome/index.js';
 
 	interface Props {
 		previewDockOnDesktop: boolean;
@@ -52,6 +53,43 @@
 		headerSearchMode,
 		onSetHeaderSearchMode,
 	}: Props = $props();
+
+	const SHOWCASE_TOP_NAV: ReadonlyArray<HeaderNavItem> = [
+		{
+			id: 'components',
+			label: 'Components',
+			children: [
+				{ label: 'Buttons & Forms', description: 'Tactile controls & validation', href: '#controls' },
+				{ label: 'Carousels', description: 'Photo, video & quote rails', href: '#carousels' },
+				{ label: 'Maps & Charts', description: 'Zero-dep SVG data viz', href: '#map-data' },
+			],
+		},
+		{
+			id: 'shop',
+			label: 'Shop & Markets',
+			align: 'end',
+			groups: [
+				{
+					title: 'Regions',
+					items: [
+						{ label: 'Europe (EU)', description: 'EUR · Multi-language', href: '#commerce' },
+						{ label: 'United Kingdom', description: 'GBP · Local offers', href: '#commerce' },
+						{ label: 'USA & Canada', description: 'USD / CAD catalogs', href: '#commerce' },
+						{ label: 'Brasil', description: 'BRL · PT-BR storefront', href: '#commerce' },
+					],
+				},
+				{
+					title: 'Collections',
+					items: [
+						{ label: 'Featured Finds', description: 'Editorial picks & cutouts', badge: 'Hot', href: '#commerce' },
+						{ label: 'Tech & Desk', description: 'Minimal gear guides', href: '#commerce' },
+						{ label: 'Home & Gifts', description: 'Curated seasonal boards', href: '#studio-kits' },
+					],
+				},
+			],
+		},
+		{ label: 'About', href: '#usage-rules' },
+	];
 </script>
 
 <section id="contacts-ai" class="scroll-mt-24 space-y-5">
@@ -60,6 +98,21 @@
 		<p class="text-xs text-muted-foreground sm:text-sm">
 			All interactive chrome controls moved out of the Hero for a clean landing screen. Test swipe-down sheets, swipe-sideways drawers, roving dock arrows, and 3-mode contact/AI windows here.
 		</p>
+	</div>
+
+	<!-- Desktop Top Dropdown & Mega-Menu -->
+	<div class="hiai-surface relative z-20 space-y-3 p-5" data-slot="card">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<div>
+				<h3 class="text-base font-bold text-foreground">Desktop Top Dropdown &amp; Mega-Menu (<code>HeaderNav</code>)</h3>
+				<p class="text-xs text-muted-foreground">Hover or click triggers for single-column dropdowns or multi-column mega-menus with keyboard support.</p>
+			</div>
+			<span class="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-medium text-accent-foreground">Hover + Click</span>
+		</div>
+		<div class="flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-background/80 px-4 py-2">
+			<span class="text-xs font-bold tracking-tight text-foreground">Store Demo</span>
+			<HeaderNav items={SHOWCASE_TOP_NAV} class="!flex flex-wrap" ariaLabel="Showcase top dropdown navigation" />
+		</div>
 	</div>
 
 	<!-- Mobile Lab -->

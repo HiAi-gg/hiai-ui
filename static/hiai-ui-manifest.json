@@ -1,6 +1,6 @@
 {
   "name": "HiAi-UI",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "license": "MIT",
   "homepage": "https://hiai.gg/ui",
   "docs": {
@@ -16,13 +16,13 @@
   "packages": {
     "ui": {
       "name": "@hiai-gg/hiai-ui",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "repository": "https://github.com/HiAi-gg/hiai-ui",
       "install": "bun add @hiai-gg/hiai-ui"
     },
     "sdk": {
       "name": "@hiai-gg/hiai-sdk",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "repository": "https://github.com/HiAi-gg/hiai-sdk",
       "install": "bun add @hiai-gg/hiai-sdk"
     }

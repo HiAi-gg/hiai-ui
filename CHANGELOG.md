@@ -5,6 +5,16 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.2] - 2026-12-26
+
+### Added
+- **Desktop Top Dropdown & Mega-Menu (`HeaderNav`):** Upgraded `HeaderNav` with single-column dropdowns (`children`), multi-column mega-menus (`groups`), hover-intent (`140ms`), keyboard navigation (`ArrowUp`/`ArrowDown`/`Escape`), RTL-safe alignment, and live showcase in both the playground top bar and `Mobile & AI` tab.
+- **Clear npm, GitHub & Usage Rules on Playground:** Added direct package links (`npm UI`, `npm SDK`, `GitHub UI`, `GitHub SDK`, `Releases`, and AI/Agent rules) to the Hero and Legal/API tab, plus a dedicated **Packages, Links & Usage Rules** card (`#usage-rules`) on Overview with 6 concise integration rules and copyable install commands.
+- **npm Metadata:** Added `bugs` and `keywords` fields to `package.json`.
+
+### Fixed
+- **Leaner npm tarball:** Excluded `dist/routes/` (28 internal playground route files) from the published library package via `"!dist/routes/"`.
+
 ## [1.8.1] - 2026-12-26
 
 ### Added

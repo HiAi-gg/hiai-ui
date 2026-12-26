@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import MobileBottomDock from './MobileBottomDock.svelte';
 import FloatingDock from '../floating/FloatingDock.svelte';
 import FloatingContacts from '../floating/FloatingContacts.svelte';
+import HeaderNav from '../components/header/HeaderNav.svelte';
 import Emoji from '../emoji/Emoji.svelte';
 import { createUrlEmojiSet, registerEmojiSet, unregisterEmojiSet } from '../emoji/registry.js';
 
@@ -73,6 +74,54 @@ describe('MobileBottomDock (HiAi-Sound pattern)', () => {
 
 		await fireEvent.click(restore);
 		expect(container.querySelector('[data-variant="floating-icons"]')).not.toBeNull();
+	});
+});
+
+describe('HeaderNav desktop dropdown & mega-menu', () => {
+	it('opens dropdown and mega-menu panels, triggers onSelect, and dismisses on Escape and outside pointerdown', async () => {
+		let picked = '';
+		const { getByRole, queryByRole } = render(HeaderNav, {
+			props: {
+				openOnHover: false,
+				items: [
+					{
+						id: 'docs',
+						label: 'Docs',
+						children: [
+							{ label: 'Getting started', description: 'Quick setup', onSelect: () => { picked = 'start'; } },
+						],
+					},
+					{
+						id: 'mega',
+						label: 'Explore',
+						groups: [
+							{ title: 'Group A', items: [{ label: 'Studio', href: '#studio' }] },
+							{ title: 'Group B', items: [{ label: 'Shop', href: '#shop' }] },
+						],
+					},
+				],
+			},
+		});
+
+		const docsTrigger = getByRole('button', { name: 'Docs' });
+		await fireEvent.click(docsTrigger);
+		expect(getByRole('menu', { name: 'Docs' })).toBeTruthy();
+
+		await fireEvent.click(getByRole('menuitem', { name: /Getting started/i }));
+		expect(picked).toBe('start');
+		expect(queryByRole('menu', { name: 'Docs' })).toBeNull();
+
+		const megaTrigger = getByRole('button', { name: 'Explore' });
+		await fireEvent.click(megaTrigger);
+		expect(getByRole('menu', { name: 'Explore' })).toBeTruthy();
+
+		await fireEvent.keyDown(window, { key: 'Escape' });
+		expect(queryByRole('menu', { name: 'Explore' })).toBeNull();
+
+		await fireEvent.click(megaTrigger);
+		expect(getByRole('menu', { name: 'Explore' })).toBeTruthy();
+		await fireEvent.pointerDown(document.body);
+		expect(queryByRole('menu', { name: 'Explore' })).toBeNull();
 	});
 });
 

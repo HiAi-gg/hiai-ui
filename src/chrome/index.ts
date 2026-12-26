@@ -34,4 +34,10 @@ export {
 export { default as AgeGate } from './AgeGate.svelte';
 export { default as SplitPane } from './SplitPane.svelte';
 export { default as PwaInstallPrompt } from './PwaInstallPrompt.svelte';
+export {
+	default as HeaderNav,
+	type HeaderNavItem,
+	type HeaderNavChildItem,
+	type HeaderNavGroup,
+} from '../components/header/HeaderNav.svelte';
 export { default as Breadcrumbs, type BreadcrumbItem } from '../components/ui/navigation/Breadcrumbs.svelte';

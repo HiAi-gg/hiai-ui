@@ -23,6 +23,9 @@
 		Map as MapIcon,
 		TextCursorInput,
 		PanelTop,
+		ExternalLink,
+		BookOpen,
+		Copy,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext, type ThemeStyleId } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem, type MobileDrawerVariant } from '../mobile/index.js';
@@ -62,6 +65,8 @@
 		SearchModal,
 		KeyboardShortcutsModal,
 		AgeGate,
+		HeaderNav,
+		type HeaderNavItem,
 		type ShortcutGroup,
 	} from '../chrome/index.js';
 	import FontHead from '../components/theme/FontHead.svelte';
@@ -207,6 +212,34 @@
 	let shortcutsOpen = $state(false);
 	let ageGateOpen = $state(false);
 	let showNoise = $state(false);
+
+	const DESKTOP_NAV_ITEMS: ReadonlyArray<HeaderNavItem> = $derived([
+		{
+			id: 'explore',
+			label: 'Explore',
+			align: 'start',
+			groups: [
+				{
+					title: 'Core Kits',
+					items: [
+						{ label: 'Studio & Hotspot', description: 'ThemeScope, SortableList & photo pins', onSelect: () => goToWorkspace('studio-kits') },
+						{ label: 'Carousels', description: 'Autoplay, lightbox & swipe rails', onSelect: () => goToWorkspace('carousels') },
+						{ label: 'Map, Globe & Charts', description: 'Equal Earth, 3D Globe & SVG charts', onSelect: () => goToWorkspace('map-data') },
+						{ label: 'Products & Services', description: 'Storefront cards, details & cart', onSelect: () => goToWorkspace('commerce') },
+					],
+				},
+				{
+					title: 'Resources & Legal',
+					items: [
+						{ label: 'DocsMint Editor', description: 'TipTap v3.35 with emoji sync', onSelect: () => goToWorkspace('editor') },
+						{ label: 'Mobile & AI Windows', description: 'Bottom dock, drawer & chat modes', onSelect: () => goToWorkspace('navigation') },
+						{ label: 'Legal Center', description: 'Privacy, Terms & Cookie tabs', href: `${base}/legal` },
+						{ label: 'npm · @hiai-gg/hiai-ui', description: 'Package registry & versions', href: 'https://www.npmjs.com/package/@hiai-gg/hiai-ui', external: true },
+					],
+				},
+			],
+		},
+	]);
 
 	function handleInlineHeaderSearch(raw: string) {
 		const q = raw.trim().toLowerCase();
@@ -699,6 +732,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				<span class="hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground sm:inline-flex">
 					v1.8
 				</span>
+				<HeaderNav items={DESKTOP_NAV_ITEMS} class="ml-2" ariaLabel="Top navigation" />
 			</div>
 
 			<div class="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -708,7 +742,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 						size="sm"
 						placeholder="Search"
 						ariaLabel="Search"
-						compactClass="w-8 justify-center px-0 md:w-28 md:justify-start md:px-2.5 md:hover:w-40"
+						compactClass="w-8 justify-center px-0 max-md:!w-8 max-md:!px-0 md:w-28 md:justify-start md:px-2.5 md:hover:w-40"
 						onOpenModal={() => (searchOpen = true)}
 					/>
 				{:else}
@@ -815,6 +849,30 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 							<span>{mp.label}</span>
 						</button>
 					{/each}
+				</div>
+
+				<!-- Direct Package, Repo & Rules Links -->
+				<div class="flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-3 text-xs">
+					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+						<span>npm UI</span>
+						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+					</a>
+					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+						<span>npm SDK</span>
+						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+					</a>
+					<a href="https://github.com/HiAi-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+						<span>GitHub UI</span>
+						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+					</a>
+					<a href="https://github.com/HiAi-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+						<span>GitHub SDK</span>
+						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+					</a>
+					<a href="#usage-rules" class="inline-flex h-7 items-center gap-1 rounded-full border border-primary/40 bg-accent/70 px-2.5 font-semibold text-accent-foreground transition-colors hover:border-primary">
+						<BookOpen class="h-3 w-3" aria-hidden="true" />
+						<span>Usage Rules</span>
+					</a>
 				</div>
 			</div>
 		</section>
@@ -964,6 +1022,83 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 						{/each}
 					</div>
 				</div>
+
+				<!-- Packages, Links & Usage Rules -->
+				<section id="usage-rules" class="scroll-mt-24 hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
+					<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+						<div class="space-y-1">
+							<h2 class="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">Packages, Links &amp; Usage Rules</h2>
+							<p class="text-xs text-muted-foreground sm:text-sm">
+								Quick links to npm, GitHub, AI agent rules, and the 6 core rules for integrating <code>@hiai-gg/hiai-ui</code> and <code>@hiai-gg/hiai-sdk</code>.
+							</p>
+						</div>
+						<div class="flex flex-wrap gap-1.5 text-xs">
+							<a href="https://www.npmjs.com/package/@hiai-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 font-semibold text-foreground hover:border-primary">
+								<span>npm UI</span><ExternalLink class="h-3 w-3 text-primary" aria-hidden="true" />
+							</a>
+							<a href="https://www.npmjs.com/package/@hiai-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 font-semibold text-foreground hover:border-primary">
+								<span>npm SDK</span><ExternalLink class="h-3 w-3 text-primary" aria-hidden="true" />
+							</a>
+							<a href="https://github.com/HiAi-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 font-semibold text-foreground hover:border-primary">
+								<span>GitHub UI</span><ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+							</a>
+							<a href="https://github.com/HiAi-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 font-semibold text-foreground hover:border-primary">
+								<span>GitHub SDK</span><ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+							</a>
+							<a href="https://github.com/HiAi-gg/hiai-ui/releases" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-2.5 font-semibold text-foreground hover:border-primary">
+								<span>Releases</span><ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
+							</a>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-2 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3 sm:flex-row sm:items-center sm:justify-between">
+						<code class="truncate font-mono text-xs text-foreground">bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk</code>
+						<div class="flex flex-wrap items-center gap-1.5">
+							<button
+								type="button"
+								onclick={() => {
+									navigator.clipboard?.writeText('bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk');
+									toast.success('Copied Bun install command');
+								}}
+								class="inline-flex h-7 items-center gap-1 rounded-[var(--radius-control)] border border-border bg-card px-2.5 text-[11px] font-semibold text-foreground hover:border-primary"
+							>
+								<Copy class="h-3 w-3" aria-hidden="true" />
+								<span>Copy</span>
+							</button>
+							<a href="{base}/SKILL.md" target="_blank" class="inline-flex h-7 items-center rounded-[var(--radius-control)] border border-border bg-card px-2 text-[11px] font-semibold text-foreground hover:border-primary">SKILL.md</a>
+							<a href="{base}/GEMINI.md" target="_blank" class="inline-flex h-7 items-center rounded-[var(--radius-control)] border border-border bg-card px-2 text-[11px] font-semibold text-foreground hover:border-primary">GEMINI.md</a>
+							<a href="{base}/CLAUDE.md" target="_blank" class="inline-flex h-7 items-center rounded-[var(--radius-control)] border border-border bg-card px-2 text-[11px] font-semibold text-foreground hover:border-primary">CLAUDE.md</a>
+							<a href="{base}/llms.txt" target="_blank" class="inline-flex h-7 items-center rounded-[var(--radius-control)] border border-border bg-card px-2 text-[11px] font-semibold text-foreground hover:border-primary">llms.txt</a>
+						</div>
+					</div>
+
+					<ol class="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3">
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">1. 4-Axis Tokens First</div>
+							<p class="leading-relaxed text-muted-foreground">Style via semantic tokens and <code>ThemeProvider</code> (<code>mode × style × palette × font</code>). Avoid hardcoded hex colors.</p>
+						</li>
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">2. Isolated Previews</div>
+							<p class="leading-relaxed text-muted-foreground">Wrap embedded canvases or live theme previews in <code>&lt;ThemeScope&gt;</code> so host styles and portals never leak.</p>
+						</li>
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">3. Subpath &amp; Lazy Imports</div>
+							<p class="leading-relaxed text-muted-foreground">Import kits by subpath (<code>/studio</code>, <code>/carousel</code>, <code>/map</code>, <code>/charts</code>, <code>/commerce</code>) and lazy-load <code>/editor</code>.</p>
+						</li>
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">4. Browser vs Server SDK</div>
+							<p class="leading-relaxed text-muted-foreground">Use <code>@hiai-gg/hiai-sdk/client</code> or <code>/contracts</code> in browsers; keep HS256 signing, Admin client, and CRM outbox in <code>/server</code>.</p>
+						</li>
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">5. A11y, RTL &amp; Motion</div>
+							<p class="leading-relaxed text-muted-foreground">Keep 44px touch targets, Escape/outside dismissal, <code>dir="rtl"</code>, and <code>prefers-reduced-motion</code> (<code>data-motion="none"</code>).</p>
+						</li>
+						<li class="space-y-1 rounded-[var(--radius-control)] border border-border bg-card p-3.5">
+							<div class="font-bold text-foreground">6. AI Agents &amp; Naming</div>
+							<p class="leading-relaxed text-muted-foreground">Feed <code>SKILL.md</code>, <code>GEMINI.md</code>, <code>CLAUDE.md</code>, or <code>llms.txt</code> to coding agents, and spell the brand <strong>HiAi</strong> / <strong>HiAi-UI</strong>.</p>
+						</li>
+					</ol>
+				</section>
 
 				<!-- Integrated Parallax & Scroll-Scrubbed Video/Element Showcase -->
 				<ParallaxBand depth="medium" class="p-6 sm:p-9">
