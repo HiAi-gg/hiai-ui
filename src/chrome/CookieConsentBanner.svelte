@@ -1,88 +1,262 @@
 <!--
-  @hiai-gg/hiai-ui/chrome — CookieConsentBanner (OSS, zero hardcoded emails/domains)
+  @hiai-gg/hiai-ui/chrome — CookieConsentBanner
+  Granular cookie consent banner with 3 layout variants (`floating`, `bar`, `card`),
+  expandable category toggles synced via cookie-consent.ts, and zero hardcoded domains.
 -->
 <script lang="ts">
+	import { onDestroy } from 'svelte';
+	import { Cookie, SlidersHorizontal, X } from 'lucide-svelte';
+	import { Switch } from '../components/ui/switch/index.js';
+	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
+	import {
+		COOKIE_CONSENT_STORAGE_KEY,
+		DEFAULT_COOKIE_PREFS,
+		readCookiePreferences,
+		saveCookiePreferences,
+		subscribeCookiePreferences,
+		type CookiePreferences,
+	} from './cookie-consent.js';
 
 	interface Props {
 		storageKey?: string;
+		open?: boolean;
+		variant?: 'bar' | 'card' | 'floating';
+		position?: 'bottom-left' | 'bottom-right';
 		title?: string;
 		description?: string;
 		acceptLabel?: string;
 		rejectLabel?: string;
+		customizeLabel?: string;
+		saveLabel?: string;
 		policyHref?: string;
 		policyLabel?: string;
-		onDecision?: (choice: 'accepted' | 'rejected') => void;
+		onDecision?: (choice: 'accepted' | 'rejected' | 'custom') => void;
+		onSavePreferences?: (prefs: CookiePreferences) => void;
 		class?: string;
 	}
 
 	let {
-		storageKey = 'hiai-cookie-consent',
+		storageKey = COOKIE_CONSENT_STORAGE_KEY,
+		open = $bindable<boolean | undefined>(undefined),
+		variant = 'floating',
+		position = 'bottom-left',
 		title = 'Cookie preferences',
-		description = 'We use essential cookies to keep this site working and optional analytics to improve it.',
+		description = 'We use essential cookies to keep this site working and optional cookies for preferences, analytics, and campaigns.',
 		acceptLabel = 'Accept all',
 		rejectLabel = 'Essential only',
+		customizeLabel = 'Customize',
+		saveLabel = 'Save preferences',
 		policyHref,
-		policyLabel = 'Privacy policy',
+		policyLabel = 'Cookie policy',
 		onDecision,
+		onSavePreferences,
 		class: className = '',
 	}: Props = $props();
 
-	let visible = $state(false);
+	let autoVisible = $state(false);
+	let customizing = $state(false);
+	let preferences = $state(DEFAULT_COOKIE_PREFS.preferences);
+	let analytics = $state(DEFAULT_COOKIE_PREFS.analytics);
+	let marketing = $state(DEFAULT_COOKIE_PREFS.marketing);
+
+	const visible = $derived(open !== undefined ? open : autoVisible);
 
 	$effect(() => {
 		if (typeof window === 'undefined') return;
-		try {
-			visible = !window.localStorage.getItem(storageKey);
-		} catch {
-			visible = false;
+		const existing = readCookiePreferences(storageKey);
+		if (existing) {
+			preferences = existing.preferences;
+			analytics = existing.analytics;
+			marketing = existing.marketing;
+			autoVisible = false;
+		} else {
+			autoVisible = true;
 		}
 	});
 
-	function decide(choice: 'accepted' | 'rejected') {
-		try {
-			window.localStorage.setItem(storageKey, choice);
-		} catch {
-			// ignore storage error
+	const unsub = subscribeCookiePreferences((prefs, key) => {
+		if (key !== storageKey) return;
+		if (!prefs) {
+			preferences = DEFAULT_COOKIE_PREFS.preferences;
+			analytics = DEFAULT_COOKIE_PREFS.analytics;
+			marketing = DEFAULT_COOKIE_PREFS.marketing;
+			if (open === undefined) autoVisible = true;
+		} else {
+			preferences = prefs.preferences;
+			analytics = prefs.analytics;
+			marketing = prefs.marketing;
+			autoVisible = false;
 		}
-		visible = false;
-		onDecision?.(choice);
+	});
+	onDestroy(unsub);
+
+	function closeBanner() {
+		customizing = false;
+		if (open !== undefined) {
+			open = false;
+		} else {
+			autoVisible = false;
+		}
 	}
+
+	function commit(next: Omit<CookiePreferences, 'essential' | 'updatedAt'>) {
+		const saved = saveCookiePreferences(next, storageKey);
+		closeBanner();
+		onDecision?.(saved.decision);
+		onSavePreferences?.(saved);
+	}
+
+	function acceptAll() {
+		preferences = true;
+		analytics = true;
+		marketing = true;
+		commit({ preferences: true, analytics: true, marketing: true, decision: 'accepted' });
+	}
+
+	function essentialOnly() {
+		preferences = false;
+		analytics = false;
+		marketing = false;
+		commit({ preferences: false, analytics: false, marketing: false, decision: 'rejected' });
+	}
+
+	function saveCustom() {
+		commit({ preferences, analytics, marketing, decision: 'custom' });
+	}
+
+	const wrapperClass = $derived(
+		variant === 'bar'
+			? 'fixed inset-x-0 px-3 sm:px-4'
+			: variant === 'card'
+				? cn(
+						'fixed w-[min(420px,calc(100vw-1.5rem))]',
+						position === 'bottom-right' ? 'right-3 sm:right-4' : 'left-3 sm:left-4',
+					)
+				: 'fixed inset-x-3 mx-auto max-w-3xl',
+	);
 </script>
 
 {#if visible}
 	<div
+		use:portal
 		role="dialog"
 		aria-label={title}
 		data-slot="cookie-consent-banner"
-		class={cn(
-			'fixed inset-x-3 z-[var(--z-floating)] mx-auto max-w-2xl',
-			className,
-		)}
-		style="bottom: calc(0.75rem + var(--bottom-nav-offset, 0px) + env(safe-area-inset-bottom));"
+		data-variant={variant}
+		class={cn(wrapperClass, className)}
+		style="z-index: var(--z-popover, 80); bottom: calc(0.75rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));"
 	>
-		<div class="hiai-popover-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-			<div class="space-y-1">
-				<div class="text-sm font-semibold text-foreground">{title}</div>
-				<p class="text-xs text-muted-foreground">
-					{description}
-					{#if policyHref}
-						<a href={policyHref} class="underline hover:text-foreground ml-1">{policyLabel}</a>
-					{/if}
-				</p>
+		<div
+			class={cn(
+				'hiai-popover-surface bg-popover p-4 text-popover-foreground shadow-2xl',
+				variant === 'bar' && 'mx-auto max-w-6xl rounded-[var(--radius-panel)]',
+				variant === 'card' && 'rounded-[var(--radius-panel)]',
+				variant === 'floating' && 'rounded-[var(--radius-panel)]',
+			)}
+		>
+			<div class="flex flex-col gap-3 {variant === 'card' ? '' : 'md:flex-row md:items-center md:justify-between'}">
+				<div class="flex items-start gap-3">
+					<div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-accent text-primary">
+						<Cookie class="h-4.5 w-4.5" aria-hidden="true" />
+					</div>
+					<div class="space-y-1">
+						<div class="flex items-center justify-between gap-2">
+							<h2 class="text-sm font-semibold text-foreground">{title}</h2>
+							{#if open !== undefined}
+								<button
+									type="button"
+									onclick={closeBanner}
+									aria-label="Close cookie preferences"
+									class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+								>
+									<X class="h-3.5 w-3.5" aria-hidden="true" />
+								</button>
+							{/if}
+						</div>
+						<p class="text-xs leading-relaxed text-muted-foreground">
+							{description}
+							{#if policyHref}
+								<a href={policyHref} class="ml-1 font-medium text-primary underline hover:opacity-85">{policyLabel}</a>
+							{/if}
+						</p>
+					</div>
+				</div>
+
+				<div class="flex flex-wrap items-center gap-2 {variant === 'card' ? 'pt-1' : 'shrink-0'}">
+					<button
+						type="button"
+						aria-expanded={customizing}
+						onclick={() => (customizing = !customizing)}
+						class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+					>
+						<SlidersHorizontal class="h-3.5 w-3.5" aria-hidden="true" />
+						<span>{customizeLabel}</span>
+					</button>
+					<button
+						type="button"
+						onclick={essentialOnly}
+						class="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+					>{rejectLabel}</button>
+					<button
+						type="button"
+						onclick={acceptAll}
+						class="rounded-[var(--radius-control)] bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+					>{acceptLabel}</button>
+				</div>
 			</div>
-			<div class="flex shrink-0 items-center gap-2">
-				<button
-					type="button"
-					onclick={() => decide('rejected')}
-					class="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
-				>{rejectLabel}</button>
-				<button
-					type="button"
-					onclick={() => decide('accepted')}
-					class="rounded-[var(--radius-control)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-				>{acceptLabel}</button>
-			</div>
+
+			{#if customizing}
+				<div class="mt-4 grid gap-2.5 border-t border-border pt-4 {variant === 'card' ? 'grid-cols-1' : 'sm:grid-cols-2'}">
+					<div class="flex items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-muted/40 px-3 py-2.5">
+						<div class="space-y-0.5">
+							<div class="flex items-center gap-2 text-xs font-semibold text-foreground">
+								<span>Essential</span>
+								<span class="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-medium text-accent-foreground">Always on</span>
+							</div>
+							<p class="text-[11px] text-muted-foreground">Security, session state, and consent memory.</p>
+						</div>
+						<Switch checked={true} disabled={true} ariaLabel="Essential cookies always on" />
+					</div>
+
+					<div class="flex items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2.5">
+						<div class="space-y-0.5">
+							<div class="text-xs font-semibold text-foreground">Preferences</div>
+							<p class="text-[11px] text-muted-foreground">Theme mode, style, palette, and language.</p>
+						</div>
+						<Switch bind:checked={preferences} ariaLabel="Preference cookies" />
+					</div>
+
+					<div class="flex items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2.5">
+						<div class="space-y-0.5">
+							<div class="text-xs font-semibold text-foreground">Analytics</div>
+							<p class="text-[11px] text-muted-foreground">Anonymous aggregated usage & speed metrics.</p>
+						</div>
+						<Switch bind:checked={analytics} ariaLabel="Analytics cookies" />
+					</div>
+
+					<div class="flex items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2.5">
+						<div class="space-y-0.5">
+							<div class="text-xs font-semibold text-foreground">Marketing</div>
+							<p class="text-[11px] text-muted-foreground">Attribution for campaigns and referrals.</p>
+						</div>
+						<Switch bind:checked={marketing} ariaLabel="Marketing cookies" />
+					</div>
+
+					<div class="flex justify-end gap-2 pt-1 {variant === 'card' ? '' : 'sm:col-span-2'}">
+						<button
+							type="button"
+							onclick={() => (customizing = false)}
+							class="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+						>Cancel</button>
+						<button
+							type="button"
+							onclick={saveCustom}
+							class="rounded-[var(--radius-control)] bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+						>{saveLabel}</button>
+					</div>
+				</div>
+			{/if}
 		</div>
 	</div>
 {/if}

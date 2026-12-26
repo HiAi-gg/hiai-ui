@@ -9,5 +9,15 @@ export { default as ShareButton } from '../components/ShareButton.svelte';
 export { default as SearchBar } from '../components/SearchBar.svelte';
 export { default as ReadingProgress } from './ReadingProgress.svelte';
 export { default as CookieConsentBanner } from './CookieConsentBanner.svelte';
+export {
+	COOKIE_CONSENT_STORAGE_KEY,
+	DEFAULT_COOKIE_PREFS,
+	readCookiePreferences,
+	saveCookiePreferences,
+	resetCookiePreferences,
+	subscribeCookiePreferences,
+	type CookiePreferences,
+	type CookieDecision,
+} from './cookie-consent.js';
 export { default as SeoHead } from './SeoHead.svelte';
 export { default as Breadcrumbs, type BreadcrumbItem } from '../components/ui/navigation/Breadcrumbs.svelte';

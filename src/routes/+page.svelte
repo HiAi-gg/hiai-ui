@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
 	import { toast } from 'svelte-sonner';
 	import {
 		Home,
@@ -22,10 +23,28 @@
 		ChevronsUpDown,
 		AlertTriangle,
 		Rocket,
+		MessageCircle,
+		Bot,
+		Cookie,
+		PanelBottomOpen,
+		Square,
+		Maximize2,
+		RotateCcw,
+		ExternalLink,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
-	import { FloatingDock, FloatingContacts, ScrollToTop, CompareTray, type CompareItem } from '../floating/index.js';
+	import {
+		FloatingDock,
+		FloatingContacts,
+		ScrollToTop,
+		CompareTray,
+		FeedbackWindow,
+		AiAssistantWindow,
+		type CompareItem,
+		type WindowPresentationMode,
+		type AiAssistantReply,
+	} from '../floating/index.js';
 	import {
 		Emoji,
 		BUILTIN_EMOJI_PACK_META,
@@ -42,7 +61,13 @@
 	import { HiAiUiLogo } from '../icons/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
 	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
-	import { ReadingProgress, LanguageSelector } from '../chrome/index.js';
+	import {
+		ReadingProgress,
+		LanguageSelector,
+		CookieConsentBanner,
+		LegalTabs,
+		resetCookiePreferences,
+	} from '../chrome/index.js';
 	import FontHead from '../components/theme/FontHead.svelte';
 	import { Reveal } from '../motion/index.js';
 	import { GlowBlobs } from '../fx/index.js';
@@ -114,6 +139,96 @@
 	let confirmPublishOpen = $state(false);
 	let confirmDeleteOpen = $state(false);
 	let confirmBusy = $state(false);
+
+	// Feedback & AI Assistant windows (3 presentation modes each)
+	let feedbackOpen = $state(false);
+	let feedbackMode = $state<WindowPresentationMode>('popover');
+	let feedbackVariant = $state<'default' | 'compact' | 'glass'>('default');
+	let aiOpen = $state(false);
+	let aiMode = $state<WindowPresentationMode>('popover');
+
+	// Cookie banner live preview
+	let cookieBannerOpen = $state(false);
+	let cookieBannerVariant = $state<'floating' | 'bar' | 'card'>('floating');
+
+	const activeFabCorner = $derived<'bottom-left' | 'bottom-right'>(
+		floatingLayout === 'right' ? 'bottom-right' : 'bottom-left',
+	);
+
+	function openFeedback(nextMode: WindowPresentationMode) {
+		aiOpen = false;
+		feedbackMode = nextMode;
+		feedbackOpen = true;
+	}
+
+	function openAi(nextMode: WindowPresentationMode) {
+		feedbackOpen = false;
+		aiMode = nextMode;
+		aiOpen = true;
+	}
+
+	async function demoAiRespond(_history: ReadonlyArray<unknown>, userText: string): Promise<AiAssistantReply> {
+		await new Promise((r) => setTimeout(r, 380));
+		const q = userText.toLowerCase();
+
+		if (q.includes('theme') || q.includes('style') || q.includes('axis') || q.includes('тем')) {
+			return {
+				thinking: 'Mapped question to 4-axis token contract in src/theme/ and src/styles/tokens.css.',
+				content:
+					'## 4-Axis Theme Architecture\n\nHiAi-UI separates theme axes into orthogonal `<html>` attributes:\n\n- **`data-mode`**: `light` | `dark`\n- **`data-style`**: `hiai` | `glass` | `material` | `minimal` | `brutal` | `editorial`\n- **`data-palette`**: 24 WCAG AA dual-mode palettes\n- **`data-font`**: 9 presets covering top 10 world languages\n\n```html\n<html class="dark" data-mode="dark" data-style="glass" data-palette="mint-canon" data-font="modern">\n```',
+				citations: [
+					{ label: 'HiAi-UI Tokens', href: 'https://hiai.gg/ui#overview' },
+					{ label: 'ThemeProvider', href: 'https://hiai.gg/ui#controls' },
+				],
+				suggestions: ['Show DocsMint editor snippet', 'Which emoji packs are bundled?'],
+			};
+		}
+
+		if (q.includes('editor') || q.includes('docsmint') || q.includes('редакт')) {
+			return {
+				thinking: 'Retrieved lazy-loaded TipTap v3.35 editor subpath export from @hiai-gg/hiai-ui/editor.',
+				content:
+					'### DocsMint Rich-Text Editor\n\nImport from the dedicated `@hiai-gg/hiai-ui/editor` subpath so apps without TipTap never pay its bundle cost:\n\n```ts\nimport { HiAiEditor, resolveEditorLabels } from \'@hiai-gg/hiai-ui/editor\';\n\nconst labels = resolveEditorLabels(\'ru\');\n```\n\n> Supports **Visual**, **Markdown**, and **JSON** views with autosave, sanitizer, and optional Yjs collab.',
+				citations: [
+					{ label: 'DocsMint', href: 'https://docsmint.com' },
+					{ label: 'Editor Showcase', href: 'https://hiai.gg/ui#editorial' },
+				],
+				suggestions: ['How does cookie consent sync with Legal?', 'How do 4-axis themes work?'],
+			};
+		}
+
+		if (q.includes('emoji') || q.includes('эмод') || q.includes('sticker')) {
+			return {
+				thinking: 'Verified lazy pack registry in src/emoji/packs/meta.ts and loaders.ts.',
+				content:
+					'All **7 emoji packs** load lazily on demand (zero startup bloat):\n\n1. **Sensa Base** — 102 crisp SVGs (MIT)\n2. **EmojiTwo 3D** — 95 shaded SVGs (CC BY 4.0 / MIT)\n3. **Lark Stickers** — 24 transparent WebP mascot stickers (MIT)\n4. **Dotto Pixel**, **Fun Emoji**, **Iconic Drills**, **Beedii Doodle**\n\n```svelte\n<Emoji name="rocket" set="emojitwo" size={32} />\n```',
+				citations: [{ label: 'Emoji Showcase', href: 'https://hiai.gg/ui#emoji-showcase' }],
+				suggestions: ['How do 4-axis themes work?', 'Show DocsMint editor snippet'],
+			};
+		}
+
+		if (q.includes('cookie') || q.includes('legal') || q.includes('кук') || q.includes('политик')) {
+			return {
+				thinking: 'Checked cookie-consent.ts pub/sub bridge shared by CookieConsentBanner and LegalTabs.',
+				content:
+					'### Cookie Consent ↔ Legal Page Sync\n\nBoth `CookieConsentBanner` and `LegalTabs` subscribe to the same `cookie-consent.ts` store (`hiai-cookie-consent`).\n\n- **Banner variants**: `floating`, `bar`, `card` (all with `Customize` toggles)\n- **LegalTabs**: 3 primary tabs — **Privacy Policy**, **Terms of Service**, **Cookie Policy**\n- Updating or resetting cookies in either place updates the other immediately.',
+				citations: [{ label: 'Legal Center', href: `${base}/legal#cookies` }],
+				suggestions: ['Show DocsMint editor snippet', 'Which emoji packs are bundled?'],
+			};
+		}
+
+		return {
+			thinking: `Prepared structured rich reply for: "${userText}"`,
+			content:
+				`Here is a quick structured answer for **${userText}**:\n\n- All windows support **3 live modes**: \`popover\`, \`modal\`, and \`fullscreen\`.\n- Assistant messages escape raw HTML before parsing headings, lists, quotes, and code blocks.\n- Try the Copy, Thumbs Up/Down, Retry, and follow-up suggestion controls below.`,
+			citations: [{ label: 'HiAi-UI Playground', href: 'https://hiai.gg/ui' }],
+			suggestions: [
+				'How do 4-axis themes work?',
+				'Show DocsMint editor snippet',
+				'How does cookie consent sync with Legal?',
+			],
+		};
+	}
 
 	// Lazy-loaded DocsMint TipTap editor state
 	const INITIAL_DOC_MD = `# HiAi-UI & DocsMint Editor
@@ -1447,6 +1562,155 @@ const labels = resolveEditorLabels('ru');
 				</div>
 			</section>
 		</Reveal>
+		<Reveal delayMs={80}>
+			<section id="contacts-ai" class="grid gap-4 lg:grid-cols-2">
+				<!-- Feedback & Contact Windows -->
+				<div class="hiai-surface flex flex-col justify-between gap-4 p-5" data-slot="card">
+					<div class="space-y-3">
+						<div class="flex items-center justify-between gap-2">
+							<div class="flex items-center gap-2">
+								<div class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-primary text-primary-foreground">
+									<MessageCircle class="h-4 w-4" aria-hidden="true" />
+								</div>
+								<h2 class="text-lg font-bold text-foreground">Contact & Feedback Windows</h2>
+							</div>
+							<span class="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-medium text-accent-foreground">3 Modes</span>
+						</div>
+						<p class="text-xs leading-relaxed text-muted-foreground">
+							Launch the feedback window anchored to <code>FloatingContacts</code>, as a centered floating modal, or as a full-screen 2-column support workspace. Switch modes live inside its header without losing form data.
+						</p>
+
+						<div class="flex flex-wrap items-center gap-1.5 text-xs">
+							<span class="font-medium text-muted-foreground">Style:</span>
+							{#each ['default', 'compact', 'glass'] as v (v)}
+								<button
+									type="button"
+									aria-pressed={feedbackVariant === v}
+									onclick={() => (feedbackVariant = v as 'default' | 'compact' | 'glass')}
+									class="rounded-full border px-2.5 py-0.5 font-medium capitalize transition-colors {feedbackVariant === v ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:bg-muted'}"
+								>{v}</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="flex flex-wrap gap-2">
+						<Button size="sm" onclick={() => openFeedback('popover')}>
+							<PanelBottomOpen class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Popup from Contacts
+						</Button>
+						<Button size="sm" variant="outline" onclick={() => openFeedback('modal')}>
+							<Square class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Floating Modal
+						</Button>
+						<Button size="sm" variant="outline" onclick={() => openFeedback('fullscreen')}>
+							<Maximize2 class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Full Screen
+						</Button>
+					</div>
+				</div>
+
+				<!-- AI Assistant Windows & Rich Reply Preview -->
+				<div class="hiai-surface flex flex-col justify-between gap-4 p-5" data-slot="card">
+					<div class="space-y-3">
+						<div class="flex items-center justify-between gap-2">
+							<div class="flex items-center gap-2">
+								<div class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-primary text-primary-foreground">
+									<Bot class="h-4 w-4" aria-hidden="true" />
+								</div>
+								<h2 class="text-lg font-bold text-foreground">AI Assistant Windows</h2>
+							</div>
+							<span class="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-medium text-accent-foreground">Rich Replies</span>
+						</div>
+
+						<!-- Static preview of rich AI response anatomy -->
+						<div class="space-y-2 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3 text-xs">
+							<div class="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+								<Sparkles class="h-3 w-3 text-primary" aria-hidden="true" />
+								<span>Collapsible Reasoning · Code + Copy · Citations · Thumbs · Retry</span>
+							</div>
+							<div class="rounded border border-border bg-card px-2.5 py-1.5 font-mono text-[11px] text-foreground">
+								&lt;AiAssistantWindow bind:mode onSend=&#123;reply&#125; /&gt;
+							</div>
+						</div>
+					</div>
+
+					<div class="flex flex-wrap gap-2">
+						<Button size="sm" onclick={() => openAi('popover')}>
+							<PanelBottomOpen class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Popup from Contacts
+						</Button>
+						<Button size="sm" variant="outline" onclick={() => openAi('modal')}>
+							<Square class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Floating Modal
+						</Button>
+						<Button size="sm" variant="outline" onclick={() => openAi('fullscreen')}>
+							<Maximize2 class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Full Screen
+						</Button>
+					</div>
+				</div>
+			</section>
+		</Reveal>
+
+		<Reveal delayMs={90}>
+			<section id="legal-cookies" class="space-y-4">
+				<div class="hiai-surface flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between" data-slot="card">
+					<div class="space-y-1">
+						<div class="flex items-center gap-2">
+							<Cookie class="h-5 w-5 text-primary" aria-hidden="true" />
+							<h2 class="text-xl font-bold text-foreground">Cookies & Shared Legal Page (3 Tabs)</h2>
+						</div>
+						<p class="text-xs text-muted-foreground">
+							Preview all 3 cookie consent banner variants — changes sync live with the <strong>Cookie Policy</strong> tab below and with the standalone legal page.
+						</p>
+					</div>
+					<div class="flex flex-wrap items-center gap-2">
+						{#each [
+							{ id: 'floating', label: 'Floating' },
+							{ id: 'bar', label: 'Bottom Bar' },
+							{ id: 'card', label: 'Corner Card' },
+						] as bv (bv.id)}
+							<Button
+								size="sm"
+								variant="outline"
+								onclick={() => {
+									cookieBannerVariant = bv.id as 'floating' | 'bar' | 'card';
+									cookieBannerOpen = true;
+								}}
+							>{bv.label}</Button>
+						{/each}
+						<Button
+							size="sm"
+							variant="ghost"
+							onclick={() => {
+								resetCookiePreferences();
+								toast.info('Cookie consent cleared');
+							}}
+						>
+							<RotateCcw class="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+							Reset
+						</Button>
+						<a
+							href="{base}/legal"
+							class="inline-flex h-8 items-center gap-1 rounded-[var(--radius-control)] bg-primary px-3 text-xs font-semibold text-primary-foreground hover:opacity-90"
+						>
+							<span>/ui/legal</span>
+							<ExternalLink class="h-3 w-3" aria-hidden="true" />
+						</a>
+					</div>
+				</div>
+
+				<LegalTabs
+					appName="HiAi-UI"
+					contactEmail="legal@example.com"
+					effectiveDate="2026-12-26"
+					syncHash={false}
+					showCookieManager={true}
+					onCookieSaved={(d) => toast.success(`Cookie preferences saved (${d})`)}
+					onCookieReset={() => toast.info('Cookie consent reset')}
+				/>
+			</section>
+		</Reveal>
 	</main>
 </div>
 
@@ -1466,7 +1730,8 @@ const labels = resolveEditorLabels('ru');
 				email: 'hello@example.com',
 				website: 'https://hiai.gg',
 			}}
-			onOpenInquiry={() => (sheetOpen = true)}
+			onOpenChat={() => openAi('popover')}
+			onOpenInquiry={() => openFeedback('popover')}
 		/>
 	</FloatingDock>
 	<FloatingDock position="bottom-right">
@@ -1480,10 +1745,42 @@ const labels = resolveEditorLabels('ru');
 				email: 'hello@example.com',
 				website: 'https://hiai.gg',
 			}}
-			onOpenInquiry={() => (sheetOpen = true)}
+			onOpenChat={() => openAi('popover')}
+			onOpenInquiry={() => openFeedback('popover')}
 		/>
 	</FloatingDock>
 {/if}
+
+<FeedbackWindow
+	bind:open={feedbackOpen}
+	bind:mode={feedbackMode}
+	position={activeFabCorner}
+	variant={feedbackVariant}
+	channels={{
+		email: 'hello@example.com',
+		telegram: 'https://t.me/example',
+		website: 'https://hiai.gg',
+	}}
+	onSubmit={async (payload) => {
+		await new Promise((r) => setTimeout(r, 300));
+		toast.success(`Feedback sent from ${payload.name} (${payload.category})`);
+	}}
+/>
+
+<AiAssistantWindow
+	bind:open={aiOpen}
+	bind:mode={aiMode}
+	position={activeFabCorner}
+	onSend={demoAiRespond}
+/>
+
+<CookieConsentBanner
+	bind:open={cookieBannerOpen}
+	variant={cookieBannerVariant}
+	position={activeFabCorner}
+	policyHref="{base}/legal#cookies"
+	onDecision={(d) => toast.success(`Cookie preference saved (${d})`)}
+/>
 
 <MobileBottomDock
 	items={dockItems}
