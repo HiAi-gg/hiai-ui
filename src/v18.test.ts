@@ -11,6 +11,7 @@ import TourInquiryForm from './travel/TourInquiryForm.svelte';
 import ThemeScope from './theme/ThemeScope.svelte';
 import ProductCard from './commerce/ProductCard.svelte';
 import { THEME_STYLES } from './theme/palettes.js';
+import { computeDropIndex, reorderList } from './lib/interactions/sortable.js';
 
 describe('HiAi-UI v1.8 verification', () => {
 	it('registers 11 surface styles including chamfer, clay, and wire', () => {
@@ -158,5 +159,22 @@ describe('HiAi-UI v1.8 verification', () => {
 		expect(favBtn.getAttribute('aria-pressed')).toBe('true');
 		await fireEvent.click(favBtn);
 		expect(onToggleFavorite).toHaveBeenCalledTimes(1);
+	});
+
+	it('reorderList and computeDropIndex handle edge cases cleanly', () => {
+		const arr = ['a', 'b', 'c', 'd'];
+		expect(reorderList(arr, 0, 2)).toEqual(['b', 'c', 'a', 'd']);
+		expect(reorderList(arr, 3, 0)).toEqual(['d', 'a', 'b', 'c']);
+		expect(reorderList(arr, 1, 1)).toEqual(arr);
+		expect(reorderList(arr, -1, 2)).toEqual(arr);
+
+		const rects = [
+			{ top: 0, height: 40 },
+			{ top: 44, height: 40 },
+			{ top: 88, height: 40 },
+		];
+		expect(computeDropIndex(rects, 10)).toBe(0);
+		expect(computeDropIndex(rects, 55)).toBe(1);
+		expect(computeDropIndex(rects, 150)).toBe(3);
 	});
 });

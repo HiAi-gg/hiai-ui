@@ -27,12 +27,21 @@ describe('charts suite', () => {
 		expect(h.textContent).toContain('80%');
 	});
 
-	it('renders DonutChart with total center KPI', () => {
+	it('renders DonutChart with total center KPI and hover clearance padding', () => {
+		const size = 128;
+		const strokeWidth = 18;
 		const { container } = render(DonutChart, {
 			segments: [{ label: 'Web', value: 60 }, { label: 'Mobile', value: 40 }],
+			size,
+			strokeWidth,
 			centerLabel: 'Total',
 		});
 		expect(container.querySelector('[data-slot="donut-center-value"]')?.textContent?.trim()).toBe('100');
+		const circle = container.querySelector('svg circle');
+		const r = Number(circle?.getAttribute('r') ?? 0);
+		// Hover grows stroke by +4px (+2px outer edge); verify full clearance inside viewBox.
+		expect(r + (strokeWidth + 4) / 2).toBeLessThanOrEqual(size / 2);
+		expect(container.querySelector('svg')?.classList.contains('overflow-visible')).toBe(true);
 	});
 
 	it('switches TimeRangeSelector value on click', async () => {

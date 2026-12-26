@@ -8,3 +8,4 @@ export {
 	type FocusTrapOptions,
 	type ShortcutBinding,
 } from './keyboard.js';
+export { reorderList, computeDropIndex } from './sortable.js';

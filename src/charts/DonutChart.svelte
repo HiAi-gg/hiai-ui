@@ -35,8 +35,10 @@
 
 	let activeIdx = $state<number | null>(null);
 
+	const HOVER_GROW = 4;
+	const PAD = Math.ceil(HOVER_GROW / 2) + 4;
 	const total = $derived(segments.reduce((s, x) => s + Math.max(0, x.value), 0));
-	const r = $derived((size - strokeWidth) / 2);
+	const r = $derived(Math.max(8, (size - strokeWidth) / 2 - PAD));
 	const circumference = $derived(2 * Math.PI * r);
 
 	const arcs = $derived.by(() => {
@@ -62,7 +64,7 @@
 
 <div class={cn('flex flex-col items-center gap-4 sm:flex-row sm:items-center', className)} data-slot="donut-chart">
 	<div class="relative shrink-0" style="width: {size}px; height: {size}px;">
-		<svg width={size} height={size} viewBox="0 0 {size} {size}" role="img" aria-label={ariaLabel} class="-rotate-90">
+		<svg width={size} height={size} viewBox="0 0 {size} {size}" role="img" aria-label={ariaLabel} class="-rotate-90 overflow-visible">
 			<circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--muted)" stroke-width={strokeWidth} />
 			{#each arcs as arc, i (arc.label)}
 				<circle
@@ -71,7 +73,7 @@
 					r={r}
 					fill="none"
 					stroke={arc.color}
-					stroke-width={activeIdx === i ? strokeWidth + 4 : strokeWidth}
+					stroke-width={activeIdx === i ? strokeWidth + HOVER_GROW : strokeWidth}
 					stroke-dasharray={arc.dasharray}
 					stroke-dashoffset={arc.dashoffset}
 					class="cursor-pointer transition-all duration-200"

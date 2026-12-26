@@ -10,8 +10,9 @@
   - Focus restoration from detail panel/sheet back to the selected pin/list button
 -->
 <script lang="ts">
-	import { AlertTriangle, CheckCircle2, ExternalLink, MapPin, X } from 'lucide-svelte';
+	import { AlertTriangle, CheckCircle2, ExternalLink, GripVertical, MapPin, X } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { computeDropIndex, reorderList } from '../lib/interactions/sortable.js';
 
 	export interface HotspotItem {
 		id: string;
@@ -38,6 +39,7 @@
 		selectedItemId?: string | null;
 		onSelect?: (item: HotspotItem | null) => void;
 		onHotspotChange?: (itemId: string, coords: { x: number; y: number }) => void;
+		onReorder?: (items: HotspotItem[]) => void;
 		onConfirmPositions?: (version: number) => void;
 		class?: string;
 	}
@@ -54,6 +56,7 @@
 		selectedItemId = $bindable<string | null>(null),
 		onSelect,
 		onHotspotChange,
+		onReorder,
 		onConfirmPositions,
 		class: className = '',
 	}: Props = $props();
@@ -67,6 +70,43 @@
 	let natH = $state(0);
 	let lastTriggerEl: HTMLElement | null = null;
 	let draggingId = $state<string | null>(null);
+
+	// List drag-reorder state (when editable)
+	let listEl = $state<HTMLUListElement | null>(null);
+	let listDragIdx = $state<number | null>(null);
+	let listDropIdx = $state<number | null>(null);
+	let listPointerId: number | null = null;
+
+	function onListGripDown(e: PointerEvent, idx: number, rowEl: HTMLElement | null) {
+		if (!editable || (e.pointerType === 'mouse' && e.button !== 0)) return;
+		e.stopPropagation();
+		try { rowEl?.setPointerCapture?.(e.pointerId); } catch {}
+		listPointerId = e.pointerId;
+		listDragIdx = idx;
+		listDropIdx = idx;
+	}
+	function onListGripMove(e: PointerEvent) {
+		if (listDragIdx === null || listPointerId !== e.pointerId || !listEl) return;
+		const rows = Array.from(listEl.querySelectorAll<HTMLElement>('[data-hotspot-list-row]')).map((el) => {
+			const r = el.getBoundingClientRect();
+			return { top: r.top, height: r.height };
+		});
+		listDropIdx = computeDropIndex(rows, e.clientY);
+	}
+	function onListGripUp(e: PointerEvent) {
+		if (listDragIdx === null || listPointerId !== e.pointerId) return;
+		if (listDropIdx !== null) {
+			const target = listDropIdx > listDragIdx ? listDropIdx - 1 : listDropIdx;
+			if (target !== listDragIdx) {
+				const next = reorderList(items, listDragIdx, target);
+				items = next;
+				onReorder?.(next);
+			}
+		}
+		listDragIdx = null;
+		listDropIdx = null;
+		listPointerId = null;
+	}
 
 	$effect(() => {
 		void src;
@@ -298,40 +338,64 @@
 
 		<!-- Synchronized Accessible Item List & Detail -->
 		<div class="flex flex-col gap-3">
-			<ul class="space-y-1.5" aria-label="Items in this collection" data-slot="hotspot-list">
+			<ul bind:this={listEl} class="space-y-1.5" aria-label="Items in this collection" data-slot="hotspot-list">
 				{#each projectedItems as p (p.item.id)}
 					{@const active = selectedItemId === p.item.id}
-					<li>
-						<button
-							type="button"
-							data-item-id={p.item.id}
-							data-variant-id={p.item.variantId ?? undefined}
-							aria-pressed={active}
-							onclick={(e) => selectItem(p.item, e.currentTarget)}
-							class={cn(
-								'flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-								active
-									? 'border-primary bg-accent text-accent-foreground'
-									: 'border-border bg-card text-foreground hover:border-primary/60',
-							)}
-						>
-							<span class="flex min-w-0 items-center gap-2.5">
-								<span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 font-mono text-[10px] font-bold text-primary">
-									{p.idx + 1}
-								</span>
-								<span class="min-w-0">
-									<span class="block truncate font-semibold">{p.item.label}</span>
-									{#if p.offFrame}
-										<span class="block text-[10px] text-warning">Off-frame in current crop</span>
-									{:else if p.item.subtitle}
-										<span class="block truncate text-[10px] text-muted-foreground">{p.item.subtitle}</span>
-									{/if}
-								</span>
-							</span>
-							{#if p.item.priceLabel}
-								<span class="shrink-0 font-mono text-[11px] font-semibold tabular-nums">{p.item.priceLabel}</span>
+					{@const isListDragging = listDragIdx === p.idx}
+					{@const showDropBefore = listDragIdx !== null && listDropIdx === p.idx && listDragIdx !== p.idx && listDragIdx !== p.idx - 1}
+					<li
+						data-hotspot-list-row={p.item.id}
+						class="relative"
+					>
+						{#if showDropBefore}
+							<div aria-hidden="true" class="pointer-events-none absolute -top-[4px] inset-x-1 z-10 h-0.5 rounded-full bg-primary"></div>
+						{/if}
+						<div class={cn('flex items-center gap-1', isListDragging && 'opacity-45')}>
+							{#if editable}
+								<button
+									type="button"
+									aria-label={`Drag to reorder ${p.item.label}`}
+									onpointerdown={(e) => onListGripDown(e, p.idx, e.currentTarget as HTMLElement)}
+									onpointermove={onListGripMove}
+									onpointerup={onListGripUp}
+									onpointercancel={() => { listDragIdx = null; listDropIdx = null; listPointerId = null; }}
+									class="inline-flex h-9 w-6 shrink-0 cursor-grab items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+									style="touch-action: none;"
+								>
+									<GripVertical class="h-3.5 w-3.5" aria-hidden="true" />
+								</button>
 							{/if}
-						</button>
+							<button
+								type="button"
+								data-item-id={p.item.id}
+								data-variant-id={p.item.variantId ?? undefined}
+								aria-pressed={active}
+								onclick={(e) => selectItem(p.item, e.currentTarget)}
+								class={cn(
+									'flex w-full min-w-0 flex-1 items-center justify-between gap-2 rounded-[var(--radius-control)] border px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active
+										? 'border-primary bg-accent text-accent-foreground'
+										: 'border-border bg-card text-foreground hover:border-primary/60',
+								)}
+							>
+								<span class="flex min-w-0 items-center gap-2.5">
+									<span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 font-mono text-[10px] font-bold text-primary">
+										{p.idx + 1}
+									</span>
+									<span class="min-w-0">
+										<span class="block truncate font-semibold">{p.item.label}</span>
+										{#if p.offFrame}
+											<span class="block text-[10px] text-warning">Off-frame in current crop</span>
+										{:else if p.item.subtitle}
+											<span class="block truncate text-[10px] text-muted-foreground">{p.item.subtitle}</span>
+										{/if}
+									</span>
+								</span>
+								{#if p.item.priceLabel}
+									<span class="shrink-0 font-mono text-[11px] font-semibold tabular-nums">{p.item.priceLabel}</span>
+								{/if}
+							</button>
+						</div>
 					</li>
 				{/each}
 			</ul>

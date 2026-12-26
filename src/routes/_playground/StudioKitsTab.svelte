@@ -27,6 +27,7 @@
 		{ id: 'sec-hero', label: 'Hero Cover', type: 'hero', visible: true },
 		{ id: 'sec-board', label: 'Interactive Board', type: 'hotspot-collection', visible: true },
 		{ id: 'sec-grid', label: 'Product Grid', type: 'product-grid', visible: true },
+		{ id: 'sec-footer', label: 'Footer CTA', type: 'cta-footer', visible: true },
 	]);
 	let selectedSectionId = $state<string | null>('sec-hero');
 	let inspectorVals = $state({
@@ -235,6 +236,7 @@
 		/>
 		<div class="grid gap-4 lg:grid-cols-3">
 			<div class="space-y-3">
+				<div class="text-[11px] text-muted-foreground">Drag rows to reorder, or use ↑↓ / Space + Arrows</div>
 				<SortableList bind:items={sections} bind:selectedId={selectedSectionId} />
 				<RevisionHistory
 					currentRevision={3}
