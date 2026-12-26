@@ -57,8 +57,11 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 	const SUBPATH_API = [
 		{ path: '@hiai-gg/hiai-ui/theme', desc: 'ThemeProvider, ThemeCustomizer, 38 palettes (76 schemes), 13 fonts, scrollbars' },
 		{ path: '@hiai-gg/hiai-ui/carousel', desc: 'Carousel, MediaCarousel (photo/video/quote/card + lightbox), CarouselMenu, CarouselPagination' },
+		{ path: '@hiai-gg/hiai-ui/map', desc: 'Zero-dep InteractiveMap (Equal Earth, 3D Globe, Mercator), geodesic routes & picker' },
+		{ path: '@hiai-gg/hiai-ui/charts', desc: 'Zero-dep Sparkline, BarChart, DonutChart, TimeRangeSelector' },
 		{ path: '@hiai-gg/hiai-ui/commerce', desc: 'ProductCard, ServiceCard, ProductDetail, ServiceDetail, CartDrawer, ComparisonMatrix, ColorWallTile' },
 		{ path: '@hiai-gg/hiai-ui/interactions', desc: 'swipe, rovingTabindex, focusTrap, registerShortcuts, isEditableTarget' },
+		{ path: '@hiai-gg/hiai-sdk/geo', desc: 'Zod geospatial contracts, WGS-84 geodesic distance, azimuth, arcs & circles' },
 		{ path: '@hiai-gg/hiai-ui/styles/all-styles.css', desc: '8 styles: hiai, glass, material, minimal, brutal, editorial, cyber, pop' },
 		{ path: '@hiai-gg/hiai-ui/editor', desc: 'DocsMint TipTap v3.35 editor (Visual, Markdown, JSON) + synced HiAiEmoji node' },
 		{ path: '@hiai-gg/hiai-ui/emoji', desc: '7 lazy-loaded emoji packs (incl. Lark 60 unified SVGs from lark.tours)' },

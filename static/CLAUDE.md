@@ -24,6 +24,8 @@ Drop this file into your repository root for **Claude Code**, or upload it to **
 - Every modal, sheet, drawer, tray, and cookie banner must include an explicit close (`×`) button and `Escape` dismissal.
 - Keep TipTap editor in lazy subpath `@hiai-gg/hiai-ui/editor` (emoji picker & inline `HiAiEmoji` nodes sync automatically with active `emojiSet`).
 - Carousels & carousel menus: import from `@hiai-gg/hiai-ui/carousel`.
+- Interactive world map & 3D globe: import from `@hiai-gg/hiai-ui/map` (contracts/math in `@hiai-gg/hiai-sdk/geo`).
+- Charts & analytics: import from `@hiai-gg/hiai-ui/charts`.
 - Touch swipe & keyboard helpers: import from `@hiai-gg/hiai-ui/interactions`.
 - Expanded products & services (`ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`): import from `@hiai-gg/hiai-ui/commerce`.
 - Keep emoji packs lazy via `loadEmojiPack(id)` from `@hiai-gg/hiai-ui/emoji`.

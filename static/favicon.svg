@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="HiAi-UI">
+  <defs>
+    <linearGradient id="hiai-ui-bg" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B9B91" />
+      <stop offset="52%" stop-color="#17B8AD" />
+      <stop offset="100%" stop-color="#2DD4C6" />
+    </linearGradient>
+    <mask id="hiai-ui-cutout">
+      <rect width="64" height="64" fill="white" />
+      <rect x="35.3" y="8.6" width="18.2" height="18.2" rx="5.4" transform="rotate(14 44.4 17.7)" fill="black" />
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#hiai-ui-bg)" />
+  <g fill="#FFFFFF" mask="url(#hiai-ui-cutout)">
+    <!-- Left pillar -->
+    <rect x="15.5" y="15.5" width="10.5" height="33" rx="5.25" />
+    <!-- Right lower pillar (top clipped cleanly by rounded cutout mask) -->
+    <rect x="38" y="23.5" width="10.5" height="25" rx="5.25" />
+    <!-- Smooth crossbar -->
+    <rect x="20" y="26.75" width="24" height="10.5" rx="2" />
+    <!-- Smooth inner fillets (no top-right spike near cutout) -->
+    <path d="M26 23.25 Q26 26.75 29.5 26.75 L26 26.75 Z" />
+    <path d="M26 40.75 Q26 37.25 29.5 37.25 L26 37.25 Z" />
+    <path d="M38 40.75 Q38 37.25 34.5 37.25 L38 37.25 Z" />
+  </g>
+  <!-- Detached floating white UI component tile matching HiAi-Post family mark -->
+  <rect x="38.1" y="11.4" width="12.6" height="12.6" rx="3.4" transform="rotate(14 44.4 17.7)" fill="#FFFFFF" />
+</svg>

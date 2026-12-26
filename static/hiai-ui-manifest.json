@@ -51,6 +51,8 @@
     "@hiai-gg/hiai-ui/styles/palettes/core.css",
     "@hiai-gg/hiai-ui/styles/palettes/extended.css",
     "@hiai-gg/hiai-ui/carousel",
+    "@hiai-gg/hiai-ui/map",
+    "@hiai-gg/hiai-ui/charts",
     "@hiai-gg/hiai-ui/commerce",
     "@hiai-gg/hiai-ui/interactions",
     "@hiai-gg/hiai-ui/editor",

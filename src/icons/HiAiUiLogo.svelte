@@ -1,6 +1,7 @@
 <!--
   @hiai-gg/hiai-ui — <HiAiUiLogo />
-  Crisp geometric vector logo mark matching the HiAi-UI obsidian + mint-teal (#20B2AA) / violet (#9932CC) emblem.
+  Matches the HiAi-Post family mark: vibrant diagonal mint-teal rounded square,
+  chunky pill-rounded white H, and signature detached top-right white UI tile cutout.
 -->
 <script lang="ts">
 	interface Props {
@@ -29,26 +30,24 @@
 	class="shrink-0 {className}"
 >
 	<defs>
-		<linearGradient id="hiai-ui-grad-{uid}" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-			<stop offset="0%" stop-color="#2DD4BF" />
-			<stop offset="48%" stop-color="#4F86F7" />
-			<stop offset="100%" stop-color="#A855F7" />
+		<linearGradient id="hiai-ui-bg-{uid}" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#0B9B91" />
+			<stop offset="52%" stop-color="#17B8AD" />
+			<stop offset="100%" stop-color="#2DD4C6" />
 		</linearGradient>
-		<linearGradient id="hiai-ui-top-{uid}" x1="12" y1="12" x2="52" y2="28" gradientUnits="userSpaceOnUse">
-			<stop offset="0%" stop-color="#5EEAD4" />
-			<stop offset="100%" stop-color="#C084FC" />
-		</linearGradient>
+		<mask id="hiai-ui-cut-{uid}">
+			<rect width="64" height="64" fill="white" />
+			<rect x="35.3" y="8.6" width="18.2" height="18.2" rx="5.4" transform="rotate(14 44.4 17.7)" fill="black" />
+		</mask>
 	</defs>
-	<rect width="64" height="64" rx="16" fill="#0E1016" />
-	<rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="white" stroke-opacity="0.12" stroke-width="1.5" />
-	<!-- Left prism pillar -->
-	<path d="M16 18L22 14.5L28 18V27L22 30.5L16 27V18Z" fill="url(#hiai-ui-top-{uid})" />
-	<path d="M16 34L22 30.5L28 34V46L22 49.5L16 46V34Z" fill="url(#hiai-ui-grad-{uid})" />
-	<!-- Right prism pillar -->
-	<path d="M36 18L42 14.5L48 18V27L42 30.5L36 27V18Z" fill="url(#hiai-ui-top-{uid})" />
-	<path d="M36 34L42 30.5L48 34V46L42 49.5L36 46V34Z" fill="url(#hiai-ui-grad-{uid})" />
-	<!-- Interlocking bridge forming H -->
-	<path d="M22 30.5L28 27H36L42 30.5L36 34H28L22 30.5Z" fill="#0E1016" />
-	<path d="M22 30.5L28 26.8H42L36 31.2H22V30.5Z" fill="url(#hiai-ui-top-{uid})" />
-	<path d="M28 33.8H42L36 37.5H22L28 33.8Z" fill="url(#hiai-ui-grad-{uid})" />
+	<rect width="64" height="64" rx="14" fill="url(#hiai-ui-bg-{uid})" />
+	<g fill="#FFFFFF" mask="url(#hiai-ui-cut-{uid})">
+		<rect x="15.5" y="15.5" width="10.5" height="33" rx="5.25" />
+		<rect x="38" y="23.5" width="10.5" height="25" rx="5.25" />
+		<rect x="20" y="26.75" width="24" height="10.5" rx="2" />
+		<path d="M26 23.25 Q26 26.75 29.5 26.75 L26 26.75 Z" />
+		<path d="M26 40.75 Q26 37.25 29.5 37.25 L26 37.25 Z" />
+		<path d="M38 40.75 Q38 37.25 34.5 37.25 L38 37.25 Z" />
+	</g>
+	<rect x="38.1" y="11.4" width="12.6" height="12.6" rx="3.4" transform="rotate(14 44.4 17.7)" fill="#FFFFFF" />
 </svg>

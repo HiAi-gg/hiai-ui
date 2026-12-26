@@ -39,6 +39,9 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 - `@hiai-gg/hiai-ui/styles/palettes/core.css` — 16 core dual-mode palettes
 - `@hiai-gg/hiai-ui/styles/palettes/extended.css` — 22 extended & bold Gen-Z dual-mode palettes
 - `@hiai-gg/hiai-ui/carousel` — `Carousel`, `MediaCarousel` (image/video/quote/card + lightbox), `CarouselMenu` (4 variants), `CarouselPagination` (5 variants)
+- `@hiai-gg/hiai-ui/map` — Zero-dep `InteractiveMap` (Equal Earth, 3D Orthographic Globe, Mercator), geodesic routes & location picker
+- `@hiai-gg/hiai-ui/charts` — Zero-dep `Sparkline`, `BarChart`, `DonutChart`, `TimeRangeSelector`
+- `@hiai-gg/hiai-sdk/geo` — Zod geospatial schemas & WGS-84 spherical geodesic math
 - `@hiai-gg/hiai-ui/commerce` — `ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`, `CartDrawer`, `ComparisonMatrix`, `ColorWallTile`
 - `@hiai-gg/hiai-ui/interactions` — `swipe`, `rovingTabindex`, `focusTrap`, `registerShortcuts`, `isEditableTarget`
 - `@hiai-gg/hiai-ui/editor` — DocsMint TipTap v3.35 rich-text editor (`HiAiEditor`, `MarkdownToggle`, `JsonToggle`, synced `HiAiEmoji` node)

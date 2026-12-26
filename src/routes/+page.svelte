@@ -22,6 +22,7 @@
 		GalleryHorizontalEnd,
 		Smartphone,
 		Scale,
+		Map as MapIcon,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem, type MobileDrawerVariant } from '../mobile/index.js';
@@ -88,12 +89,14 @@
 	import MotionMediaTab from './_playground/MotionMediaTab.svelte';
 	import EmojiFlagsTab from './_playground/EmojiFlagsTab.svelte';
 	import LegalApiTab from './_playground/LegalApiTab.svelte';
+	import MapDataTab from './_playground/MapDataTab.svelte';
 
 	const theme = getThemeContext();
 
 	type WorkspaceId =
 		| 'overview'
 		| 'carousels'
+		| 'map-data'
 		| 'commerce'
 		| 'editor'
 		| 'controls'
@@ -105,6 +108,7 @@
 	const WORKSPACE_ORDER: ReadonlyArray<WorkspaceId> = [
 		'overview',
 		'carousels',
+		'map-data',
 		'commerce',
 		'editor',
 		'controls',
@@ -117,6 +121,9 @@
 	const HASH_TO_WORKSPACE: Readonly<Record<string, WorkspaceId>> = {
 		overview: 'overview',
 		carousels: 'carousels',
+		map: 'map-data',
+		'map-data': 'map-data',
+		charts: 'map-data',
 		commerce: 'commerce',
 		'reference-kits': 'commerce',
 		editor: 'editor',
@@ -270,7 +277,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 	const WORKSPACE_ITEMS = $derived<CarouselMenuItem[]>([
 		{ id: 'overview', label: 'Overview', icon: Home },
-		{ id: 'carousels', label: 'Carousels', icon: GalleryHorizontalEnd, badge: 'NEW' },
+		{ id: 'carousels', label: 'Carousels', icon: GalleryHorizontalEnd },
+		{ id: 'map-data', label: 'Map & Data', icon: MapIcon, badge: 'NEW' },
 		{ id: 'commerce', label: 'Products & Services', icon: ShoppingBag, badge: compareItems.length || undefined },
 		{ id: 'editor', label: 'Editor', icon: Newspaper },
 		{ id: 'controls', label: 'Forms & Overlays', icon: Layers },
@@ -282,6 +290,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 	const WORKSPACE_CARDS = [
 		{ id: 'carousels' as WorkspaceId, icon: GalleryHorizontalEnd, title: 'Carousels & Menus', desc: 'Photo, video, quote & card carousels, lightbox, 5 pagination styles, and 4 scrollable menu bars.' },
+		{ id: 'map-data' as WorkspaceId, icon: MapIcon, title: 'Map, Globe & Charts', desc: 'Equal Earth, 3D Globe, Mercator, geodesic routes, Sparkline/Bar/Donut charts, Calendar, Dropzone & SplitPane.' },
 		{ id: 'commerce' as WorkspaceId, icon: ShoppingBag, title: 'Products & Services', desc: 'ProductCard, ServiceCard, full ProductDetail & ServiceDetail, CartDrawer, Matrix & Style Kits.' },
 		{ id: 'editor' as WorkspaceId, icon: Newspaper, title: 'DocsMint Editor', desc: 'Visual, Markdown & JSON editor with live emoji pack switching and inline vector emoji nodes.' },
 		{ id: 'controls' as WorkspaceId, icon: Layers, title: 'Forms & Overlays', desc: 'Validated Bits UI forms, Select, Combobox, Dialog, ConfirmDialog, SearchModal & Shortcuts.' },
@@ -628,7 +637,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 					<span class="truncate text-sm font-bold tracking-tight text-foreground sm:text-base">{t.title}</span>
 				</button>
 				<span class="hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground sm:inline-flex">
-					v1.6
+					v1.7
 				</span>
 			</div>
 
@@ -845,6 +854,10 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 		{#if showAllSections || activeWorkspace === 'carousels'}
 			<CarouselsTab />
+		{/if}
+
+		{#if showAllSections || activeWorkspace === 'map-data'}
+			<MapDataTab />
 		{/if}
 
 		{#if showAllSections || activeWorkspace === 'commerce'}
@@ -1154,7 +1167,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 	bind:open={searchOpen}
 	items={[
 		{ id: 'overview', title: 'Overview', subtitle: 'Clean landing screen & mood presets', category: 'Core' },
-		{ id: 'carousels', title: 'Carousels & Carousel Menus', subtitle: 'Photo, video, quote, card, lightbox & 5 pagination styles', category: 'New' },
+		{ id: 'carousels', title: 'Carousels & Carousel Menus', subtitle: 'Photo, video, quote, card, lightbox & 5 pagination styles', category: 'Slides' },
+		{ id: 'map-data', title: 'World Map, 3D Globe & Charts', subtitle: 'Equal Earth, Orthographic, Mercator, Sparkline/Bar/Donut, Calendar, Dropzone', category: 'New' },
 		{ id: 'commerce', title: 'Products & Services', subtitle: 'ProductCard, ServiceCard, ProductDetail, ServiceDetail, Style Kits', category: 'Shop' },
 		{ id: 'editor', title: 'DocsMint Editor & Emoji Sync', subtitle: 'Visual / Markdown / JSON with synced emoji pack picker', category: 'Editor' },
 		{ id: 'controls', title: 'Forms, Dialogs & Shortcuts', subtitle: 'Validated Bits UI forms, Select, Combobox, Popover, Modal', category: 'UI' },

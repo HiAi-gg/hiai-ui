@@ -15,6 +15,7 @@ Drop this file into your project root for **Google Gemini CLI**, **Antigravity**
 - Always add `hiaiUi()` from `@hiai-gg/hiai-ui/vite` inside `vite.config.ts` to keep dev cold-starts under 1s.
 - Use 4-axis + scrollbar attributes on `<html>`: `data-mode`, `data-style` (`hiai|glass|material|minimal|brutal|editorial|cyber|pop`), `data-palette` (38 WCAG AA palettes / 76 schemes), `data-font` (13 presets), `data-scrollbar` (`thin|default|bold|accent|hidden`).
 - Universal carousels & menus live in `@hiai-gg/hiai-ui/carousel`; touch swipe, roving tabindex, focus trap & shortcuts live in `@hiai-gg/hiai-ui/interactions`.
+- Zero-dep world map & 3D globe live in `@hiai-gg/hiai-ui/map` (matching Zod schemas & geodesic math in `@hiai-gg/hiai-sdk/geo`); SVG charts live in `@hiai-gg/hiai-ui/charts`.
 - Full product & service cards/details (`ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`, `CartDrawer`, `ComparisonMatrix`) live in `@hiai-gg/hiai-ui/commerce`.
 - Always import the rich-text editor lazily from `@hiai-gg/hiai-ui/editor` and emoji packs lazily via `loadEmojiPack(id)` from `@hiai-gg/hiai-ui/emoji`.
 - Native Mobile apps (SwiftUI, Kotlin Compose, Flutter, React Native) consume `https://hiai.gg/ui/design-tokens.json`. Hybrid apps (Capacitor / Tauri Mobile) consume `@hiai-gg/hiai-ui` directly.
