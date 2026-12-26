@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { toast } from 'svelte-sonner';
 	import { ThemeScope, THEME_STYLES, type ThemeStyleId } from '../../theme/index.js';
 	import {
@@ -50,9 +51,9 @@
 			subtitle: 'Ivory · Matte Stoneware',
 			priceLabel: '€68.00',
 			href: '#kettle',
-			x: 0.34,
-			y: 0.48,
-			note: 'Centered on the linen table beside the cup.',
+			x: 0.35,
+			y: 0.38,
+			note: 'Ivory speckled stoneware pour-over kettle beside the cup.',
 		},
 		{
 			id: 'item-napkin',
@@ -61,9 +62,9 @@
 			subtitle: 'Set of 2 · Washed Flax',
 			priceLabel: '€24.00',
 			href: '#napkin',
-			x: 0.68,
+			x: 0.82,
 			y: 0.66,
-			note: 'Folded under the stoneware plate.',
+			note: 'Dusty-rose striped linen folded under the stoneware plate.',
 		},
 		{
 			id: 'item-spoon',
@@ -71,8 +72,8 @@
 			label: 'Brushed Brass Spoon',
 			subtitle: 'Unavailable in EU market',
 			unavailable: true,
-			x: 0.56,
-			y: 0.28,
+			x: 0.65,
+			y: 0.27,
 		},
 	]);
 
@@ -82,27 +83,7 @@
 		{ key: 'lang', label: 'Language', value: 'EN / PT' },
 	]);
 
-	const SAMPLE_HOTSPOT_SVG =
-		'data:image/svg+xml;utf8,' +
-		encodeURIComponent(
-			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-				<defs>
-					<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0%" stop-color="#f7efe8"/>
-						<stop offset="100%" stop-color="#e7ded4"/>
-					</linearGradient>
-				</defs>
-				<rect width="800" height="500" fill="url(#bg)"/>
-				<ellipse cx="272" cy="240" rx="64" ry="74" fill="#fffdf9" stroke="#c8bfb4" stroke-width="3"/>
-				<path d="M336 225 C372 225 372 272 336 272" fill="none" stroke="#c8bfb4" stroke-width="8" stroke-linecap="round"/>
-				<rect x="470" y="290" width="145" height="90" rx="8" fill="#d48495" fill-opacity="0.72"/>
-				<line x1="470" y1="315" x2="615" y2="315" stroke="#ffffff" stroke-width="4" stroke-opacity="0.75"/>
-				<line x1="470" y1="345" x2="615" y2="345" stroke="#ffffff" stroke-width="4" stroke-opacity="0.75"/>
-				<rect x="438" y="88" width="16" height="108" rx="8" fill="#c39a54"/>
-				<ellipse cx="446" cy="96" rx="18" ry="24" fill="#d1a862"/>
-				<text x="28" y="470" font-family="sans-serif" font-size="14" fill="#6b6156">Synthetic OSS Demo Scene (Atelier Nord)</text>
-			</svg>`,
-		);
+	const SAMPLE_HOTSPOT_IMG = `${base}/demo/hotspot-morning-table.webp`;
 </script>
 
 <section id="studio-kits" class="scroll-mt-24 space-y-8">
@@ -207,8 +188,8 @@
 			</div>
 		</div>
 		<HotspotImage
-			src={SAMPLE_HOTSPOT_SVG}
-			alt="Synthetic morning table setup with ceramic kettle, linen napkin, and brass spoon"
+			src={SAMPLE_HOTSPOT_IMG}
+			alt="Sunlit morning table with ceramic pour-over kettle, cup, striped linen napkin under a stoneware plate, and brushed brass spoon"
 			bind:items={hotspotItems}
 			{imageVersion}
 			{hotspotsVerifiedVersion}
@@ -278,8 +259,8 @@
 			/>
 			<DevicePreviewGallery
 				shots={[
-					{ device: 'desktop', url: SAMPLE_HOTSPOT_SVG, alt: 'Desktop preview', caption: '1440px board view' },
-					{ device: 'phone', url: SAMPLE_HOTSPOT_SVG, alt: 'Phone preview', caption: '390px mobile view' },
+					{ device: 'desktop', url: SAMPLE_HOTSPOT_IMG, alt: 'Desktop preview', caption: '1440px board view' },
+					{ device: 'phone', url: SAMPLE_HOTSPOT_IMG, alt: 'Phone preview', caption: '390px mobile view' },
 				]}
 			/>
 		</div>
