@@ -1,0 +1,110 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HiAi-UI Machine-Readable Spec API",
+    "version": "1.8.5",
+    "description": "Read-only public specification endpoints for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk, ready for ChatGPT Custom GPT Actions, Gemini Function Calling, Claude, and MCP bridges.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hiai.gg/ui",
+      "description": "Production HiAi-UI Playground & Specs"
+    }
+  ],
+  "paths": {
+    "/hiai-ui-manifest.json": {
+      "get": {
+        "operationId": "getHiAiUiManifest",
+        "summary": "Get HiAi-UI catalog manifest",
+        "description": "Returns package versions, styles, scrollbar presets, languages, emoji packs, subpath exports, and AI integration links.",
+        "responses": {
+          "200": {
+            "description": "JSON manifest",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/design-tokens.json": {
+      "get": {
+        "operationId": "getDesignTokens",
+        "summary": "Get W3C Design Tokens JSON",
+        "description": "Returns all 38 dual-mode palettes (76 WCAG AA schemes), 13 font presets, 11 surface styles, scrollbar presets, and z-index layers for Web and Native mobile apps.",
+        "responses": {
+          "200": {
+            "description": "W3C Design Tokens JSON",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Get concise LLM guide",
+        "responses": {
+          "200": {
+            "description": "Plain text / Markdown LLM summary",
+            "content": {
+              "text/plain": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "/SKILL.md": {
+      "get": {
+        "operationId": "getSkillMd",
+        "summary": "Get universal Agent SKILL.md rules",
+        "responses": {
+          "200": {
+            "description": "Markdown skill file",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "/GEMINI.md": {
+      "get": {
+        "operationId": "getGeminiMd",
+        "summary": "Get Gemini CLI / Antigravity / API rules",
+        "responses": {
+          "200": {
+            "description": "Markdown rules for Gemini",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "/CLAUDE.md": {
+      "get": {
+        "operationId": "getClaudeMd",
+        "summary": "Get Claude Code / Desktop / Projects rules",
+        "responses": {
+          "200": {
+            "description": "Markdown rules for Claude",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
