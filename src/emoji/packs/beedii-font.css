@@ -1,0 +1,6 @@
+/* Beedii hand-drawn emoji font — Webkul Design (CC0 1.0 Public Domain) */
+@font-face {
+  font-family: "HiAiBeedii";
+  src: url("./Beedii.woff") format("woff");
+  font-display: swap;
+}

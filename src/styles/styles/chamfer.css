@@ -1,0 +1,56 @@
+/* @hiai-gg/hiai-ui — Style: chamfer (Mech / Tactical Octagonal Clipped Geometry) */
+[data-style="chamfer"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+	--border-width: 1.5px;
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: color-mix(in srgb, var(--primary) 65%, var(--foreground));
+	--surface-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent), 0 10px 24px -16px color-mix(in srgb, var(--primary) 45%, transparent);
+	--surface-shadow-lg: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent), 0 18px 36px -18px color-mix(in srgb, var(--primary) 55%, transparent);
+	--surface-highlight: inset 0 1px 0 color-mix(in srgb, var(--primary) 28%, transparent);
+	--dock-radius: 0px;
+	--dock-margin: 0.5rem;
+	--scrollbar-size: 6px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-thumb: var(--primary);
+	--scrollbar-track: color-mix(in srgb, var(--primary) 12%, transparent);
+	--chamfer-clip-sm: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+	--chamfer-clip-md: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+[data-style="chamfer"] [data-slot="card"],
+[data-style="chamfer"] [data-slot="popover-content"],
+[data-style="chamfer"] [data-slot="dialog-content"] {
+	border-radius: 0px;
+	border-color: var(--surface-border);
+	clip-path: var(--chamfer-clip-md);
+	background-image: linear-gradient(135deg, color-mix(in srgb, var(--primary) 7%, transparent) 0%, transparent 28%);
+}
+
+[data-style="chamfer"] [data-slot="button"] {
+	border-radius: 0px;
+	clip-path: var(--chamfer-clip-sm);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+[data-style="chamfer"] [data-slot="input"],
+[data-style="chamfer"] [data-slot="select-trigger"],
+[data-style="chamfer"] [data-slot="textarea"] {
+	border-radius: 0px;
+	clip-path: var(--chamfer-clip-sm);
+	border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+[data-style="chamfer"] h1,
+[data-style="chamfer"] h2 {
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+}
