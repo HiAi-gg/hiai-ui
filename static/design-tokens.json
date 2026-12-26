@@ -1,0 +1,3646 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$name": "HiAi-UI W3C Design Tokens",
+  "$version": "1.8.0",
+  "$description": "Portable design tokens for Web, Capacitor/Tauri Mobile, React Native, SwiftUI, Kotlin Compose, and Flutter.",
+  "color": {
+    "mint-canon": {
+      "$description": "Clean white/teal light & deep slate/violet dark",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#14151A"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F4F5F7"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4E5361"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#127D77"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#ECF8F7"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#0D524E"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#DDE1E7"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#141416"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5F5F7"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1D1D21"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#26262B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B0B3BD"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#9932CC"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2D2236"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#F0D9FF"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#34343C"
+        }
+      }
+    },
+    "laser-grid": {
+      "$description": "High-energy magenta on stark black/white",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0A0A0D"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#F5F5F7"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#ECECEF"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3D3D45"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C40075"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFE5F4"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#700043"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D4D4DB"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#050506"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#161619"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#222227"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B4B4BE"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF33AD"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#050506"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#301024"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFD1EC"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2E2E35"
+        }
+      }
+    },
+    "botanical": {
+      "$description": "Crisp studio green on fresh mint-white / forest charcoal",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F4FAF5"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1A221E"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E6F2E9"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3A5040"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#1E7A00"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#DFF5D8"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#144D00"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CBE0CF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0F1712"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5FAF6"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#18241C"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#223328"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B8CEBE"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#39D400"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#081702"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1B3A12"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#C9FFBA"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2D4234"
+        }
+      }
+    },
+    "storybook-warm": {
+      "$description": "Warm parchment cream with terracotta-berry accents",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FDF7EE"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#2B2118"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F3E8D8"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#5C4B3B"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#9A3412"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FEEBC8"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#6B240C"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E6D5BE"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#1C1611"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F7EDE1"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#271F18"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#332920"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#CBB9A5"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FB923C"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1F0E03"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#422813"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FED7AA"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#44362A"
+        }
+      }
+    },
+    "cyber-cyan": {
+      "$description": "Electric cyan with magenta highlight on deep indigo",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F4F6FD"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0D0E15"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E6EBF9"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3F4866"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#006F87"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFE5F0"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#8A0041"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CFD8EE"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0D0E15"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F0F4FF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#161824"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1F2335"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A6B0D1"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#00E5FF"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#041E24"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2D1426"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FF8FC4"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2A2F47"
+        }
+      }
+    },
+    "coastal-pop": {
+      "$description": "Bright Mediterranean cobalt & sunlit coral",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F8FBFF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0F223D"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EBF2FC"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3C5473"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#1D4ED8"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFF0E6"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#9A3412"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D2DFF2"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0B1626"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F2F7FF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#13243B"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1D324F"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#AFC4DE"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#60A5FA"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#08172E"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3B2014"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FDBA74"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#274063"
+        }
+      }
+    },
+    "vermilion-editorial": {
+      "$description": "Bold editorial orange-red with lime accent on pure monochrome",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0A0A0A"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#F2F2F2"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EAEAEA"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4A4A4A"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C43500"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E2F952"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#171C00"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D4D4D4"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1A1A1A"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#252525"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C2C2C2"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF5E24"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E2F952"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#111400"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#333333"
+        }
+      }
+    },
+    "emerald-night": {
+      "$description": "Modern emerald & indigo accent on clean white / obsidian",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F4FBF8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#060A09"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E4F3ED"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3B4F48"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#086B4F"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#EAEAFE"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#2E2CA8"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#C8E0D7"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#06070B"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#0F1219"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#171C27"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A6B0C2"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0DF2A3"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#021A12"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1E1D4A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#C9C8FF"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#242B3A"
+        }
+      }
+    },
+    "obsidian-paper": {
+      "$description": "High-fashion paper white & deep obsidian monochrome",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FAF9F6"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#141413"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EFECE6"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#524F48"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#141413"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FAF9F6"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E7E2D8"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#141413"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D9D3C7"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#111110"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5F4F0"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1A1A18"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#242421"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B7B4AC"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#F5F4F0"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#111110"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2C2B27"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#F5F4F0"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#35342F"
+        }
+      }
+    },
+    "violet-aurora": {
+      "$description": "Rich violet & fuchsia aurora on deep midnight canvas",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F5F2FC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1A1730"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#ECE6F8"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4B4768"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#6D28D9"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FCE7F3"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#831843"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D8CEF0"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#080910"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EEF0FA"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#111324"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1A1D33"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A6ACC9"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#A78BFA"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#140A2E"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#311438"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#F5D0FE"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#282C4A"
+        }
+      }
+    },
+    "broadcast-crimson": {
+      "$description": "Newsroom dark-first crimson & warm amber alerts",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F7F7F8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#111214"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EBECEE"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#474A52"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#B91C1C"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FEF3C7"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#78350F"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D4D6DC"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0A0B0E"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5F5F7"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#14161B"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1E2129"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B0B4BE"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#EF4444"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#0A0B0E"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#382908"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FDE68A"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2C303A"
+        }
+      }
+    },
+    "sage-journal": {
+      "$description": "Calm sage-slate publication palette for long reading",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F2F4F3"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#222F36"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E4EAE7"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#43555E"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#2F5D50"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#DCE8E3"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#1C3B32"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CAD4D0"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#121817"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#ECF2EF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1A2321"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#24302D"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#AFC0B9"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#7EC4AC"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#0E241C"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#203830"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#CBEBE0"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#31403C"
+        }
+      }
+    },
+    "ocean-deep": {
+      "$description": "Deep navy & crisp azure technical palette",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F3F7FB"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0E1F33"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E4EDF6"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3F5670"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0369A1"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#DFF2FC"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#0C4A6E"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#C9D8E8"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#08131E"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EBF4FC"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#102133"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#172E45"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A6C0D9"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#38BDF8"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#041A29"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#10334A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#BAE6FD"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#233F5C"
+        }
+      }
+    },
+    "terracotta": {
+      "$description": "Earthy warm clay & charcoal studio tones",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FBF6F3"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#2A1D19"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F0E4DD"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#5C443C"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#9A3F25"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#F6E0D6"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#682411"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E1CFC6"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#1B1310"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F8EEE9"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#261B17"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#332520"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C9B1A8"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#F08A68"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#210D06"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3F2319"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FAD6C8"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#44322B"
+        }
+      }
+    },
+    "latte": {
+      "$description": "Coffee-shop warm neutral with espresso primary",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F7F3EE"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#261F1A"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFDFA"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EBE3D9"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#574B40"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#6B4423"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E8DAC9"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#402713"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D7CBBF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#181410"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5EFE8"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#221C17"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2D251F"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C4B6A8"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#D4A373"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1D1207"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#36281B"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#F0D5B8"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3D332B"
+        }
+      }
+    },
+    "monochrome": {
+      "$description": "Pure neutral grayscale for maximum focus",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#09090B"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F4F4F5"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#52525B"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#18181B"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FAFAFA"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#F4F4F5"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#18181B"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E4E4E7"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#09090B"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FAFAFA"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#131316"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#202024"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A1A1AA"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FAFAFA"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#09090B"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#27272A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FAFAFA"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2E2E33"
+        }
+      }
+    },
+    "amber-gold": {
+      "$description": "Premium dark charcoal & warm gold accent",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FCFBF7"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1E1A12"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F2ECE0"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#574B36"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#8A5A00"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FEF3C7"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#664100"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E0D6BF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#11100C"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F8F4EA"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1B1913"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#26231B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C4B9A0"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FBBF24"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1A1202"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#362B0E"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FDE68A"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#383327"
+        }
+      }
+    },
+    "nordic-frost": {
+      "$description": "Crisp glacier blue & cool stone grays",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F5F8FA"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1F2933"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E6EDF2"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#465564"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#2B6CB0"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#DCEBF7"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#1A4470"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CCD8E3"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#131920"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EEF3F8"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1B232D"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#25303D"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#ACBCCB"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#81C4F8"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#0B1D2E"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1C3347"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#CBE7FD"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#313F4F"
+        }
+      }
+    },
+    "lavender-mist": {
+      "$description": "Soft iris & muted plum dual-mode palette",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F8F6FC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#231D30"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EDE8F5"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#514666"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#6B46C1"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E9E0FA"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#442685"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D8CEE8"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#14111C"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F3EFFA"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1E1929"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#282236"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B9AECD"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C4B5FD"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1F1147"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2E224A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#E9DFFF"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#39304C"
+        }
+      }
+    },
+    "dracula-slate": {
+      "$description": "Developer-friendly twilight purple & cool gray",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F7F7FB"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#21222C"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EAEAFA"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4A4E69"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#6D28D9"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FCE4F0"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#7A164B"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D4D6E8"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#1E1F29"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F8F8F2"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#282A36"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#343746"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C0C5E0"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#BD93F9"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#181326"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3F283B"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FF9BD1"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#44475A"
+        }
+      }
+    },
+    "cobalt-pro": {
+      "$description": "Confident fintech royal blue & slate neutrals",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F8FAFC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0F172A"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EDF2F7"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#475569"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#1E40AF"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#DBEAFE"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#1E3A8A"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CBD5E1"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0B1120"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F1F5F9"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#131C31"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1E293B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A8B5C8"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#60A5FA"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#08142B"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#172554"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#BFDBFE"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2B3A55"
+        }
+      }
+    },
+    "electric-lime": {
+      "$description": "High-contrast acid lime paired with crisp black",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F9FBF2"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#141A08"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#ECF2DA"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#445224"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#3F6212"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D9F99D"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#1A2E05"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CDDBAD"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0C0F07"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5FCE8"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#161B0D"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#222A15"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#BAC79F"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#BEF264"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#141E02"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#27380D"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#ECFCCB"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#34421F"
+        }
+      }
+    },
+    "coral-studio": {
+      "$description": "Warm coral & deep teal balance for creative apps",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFF9F7"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#231817"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F5E7E3"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#59423E"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C2412D"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E0F2F1"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#0F4C4C"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E6CFC9"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#171111"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FAF0EE"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#221918"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2E2220"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C9B1AC"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF8570"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#240905"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#153433"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#B2DFDB"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#402F2C"
+        }
+      }
+    },
+    "midnight-plum": {
+      "$description": "Deep aubergine surfaces with crisp rose accent",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FCF7FA"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#241420"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F3E6EE"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#5A3E52"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#9D174D"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FCE7F3"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#701038"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E3CCD9"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#140C12"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FBF0F6"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1F131C"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2B1B27"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#CCAEC2"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#F472B6"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#260618"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3B192E"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FBCFE8"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3F2838"
+        }
+      }
+    },
+    "acid-cyber": {
+      "$description": "Screaming neon acid-lime & obsidian rave contrast",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F4FFBE"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0B0F00"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E4F594"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#2E3B00"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0B0F00"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#D4FF00"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#005F56"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#E6FFFA"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#192200"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#050800"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EEFF9E"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#0E1402"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#192404"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B6D455"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#CCFF00"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#070A00"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1E2D05"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#E9FF70"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3D5708"
+        }
+      }
+    },
+    "hyper-bubblegum": {
+      "$description": "Bold Gen-Z hot pink & electric berry energy",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFF0F8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#260419"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#FFD9EE"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#6B1C49"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C8006E"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFE066"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#332200"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#F29CC9"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#160310"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFE8F5"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#24081B"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#360F29"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#E8A5CD"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF3DAE"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#18000F"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3F1435"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFC7E8"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#5E1E4A"
+        }
+      }
+    },
+    "y2k-chrome": {
+      "$description": "Ice silver metallic with electric cobalt pop",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#EEF2F8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0B1224"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#F9FBFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#DCE4F0"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#384664"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0047FF"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D8F5FF"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#00405C"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#9FB0CC"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#090D16"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#ECF2FF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#131B2B"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#1F2A40"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#AAB8D6"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#5C9BFF"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#040E24"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#152B4A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#BEE3FF"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#354666"
+        }
+      }
+    },
+    "solar-rave": {
+      "$description": "Blazing tangerine orange on crisp paper & pitch dark",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFF7ED"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1C0D00"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#FFE7CC"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#663100"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#B83900"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFF08A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#382200"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#F5B585"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#110700"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFF1E3"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1F0F04"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#301908"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#E8B590"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF6B1A"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#170700"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3B1E08"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFD1A6"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#5E2F10"
+        }
+      }
+    },
+    "toxic-violet": {
+      "$description": "Hyper-saturated UV purple with neon mint highlights",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F6F0FF"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#17052E"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E8D9FF"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4B2380"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#6200EA"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#CCFCEB"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#004D36"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#C6A3FF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0C031A"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F3E8FF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#16092B"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#241142"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C4A5F0"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C084FC"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#14002E"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#0A3B2E"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#6EE7B7"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#442478"
+        }
+      }
+    },
+    "matcha-cherry": {
+      "$description": "Viral Gen-Z matcha green & cherry-red zine pairing",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F3F7EC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#18240E"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E2EBD1"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#3D5428"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#B0123A"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D8F2A2"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#1E3306"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#B9CC97"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0E1409"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EEF5E4"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#182110"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#243018"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B7CCA0"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF5C82"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#24000A"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2B3E14"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#D4F59A"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3C5226"
+        }
+      }
+    },
+    "synthwave-sunset": {
+      "$description": "80s retro-future magenta, cyan & deep indigo night",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FDF2F8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1B0E33"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F5DFF0"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#532F70"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#B0007E"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D9F7FF"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#004B66"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E0B8DC"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0E0720"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FCEEFF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1A0E36"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2A1852"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C9B3F0"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF4FD8"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#170014"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#0E2E4A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#67E8F9"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#44267D"
+        }
+      }
+    },
+    "brutal-yellow": {
+      "$description": "Loud taxi-yellow zine canvas with razor-sharp black ink",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFEC47"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F5DC1B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#332C00"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFEC47"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#0055CC"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFEC47"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#191914"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#262519"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#E0D15C"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FFEC47"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#0D0D0D"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2B280D"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFF380"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#665E1A"
+        }
+      }
+    },
+    "storybook-paper": {
+      "$description": "Warm cream stationery, deep ink navy & pastel mint/tangerine pills",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#FFF8EC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#23314A"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFDF8"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EDE4D7"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4B5A73"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#23314A"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFF8EC"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#B8E6D2"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#183B2E"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#DDD1BF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#161D2B"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#FFF8EC"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1F283A"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#29344A"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#BAC6DA"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF936F"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1A110C"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1E3A34"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#B8E6D2"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#36435C"
+        }
+      }
+    },
+    "travel-postcard": {
+      "$description": "Warm ivory ticket canvas, punchy vermilion coral & electric lime accent",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F7F4EC"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#121615"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#F0ECE1"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4D5552"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C93214"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D8FF3E"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#121615"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#E4DECF"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#121615"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F7F4EC"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1C2220"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#252D2B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B0BAB5"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#FF5938"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#121615"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#D8FF3E"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#121615"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#2E3835"
+        }
+      }
+    },
+    "industrial-field": {
+      "$description": "Warm concrete sheet, technical cobalt & safety-orange accent",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F1EFE8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#141517"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E4E1D7"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#4A4942"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#1655CC"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFE7DB"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#8A2800"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CFCBC0"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#101215"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F1EFE8"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#181B20"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#23272F"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#B0B4BE"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#66A3FF"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#071429"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3B1E10"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFB088"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#313642"
+        }
+      }
+    },
+    "speakeasy-brass": {
+      "$description": "Smoked obsidian lounge, antique brass & absinthe-lime highlight",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F7F4EE"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#1B1914"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#EAE4D8"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#544B3A"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#755318"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#E3F7B5"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#243600"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#D4CCB9"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#151412"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F5EFE4"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#1F1D19"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2A2721"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C4B8A3"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#E0B872"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#1B1304"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#2B3B10"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#B9FF5A"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3D372C"
+        }
+      }
+    },
+    "botanical-roast": {
+      "$description": "Roast cream paper, espresso ink & citrus-lime lab highlight",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F3E8C8"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#171512"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFBF0"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#E5D7AE"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#474033"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#264235"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#F3E8C8"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#C9FF38"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#171512"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#CFC099"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#171512"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#F3E8C8"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#221F1A"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#2E2A23"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#C7BC9F"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#C9FF38"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#171512"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#1E352A"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#B8F0CE"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3F3A2F"
+        }
+      }
+    },
+    "radar-command": {
+      "$description": "Midnight HUD canvas, telemetry azure & amber beacon accent",
+      "light": {
+        "background": {
+          "$type": "color",
+          "$value": "#F0F5FA"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#081224"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#DFEAF5"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#334866"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#005AA3"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#FFF0C2"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#593A00"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#BDCEE0"
+        }
+      },
+      "dark": {
+        "background": {
+          "$type": "color",
+          "$value": "#040711"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "#EDF4FF"
+        },
+        "card": {
+          "$type": "color",
+          "$value": "#0C1324"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#16213B"
+        },
+        "mutedForeground": {
+          "$type": "color",
+          "$value": "#A6BAD9"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "#38BDF8"
+        },
+        "primaryForeground": {
+          "$type": "color",
+          "$value": "#041724"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#3B2C06"
+        },
+        "accentForeground": {
+          "$type": "color",
+          "$value": "#FFB81C"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#253559"
+        }
+      }
+    }
+  },
+  "fontFamily": {
+    "hiai": {
+      "$description": "Inter + JetBrains Mono (native EN/PT/RU)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Inter Variable\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Inter Variable\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "modern": {
+      "$description": "Onest + Inter (native EN/PT/RU)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Onest\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Inter\", \"Onest\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "jakarta": {
+      "$description": "Plus Jakarta Sans with Onest/Inter Cyrillic fallback",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Plus Jakarta Sans\", \"Onest\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Plus Jakarta Sans\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "tech": {
+      "$description": "Syne + Manrope + Fira Code (Unbounded Cyrillic display)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Syne\", \"Unbounded\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Manrope\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"Fira Code\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "broadcast": {
+      "$description": "Space Grotesk + Inter + JetBrains Mono (newsroom)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Space Grotesk\", \"Unbounded\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "editorial": {
+      "$description": "Newsreader + Plus Jakarta Sans (Lora + Manrope Cyrillic)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Newsreader\", \"Lora\", ui-serif, Georgia, serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Plus Jakarta Sans\", \"Manrope\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "storybook": {
+      "$description": "Fraunces + Nunito Sans (Cormorant + Nunito Cyrillic)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Fraunces\", \"Cormorant Garamond\", ui-serif, Georgia, serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Nunito Sans\", \"Nunito\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "travel": {
+      "$description": "Barlow Condensed + Bricolage Grotesque + Plus Jakarta Sans",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Barlow Condensed\", \"Bricolage Grotesque\", \"Onest\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Plus Jakarta Sans\", \"Manrope\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "friendly": {
+      "$description": "Rubik + Nunito (native EN/PT/RU)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Rubik\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Nunito\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "atlas": {
+      "$description": "Cormorant Garamond + IBM Plex Mono (native EN/PT/RU)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Cormorant Garamond\", ui-serif, Georgia, serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "poster": {
+      "$description": "Bebas Neue + Space Grotesk (Unbounded Cyrillic display)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Bebas Neue\", \"Unbounded\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Space Grotesk\", \"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "luxury": {
+      "$description": "Playfair Display + Manrope (native EN/PT/RU)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Playfair Display\", ui-serif, Georgia, serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Manrope\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    },
+    "comic": {
+      "$description": "Schoolbell + Rubik + Nunito (playful hand-lettered zine)",
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "\"Schoolbell\", \"Rubik\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "\"Nunito\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      }
+    }
+  },
+  "surfaceStyles": [
+    {
+      "id": "hiai",
+      "label": "HiAi Canon",
+      "description": "Crisp SaaS & Docs baseline with subtle depth"
+    },
+    {
+      "id": "glass",
+      "label": "Liquid Glass",
+      "description": "True translucent frosted layers over vibrant ambient mesh"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "description": "Tonal elevation hierarchy, generous radii, pill controls"
+    },
+    {
+      "id": "minimal",
+      "label": "Minimal",
+      "description": "Swiss hairline borders, tight radii, zero shadow noise"
+    },
+    {
+      "id": "brutal",
+      "label": "Brutal",
+      "description": "Thick ink borders with hard offset shadows & punchy type"
+    },
+    {
+      "id": "editorial",
+      "label": "Editorial",
+      "description": "Bold magazine rules with optional pop & broadcast densities"
+    },
+    {
+      "id": "cyber",
+      "label": "Cyber Neon",
+      "description": "Futuristic neon grid with glowing borders & terminal energy"
+    },
+    {
+      "id": "pop",
+      "label": "Pop 3D",
+      "description": "Gen-Z tactile chunky candy cards with bouncy 3D press shadows"
+    },
+    {
+      "id": "chamfer",
+      "label": "Mech Chamfer",
+      "description": "45-degree clipped octagonal geometry with tactical HUD lines"
+    },
+    {
+      "id": "clay",
+      "label": "Clay Morph",
+      "description": "Inflated 3D soft-clay squircles with inner & outer depth"
+    },
+    {
+      "id": "wire",
+      "label": "Blueprint Wire",
+      "description": "Architectural drafting grid with hairline wireframe frames"
+    }
+  ],
+  "scrollbarPresets": {
+    "thin": {
+      "size": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "9999px"
+      }
+    },
+    "default": {
+      "size": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "9999px"
+      }
+    },
+    "bold": {
+      "size": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "6px"
+      }
+    },
+    "accent": {
+      "size": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "9999px"
+      }
+    },
+    "hidden": {
+      "size": {
+        "$type": "dimension",
+        "$value": "0px"
+      }
+    }
+  },
+  "zIndex": {
+    "header": {
+      "$type": "number",
+      "$value": 40
+    },
+    "bottomDock": {
+      "$type": "number",
+      "$value": 45
+    },
+    "compare": {
+      "$type": "number",
+      "$value": 48
+    },
+    "floating": {
+      "$type": "number",
+      "$value": 50
+    },
+    "popover": {
+      "$type": "number",
+      "$value": 80
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 90
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 100
+    }
+  }
+}

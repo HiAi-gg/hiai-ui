@@ -1,0 +1,73 @@
+{
+  "name": "HiAi-UI",
+  "version": "1.8.4",
+  "license": "MIT",
+  "homepage": "https://hiai.gg/ui",
+  "docs": {
+    "llmsTxt": "https://hiai.gg/ui/llms.txt",
+    "skillMd": "https://hiai.gg/ui/SKILL.md",
+    "geminiMd": "https://hiai.gg/ui/GEMINI.md",
+    "claudeMd": "https://hiai.gg/ui/CLAUDE.md",
+    "openApi": "https://hiai.gg/ui/openapi.json",
+    "designTokens": "https://hiai.gg/ui/design-tokens.json",
+    "manifest": "https://hiai.gg/ui/hiai-ui-manifest.json",
+    "legalDemo": "https://hiai.gg/ui/legal"
+  },
+  "packages": {
+    "ui": {
+      "name": "@hiai-gg/hiai-ui",
+      "version": "1.8.4",
+      "repository": "https://github.com/HiAi-gg/hiai-ui",
+      "install": "bun add @hiai-gg/hiai-ui"
+    },
+    "sdk": {
+      "name": "@hiai-gg/hiai-sdk",
+      "version": "1.8.1",
+      "repository": "https://github.com/HiAi-gg/hiai-sdk",
+      "install": "bun add @hiai-gg/hiai-sdk"
+    }
+  },
+  "styles": ["hiai", "glass", "material", "minimal", "brutal", "editorial", "cyber", "pop", "chamfer", "clay", "wire"],
+  "scrollbarPresets": ["thin", "default", "bold", "accent", "hidden"],
+  "mobileDockVariants": ["scrollable", "bar", "floating-icons"],
+  "languages": ["en", "pt", "ru", "es", "fr", "zh", "hi", "ar", "bn", "id"],
+  "paletteCount": 38,
+  "schemeCount": 76,
+  "fontCount": 13,
+  "emojiPacks": ["sensa", "emojitwo", "lark", "dotto", "fun-emoji", "iconic-drills", "beedii"],
+  "flagShapes": ["round", "square", "rect"],
+  "flagFinishes": ["flat", "glass"],
+  "drawerVariants": ["auto", "compact", "floating", "editorial", "fullscreen"],
+  "nativeMobileReadiness": {
+    "capacitorOrTauriMobile": "ready (full UI + SDK)",
+    "reactNativeOrExpo": "partial (SDK contracts/Zod + W3C design-tokens.json; UI is Svelte/DOM)",
+    "swiftUiKotlinFlutter": "tokens-only (W3C design-tokens.json)"
+  },
+  "subpaths": [
+    "@hiai-gg/hiai-ui",
+    "@hiai-gg/hiai-ui/theme",
+    "@hiai-gg/hiai-ui/styles/tokens.css",
+    "@hiai-gg/hiai-ui/styles/all-styles.css",
+    "@hiai-gg/hiai-ui/styles/palettes/core.css",
+    "@hiai-gg/hiai-ui/styles/palettes/extended.css",
+    "@hiai-gg/hiai-ui/hotspot",
+    "@hiai-gg/hiai-ui/studio",
+    "@hiai-gg/hiai-ui/discover",
+    "@hiai-gg/hiai-ui/directory",
+    "@hiai-gg/hiai-ui/travel",
+    "@hiai-gg/hiai-ui/carousel",
+    "@hiai-gg/hiai-ui/map",
+    "@hiai-gg/hiai-ui/charts",
+    "@hiai-gg/hiai-ui/commerce",
+    "@hiai-gg/hiai-ui/interactions",
+    "@hiai-gg/hiai-ui/editor",
+    "@hiai-gg/hiai-ui/emoji",
+    "@hiai-gg/hiai-ui/flags",
+    "@hiai-gg/hiai-ui/mobile",
+    "@hiai-gg/hiai-ui/floating",
+    "@hiai-gg/hiai-ui/chrome",
+    "@hiai-gg/hiai-ui/motion",
+    "@hiai-gg/hiai-ui/fx",
+    "@hiai-gg/hiai-ui/vite"
+  ]
+}

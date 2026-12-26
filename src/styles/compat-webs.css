@@ -1,0 +1,35 @@
+/* @hiai-gg/hiai-ui — Compatibility bridge for legacy --color-* variables
+ * Allows apps migrating from older design tokens to keep working incrementally.
+ */
+:root,
+[data-palette] {
+	--color-bg: var(--background);
+	--color-surface: var(--card);
+	--color-text: var(--foreground);
+	--color-text-safe: var(--foreground);
+	--color-text-sec: var(--muted-foreground);
+	--color-text-muted-safe: var(--muted-foreground);
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-accent: var(--accent);
+	--color-border: var(--border);
+	--color-input-border: var(--input);
+	--color-link: var(--primary);
+	--color-cta-bg: var(--primary);
+	--color-cta-fg: var(--primary-foreground);
+	--color-cta-border: var(--primary);
+	--color-badge-bg: var(--primary);
+	--color-badge-text: var(--primary-foreground);
+	--color-muted-bg: var(--muted);
+	--color-danger: var(--destructive);
+	--color-overlay: color-mix(in oklch, var(--background) 70%, transparent);
+	--color-inverse: var(--background);
+	--header-bg: color-mix(in oklch, var(--surface-bg) 88%, transparent);
+	--header-border: var(--surface-border);
+	--header-text: var(--foreground);
+	--header-text-secondary: var(--muted-foreground);
+	--footer-bg: var(--muted);
+	--footer-text: var(--muted-foreground);
+	--footer-link: var(--foreground);
+	--radius-btn: var(--radius-control);
+}

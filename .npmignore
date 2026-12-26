@@ -1,0 +1,19 @@
+# Exclude from npm package
+node_modules/
+.svelte-kit/
+*.tsbuildinfo
+.env
+.env.*
+.git
+.github/
+bun.lock
+todo.md
+AGENTS.md
+.gitignore
+.bob/
+
+# Publish dist/ output (overrides any earlier ignore patterns)
+!dist/
+
+# But exclude test artifacts from dist (compiled from src/__tests__/)
+dist/__tests__/

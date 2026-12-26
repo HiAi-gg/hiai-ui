@@ -1,0 +1,67 @@
+/* @hiai-gg/hiai-ui — Style: wire (Architectural Blueprint Wireframe) */
+[data-style="wire"] {
+	--radius: 2px;
+	--radius-control: 2px;
+	--radius-card: 2px;
+	--radius-panel: 2px;
+	--border-width: 1px;
+	--surface-bg: color-mix(in srgb, var(--background) 86%, transparent);
+	--surface-elevated: var(--background);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: color-mix(in srgb, var(--foreground) 72%, var(--primary));
+	--surface-shadow: none;
+	--surface-shadow-lg: 4px 4px 0 0 color-mix(in srgb, var(--primary) 22%, transparent);
+	--surface-highlight: 0 0 #0000;
+	--dock-radius: 2px;
+	--dock-margin: 0.25rem;
+	--scrollbar-size: 6px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-thumb: var(--foreground);
+	--scrollbar-track: repeating-linear-gradient(
+		-45deg,
+		transparent,
+		transparent 3px,
+		color-mix(in srgb, var(--foreground) 12%, transparent) 3px,
+		color-mix(in srgb, var(--foreground) 12%, transparent) 4px
+	);
+}
+
+[data-style="wire"] body,
+[data-theme-scope][data-style="wire"] {
+	background-image:
+		linear-gradient(to right, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
+	background-size: 24px 24px;
+}
+
+[data-style="wire"] .hiai-surface,
+[data-style="wire"] .hiai-popover-surface,
+[data-style="wire"] [data-slot="card"],
+[data-style="wire"] [data-slot="workspace-bar"],
+[data-style="wire"] [data-slot="popover-content"],
+[data-style="wire"] [data-slot="dialog-content"],
+[data-style="wire"] [data-slot="header-nav-panel"],
+[data-style="wire"] [data-slot="ai-assistant-window"],
+[data-style="wire"] [data-slot="feedback-window"] {
+	border-radius: 2px;
+	border: 1px dashed var(--surface-border);
+	outline: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+[data-style="wire"] [data-slot="carousel-menu-item"] {
+	border-radius: 2px;
+	border-style: dashed;
+	font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+[data-style="wire"] [data-slot="button"] {
+	border-radius: 2px;
+	border: 1px solid var(--surface-border);
+	font-family: var(--font-mono, ui-monospace, monospace);
+	letter-spacing: 0.02em;
+	box-shadow: none;
+}

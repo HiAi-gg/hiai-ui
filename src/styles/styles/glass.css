@@ -1,0 +1,112 @@
+/* @hiai-gg/hiai-ui — Style: glass (True Translucent Liquid Glass over Ambient Mesh) */
+[data-style="glass"] {
+	--radius: 1rem;
+	--radius-control: 0.875rem;
+	--radius-card: 1.35rem;
+	--radius-panel: 1.75rem;
+	--border-width: 1px;
+	--surface-bg: color-mix(in oklch, var(--card) 42%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 54%, transparent);
+	--surface-blur: 24px;
+	--surface-saturate: 210%;
+	--surface-border: rgb(255 255 255 / 0.45);
+	--surface-shadow: 0 12px 36px -14px color-mix(in srgb, var(--primary) 26%, rgb(0 0 0 / 0.22));
+	--surface-shadow-lg: 0 26px 64px -18px rgb(0 0 0 / 0.34);
+	--surface-highlight: inset 0 1px 1.5px rgb(255 255 255 / 0.72), inset 0 -1px 1px rgb(255 255 255 / 0.16);
+	--dock-radius: 9999px;
+	--dock-margin: 0.75rem;
+	--scrollbar-size: 6px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-thumb: color-mix(in srgb, var(--primary) 42%, rgb(255 255 255 / 0.45));
+}
+
+.dark[data-style="glass"],
+[data-mode="dark"][data-style="glass"] {
+	--surface-bg: color-mix(in oklch, var(--card) 36%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 48%, transparent);
+	--surface-border: rgb(255 255 255 / 0.22);
+	--surface-shadow: 0 16px 42px -14px rgb(0 0 0 / 0.65);
+	--surface-shadow-lg: 0 28px 70px -18px rgb(0 0 0 / 0.8);
+	--surface-highlight: inset 0 1px 1px rgb(255 255 255 / 0.32), inset 0 -1px 1px rgb(255 255 255 / 0.08);
+	--scrollbar-thumb: color-mix(in srgb, var(--primary) 48%, rgb(255 255 255 / 0.22));
+}
+
+/* Vibrant multi-orb ambient backdrop so frosted glass genuinely refracts color & depth */
+html[data-style="glass"] body,
+[data-theme-scope][data-style="glass"] {
+	background-color: var(--background);
+	background-image:
+		radial-gradient(at 12% 14%, color-mix(in srgb, var(--primary) 34%, transparent) 0px, transparent 48%),
+		radial-gradient(at 88% 18%, color-mix(in srgb, var(--accent) 55%, var(--primary) 22%) 0px, transparent 52%),
+		radial-gradient(at 78% 82%, color-mix(in srgb, var(--primary) 28%, transparent) 0px, transparent 50%),
+		radial-gradient(at 18% 85%, color-mix(in srgb, var(--violet, #8b5cf6) 24%, transparent) 0px, transparent 46%);
+	background-attachment: fixed;
+}
+
+.dark[data-style="glass"] body,
+[data-mode="dark"][data-style="glass"] body,
+[data-theme-scope][data-mode="dark"][data-style="glass"] {
+	background-image:
+		radial-gradient(at 14% 12%, color-mix(in srgb, var(--primary) 38%, transparent) 0px, transparent 48%),
+		radial-gradient(at 86% 20%, color-mix(in srgb, var(--accent) 60%, var(--violet, #7c3aed) 28%) 0px, transparent 52%),
+		radial-gradient(at 72% 84%, color-mix(in srgb, var(--primary) 30%, transparent) 0px, transparent 50%),
+		radial-gradient(at 20% 80%, color-mix(in srgb, var(--info, #38bdf8) 22%, transparent) 0px, transparent 46%);
+	background-attachment: fixed;
+}
+
+[data-style="glass"] .hiai-surface,
+[data-style="glass"] .hiai-bar-surface,
+[data-style="glass"] [data-slot="card"],
+[data-style="glass"] [data-slot="workspace-bar"],
+[data-style="glass"] header {
+	background-color: var(--surface-bg);
+	border-color: var(--surface-border);
+	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}
+
+[data-style="glass"] .hiai-popover-surface,
+[data-style="glass"] [data-slot="popover-content"],
+[data-style="glass"] [data-slot="dropdown-menu-content"],
+[data-style="glass"] [data-slot="select-content"],
+[data-style="glass"] [data-slot="dialog-content"],
+[data-style="glass"] [data-slot="header-nav-panel"],
+[data-style="glass"] [data-slot="ai-assistant-window"],
+[data-style="glass"] [data-slot="feedback-window"] {
+	background-color: var(--surface-elevated);
+	border-color: var(--surface-border);
+	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
+}
+
+[data-style="glass"] [data-slot="ai-assistant-window"][data-mode="fullscreen"] {
+	background-color: color-mix(in oklch, var(--background) 62%, transparent);
+	background-image:
+		radial-gradient(at 12% 14%, color-mix(in srgb, var(--primary) 26%, transparent) 0px, transparent 50%),
+		radial-gradient(at 88% 82%, color-mix(in srgb, var(--violet, #8b5cf6) 24%, transparent) 0px, transparent 48%);
+	backdrop-filter: blur(28px) saturate(210%);
+	-webkit-backdrop-filter: blur(28px) saturate(210%);
+}
+
+[data-style="glass"] [data-slot="carousel-menu-item"] {
+	backdrop-filter: blur(14px) saturate(185%);
+	-webkit-backdrop-filter: blur(14px) saturate(185%);
+	box-shadow: var(--surface-highlight);
+}
+
+[data-style="glass"] [data-slot="carousel-menu-item"][data-active="false"] {
+	background-color: var(--surface-bg);
+	border-color: var(--surface-border);
+}
+
+[data-style="glass"] [data-slot="carousel-menu-item"][data-active="true"] {
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}
+
+[data-style="glass"] [data-slot="button"] {
+	backdrop-filter: blur(16px) saturate(180%);
+	-webkit-backdrop-filter: blur(16px) saturate(180%);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 12px -4px rgb(0 0 0 / 0.16);
+}

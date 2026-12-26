@@ -1,0 +1,117 @@
+# Third-Party Notices & Attributions
+
+`@hiai-gg/hiai-ui` is licensed under the MIT License (`LICENSE`).
+This package bundles or builds upon the following open-source assets, libraries, fonts, and HiAi ecosystem patterns.
+
+---
+
+## Emoji Collections (`src/emoji/packs/`)
+
+### 1. Sensa Emoji
+- **Author:** Sensa Design
+- **Source:** https://github.com/sensadesign/sensaemoji
+- **License:** MIT
+
+### 2. EmojiTwo (fork of EmojiOne 2)
+- **Authors:** EmojiTwo & EmojiOne 2 Contributors
+- **Source:** https://emojitwo.github.io/ (https://github.com/EmojiTwo/emojitwo)
+- **License:** CC BY 4.0 (SVG artwork) / MIT (non-artwork metadata)
+
+### 3. Lark Stickers
+- **Author:** HiAi · Lark.Tours
+- **Source:** https://lark.tours
+- **License:** MIT
+
+### 4. Dotto Emoji
+- **Authors:** Henry Chandler and the Meritite Union
+- **Source:** https://github.com/meritite-union/dotto-emoji
+- **License:** CC BY 4.0 (graphics) / MIT (code)
+
+### 5. Fun Emoji Set (via DiceBear)
+- **Author:** Davis Uche (style) & Florian Körner / DiceBear (runtime)
+- **Source:** https://www.dicebear.com/styles/fun-emoji
+- **License:** CC BY 4.0 (artwork) / MIT (`@dicebear/core` & `@dicebear/fun-emoji`)
+
+### 6. Iconic Drills Pack
+- **Author:** Roman Kuzhel, Kyrgyzstan
+- **Source:** https://github.com/roblo3x/iconic-drills-pack
+- **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+### 7. Beedii Emoji Font
+- **Author:** Webkul Design
+- **Source:** https://github.com/webkul/beedii
+- **License:** CC0 1.0 Universal (Public Domain)
+
+---
+
+## Vector Flags & World Map Data
+
+### 8. Circle Flags (`src/flags/svg-data.ts`)
+- **Author:** HatScripts
+- **Source:** https://github.com/HatScripts/circle-flags
+- **License:** MIT
+
+### 9. Natural Earth 110m Cultural Vectors (`src/map/world-data.ts`)
+- **Author:** Natural Earth
+- **Source:** https://www.naturalearthdata.com/
+- **License:** Public Domain (CC0)
+
+---
+
+## Rich-Text Editor (`./editor*`)
+
+### 10. DocsMint.com Editor Foundation
+- **Author:** DocsMint.com (HiAi ecosystem)
+- **Source:** https://docsmint.com
+- **License:** MIT
+
+### 11. TipTap v3, ProseMirror, svelte-tiptap, lowlight & DOCX Export (optional peers)
+- **TipTap v3:** https://tiptap.dev (MIT)
+- **ProseMirror:** https://prosemirror.net (MIT)
+- **svelte-tiptap:** https://github.com/sibiraj-s/svelte-tiptap (MIT)
+- **lowlight / highlight.js:** https://github.com/wooorm/lowlight (MIT) / https://highlightjs.org (BSD-3-Clause)
+- **docx & prosemirror-docx:** https://github.com/dolanmiu/docx (MIT) / https://github.com/continuous-software/prosemirror-docx (MIT)
+
+---
+
+## UI Primitives, Icons & Styling
+
+### 12. Bits UI
+- **Source:** https://bits-ui.com
+- **License:** MIT
+
+### 13. shadcn-svelte
+- **Source:** https://shadcn-svelte.com
+- **License:** MIT
+
+### 14. Lucide (`lucide-svelte`)
+- **Source:** https://lucide.dev
+- **License:** ISC
+
+### 15. svelte-sonner
+- **Source:** https://github.com/wobsoriano/svelte-sonner
+- **License:** MIT
+
+### 16. Tailwind CSS v4 & Class Utilities
+- **Tailwind CSS v4:** https://tailwindcss.com (MIT)
+- **clsx:** https://github.com/lukeed/clsx (MIT)
+- **tailwind-merge:** https://github.com/dcastil/tailwind-merge (MIT)
+- **tailwind-variants:** https://www.tailwind-variants.org (MIT)
+
+---
+
+## Typography (`src/lib/fonts.ts`, `src/styles/fonts.css`)
+
+### 17. Google Fonts
+- **Source:** https://fonts.google.com
+- **License:** SIL Open Font License 1.1 (OFL) / Apache License 2.0 (loaded externally via Google Fonts CSS2 or self-hosted by consumers; no font binaries bundled)
+- **Families:** Inter, Onest, Plus Jakarta Sans, Syne, Unbounded, Manrope, Space Grotesk, Newsreader, Lora, Fraunces, Cormorant Garamond, Nunito Sans, Nunito, Barlow Condensed, Bricolage Grotesque, Rubik, JetBrains Mono, Fira Code, IBM Plex Mono, plus Noto Sans fallbacks (`SC`, `Devanagari`, `Arabic`, `Bengali`).
+
+---
+
+## HiAi Ecosystem Component Origins
+
+- **DocsMint.com** (https://docsmint.com) — TipTap v3.35 editor, `PrivacyDataPanel` deletion flow, `SortableList` drag-and-drop pattern
+- **HiAi-Sound** — `MobileBottomDock` scrollable mobile navigation pattern
+- **Lark.Tours** (https://lark.tours) — `lark` 60 unified die-cut sticker set and `./travel` itinerary/inquiry patterns
+- **HiAi-Admin & Webs** — `webs-store/1` storefront alignment, `./studio`, `./hotspot`, `./discover`, `./directory`, and `GeoBanner`

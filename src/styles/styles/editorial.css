@@ -1,0 +1,81 @@
+/* @hiai-gg/hiai-ui — Style: editorial (High-Contrast Magazine / Journal / Newsroom)
+ * Supports optional density overrides:
+ *   data-style-density="pop"       — rounded bold consumer travel/social cards
+ *   data-style-density="broadcast" — tight newsroom broadcast geometry
+ */
+[data-style="editorial"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+	--border-width: 1px;
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: color-mix(in oklch, var(--foreground) 22%, transparent);
+	--surface-shadow: none;
+	--surface-shadow-lg: 0 18px 40px -12px rgb(0 0 0 / 0.18);
+	--surface-highlight: inset 0 3px 0 0 var(--foreground);
+	--dock-radius: 0px;
+	--dock-margin: 0px;
+	--scrollbar-size: 6px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 45%, transparent);
+}
+
+[data-style="editorial"] .hiai-surface,
+[data-style="editorial"] [data-slot="card"],
+[data-style="editorial"] [data-slot="workspace-bar"] {
+	border-radius: 0px;
+	border-top-width: 3px;
+	border-top-color: var(--foreground);
+	box-shadow: none;
+}
+
+[data-style="editorial"] [data-slot="carousel-menu-item"] {
+	border-radius: 0px;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+[data-style="editorial"] [data-slot="button"] {
+	border-radius: 0px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-size: 0.78rem;
+}
+
+[data-style="editorial"][data-style-density="pop"] {
+	--radius: 1rem;
+	--radius-control: 9999px;
+	--radius-card: 1.5rem;
+	--radius-panel: 2.25rem;
+	--border-width: 2px;
+	--surface-highlight: 0 0 #0000;
+	--surface-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.14);
+}
+[data-style="editorial"][data-style-density="pop"] [data-slot="card"] {
+	border-top-width: 2px;
+	border-radius: 1.5rem;
+}
+[data-style="editorial"][data-style-density="pop"] [data-slot="button"] {
+	border-radius: 9999px;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+[data-style="editorial"][data-style-density="broadcast"] {
+	--radius: 0.2rem;
+	--radius-control: 0.25rem;
+	--radius-card: 0.35rem;
+	--radius-panel: 0.5rem;
+	--border-width: 1px;
+	--surface-highlight: inset 0 2px 0 0 var(--primary);
+	--surface-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.2);
+}
+[data-style="editorial"][data-style-density="broadcast"] [data-slot="card"] {
+	border-top-color: var(--primary);
+	border-radius: 0.35rem;
+}

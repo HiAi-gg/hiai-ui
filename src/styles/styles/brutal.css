@@ -1,0 +1,75 @@
+/* @hiai-gg/hiai-ui — Style: brutal (Neo-Brutalism / heavy ink borders & hard offset shadows) */
+[data-style="brutal"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+	--border-width: 2.5px;
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: var(--foreground);
+	--surface-shadow: 5px 5px 0 0 var(--foreground);
+	--surface-shadow-lg: 8px 8px 0 0 var(--foreground);
+	--surface-highlight: 0 0 #0000;
+	--dock-radius: 0px;
+	--dock-margin: 0px;
+	--scrollbar-size: 12px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 2px solid var(--foreground);
+	--scrollbar-thumb: var(--primary);
+	--scrollbar-track: var(--muted);
+}
+
+[data-style="brutal"] .hiai-surface,
+[data-style="brutal"] .hiai-popover-surface,
+[data-style="brutal"] [data-slot="card"],
+[data-style="brutal"] [data-slot="workspace-bar"],
+[data-style="brutal"] [data-slot="popover-content"],
+[data-style="brutal"] [data-slot="dialog-content"],
+[data-style="brutal"] [data-slot="dropdown-menu-content"],
+[data-style="brutal"] [data-slot="select-content"],
+[data-style="brutal"] [data-slot="header-nav-panel"],
+[data-style="brutal"] [data-slot="ai-assistant-window"],
+[data-style="brutal"] [data-slot="feedback-window"] {
+	border-width: 2.5px;
+	border-color: var(--foreground);
+	border-radius: 0px;
+	box-shadow: var(--surface-shadow);
+}
+
+[data-style="brutal"] [data-slot="carousel-menu-item"] {
+	border-width: 2px;
+	border-color: var(--foreground);
+	border-radius: 0px;
+	font-weight: 800;
+	box-shadow: 2px 2px 0 0 var(--foreground);
+}
+
+[data-style="brutal"] [data-slot="button"] {
+	border-width: 2.5px;
+	border-color: var(--foreground);
+	border-radius: 0px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	box-shadow: 4px 4px 0 0 var(--foreground);
+	transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+[data-style="brutal"] [data-slot="button"]:hover {
+	transform: translate(-1.5px, -1.5px);
+	box-shadow: 5.5px 5.5px 0 0 var(--foreground);
+}
+
+[data-style="brutal"] [data-slot="button"]:active {
+	transform: translate(3px, 3px);
+	box-shadow: 1px 1px 0 0 var(--foreground);
+}
+
+[data-style="brutal"] h1,
+[data-style="brutal"] h2 {
+	letter-spacing: -0.03em;
+	font-weight: 900;
+}
