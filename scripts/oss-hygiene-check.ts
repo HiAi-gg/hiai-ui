@@ -2,7 +2,7 @@
 /**
  * OSS Hygiene Gate for @hiai-gg/hiai-ui
  * Ensures no private brand names, domains, emails, or LAN IPs leak into public source/tests/docs.
- * Allowed references: HiAi / hiai, DocsMint / docsmint.com.
+ * Allowed references: HiAi / hiai, DocsMint / docsmint.com, lark.tours (Lark sticker pack attribution).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -20,7 +20,6 @@ const FORBIDDEN_PATTERNS: ReadonlyArray<{ label: string; re: RegExp }> = [
 	{ label: '192.168.1.111', re: /192\.168\.1\.111/ },
 	{ label: 'weazel', re: /\bweazel\b/i },
 	{ label: 'tourlark', re: /tourlark/i },
-	{ label: 'lark.tours', re: /lark\.tours/i },
 	{ label: 'hypeisreal', re: /hypeisreal/i },
 	{ label: 'tinyfuture', re: /tinyfuture/i },
 	{ label: 'dwellsage', re: /dwellsage/i },

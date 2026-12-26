@@ -57,3 +57,27 @@
 	--font-body: "Nunito", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+[data-font="atlas"] {
+	--font-heading: "Cormorant Garamond", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-serif, Georgia, serif;
+	--font-body: "IBM Plex Mono", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="poster"] {
+	--font-heading: "Bebas Neue", "Unbounded", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Space Grotesk", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="luxury"] {
+	--font-heading: "Playfair Display", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-serif, Georgia, serif;
+	--font-body: "Manrope", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="comic"] {
+	--font-heading: "Schoolbell", "Rubik", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Nunito", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

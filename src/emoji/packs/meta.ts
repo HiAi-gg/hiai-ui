@@ -1,7 +1,9 @@
 /**
- * @hiai-gg/hiai-ui/emoji — Lightweight Emoji Pack Metadata (zero artwork imports)
+ * @hiai-gg/hiai-ui/emoji — Lightweight Emoji Pack Metadata (zero heavy artwork imports)
  * Safe to import eagerly in ThemeCustomizer, Emoji, and SSR shells without pulling ~2.9 MB of data.
  */
+import { EMOJI_PACK_THUMBS } from './thumbs.js';
+
 export interface EmojiPackSummary {
 	id: string;
 	label: string;
@@ -11,6 +13,8 @@ export interface EmojiPackSummary {
 	count: number;
 	countLabel: string;
 	previewChar: string;
+	previewId: string;
+	previewThumb?: string;
 	sourceUrl: string;
 }
 
@@ -24,6 +28,8 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		count: 102,
 		countLabel: '102 SVGs',
 		previewChar: '😀',
+		previewId: 'happy',
+		previewThumb: EMOJI_PACK_THUMBS.sensa,
 		sourceUrl: 'https://github.com/sensadesign/sensaemoji',
 	},
 	{
@@ -35,18 +41,22 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		count: 95,
 		countLabel: '95 SVGs',
 		previewChar: '😍',
+		previewId: 'heart_eyes',
+		previewThumb: EMOJI_PACK_THUMBS.emojitwo,
 		sourceUrl: 'https://emojitwo.github.io/',
 	},
 	{
 		id: 'lark',
 		label: 'Lark Stickers',
-		author: 'HiAi',
+		author: 'HiAi · lark.tours',
 		license: 'MIT',
-		description: 'Unified 36-sticker explorer-bird die-cut SVG set (square eyes, safari hat, crisp at any size)',
-		count: 36,
-		countLabel: '36 unified SVGs',
+		description: 'Unified 60-sticker explorer-bird die-cut SVG set from lark.tours (square eyes, safari hat, crisp at any size)',
+		count: 60,
+		countLabel: '60 unified SVGs',
 		previewChar: '👋',
-		sourceUrl: 'https://hiai.gg/ui',
+		previewId: 'wave',
+		previewThumb: EMOJI_PACK_THUMBS.lark,
+		sourceUrl: 'https://lark.tours',
 	},
 	{
 		id: 'dotto',
@@ -56,7 +66,9 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		description: 'Crisp 16×16 Japanese indie-game pixel art SVGs',
 		count: 96,
 		countLabel: '96 SVGs',
-		previewChar: '🚀',
+		previewChar: '😀',
+		previewId: 'grinning-face',
+		previewThumb: EMOJI_PACK_THUMBS.dotto,
 		sourceUrl: 'https://github.com/meritite-union/dotto-emoji',
 	},
 	{
@@ -64,10 +76,12 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		label: 'Fun Emoji',
 		author: 'Davis Uche / DiceBear',
 		license: 'CC BY 4.0 / MIT',
-		description: 'Procedural pop-geometric expressive faces (offline DiceBear v9)',
+		description: 'Procedural pop-geometric expressive faces (30 exact expression presets)',
 		count: 30,
 		countLabel: '30 presets',
 		previewChar: '😎',
+		previewId: 'cool',
+		previewThumb: EMOJI_PACK_THUMBS['fun-emoji'],
 		sourceUrl: 'https://www.dicebear.com/styles/fun-emoji',
 	},
 	{
@@ -79,6 +93,8 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		count: 96,
 		countLabel: '96 SVGs',
 		previewChar: '🔥',
+		previewId: 'fire',
+		previewThumb: EMOJI_PACK_THUMBS['iconic-drills'],
 		sourceUrl: 'https://github.com/roblo3x/iconic-drills-pack',
 	},
 	{
@@ -90,6 +106,8 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 		count: 52,
 		countLabel: '52 glyphs',
 		previewChar: '✨',
+		previewId: 'sparkles',
+		previewThumb: EMOJI_PACK_THUMBS.beedii,
 		sourceUrl: 'https://github.com/webkul/beedii',
 	},
 ];

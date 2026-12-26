@@ -83,6 +83,8 @@
 		TicketPanel,
 		FaqAccordion,
 		NewsletterBanner,
+		AffiliateDisclosure,
+		TelemetryBar,
 	} from '../content/index.js';
 	import {
 		ReadingProgress,
@@ -90,11 +92,13 @@
 		CookieConsentBanner,
 		LegalTabs,
 		SeoHead,
+		SearchModal,
+		AgeGate,
 		resetCookiePreferences,
 	} from '../chrome/index.js';
 	import FontHead from '../components/theme/FontHead.svelte';
 	import { Reveal, ParallaxBand, Tilt3dCard, MarqueeStrip } from '../motion/index.js';
-	import { MeshBackdrop, VideoShowcase, AudioPlayer } from '../fx/index.js';
+	import { MeshBackdrop, VideoShowcase, AudioPlayer, NoiseOverlay } from '../fx/index.js';
 	import Alert from '../components/ui/alert/Alert.svelte';
 	import ProgressBar from '../components/ui/feedback/ProgressBar.svelte';
 	import Disclosure from '../components/ui/disclosure/Disclosure.svelte';
@@ -182,8 +186,11 @@
 	let cookieBannerOpen = $state(false);
 	let cookieBannerVariant = $state<'floating' | 'bar' | 'card'>('floating');
 
-	// Reference-kit CartDrawer demo state
+	// Reference-kit CartDrawer / SearchModal / AgeGate state
 	let cartOpen = $state(false);
+	let searchOpen = $state(false);
+	let ageGateOpen = $state(false);
+	let showNoise = $state(false);
 	let cartItems = $state<CartDrawerItem[]>([
 		{
 			id: 'ed-digital',
@@ -1702,7 +1709,7 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 				</Tilt3dCard>
 			</div>
 
-			<div class="grid gap-4 lg:grid-cols-12 lg:items-start">
+			<div class="grid gap-4 lg:grid-cols-12 lg:items-stretch">
 				<div class="lg:col-span-7">
 					<VideoShowcase
 						title="HiAi-UI Theme-Reactive Reel"
@@ -1711,17 +1718,12 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 						autoplay={false}
 					/>
 				</div>
-				<div class="space-y-4 lg:col-span-5">
+				<div class="flex flex-col justify-center lg:col-span-5">
 					<AudioPlayer
 						title="Ambient UI Pulse"
-						artist="HiAi-UI Offline Synth Demo"
+						artist="HiAi-UI Offline Synth Demo · Play · Stop · Speed · Volume"
 						durationSeconds={24}
-					/>
-					<AudioPlayer
-						variant="compact"
-						title="Compact Podcast / Voice Note"
-						artist="Waveform · Speed · Stop · Mute"
-						durationSeconds={45}
+						class="h-full justify-between"
 					/>
 				</div>
 			</div>
@@ -1769,7 +1771,11 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 							onclick={() => selectEmojiPack(pack.id)}
 							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card text-foreground hover:bg-muted'}"
 						>
-							<span class="text-sm leading-none" aria-hidden="true">{pack.previewChar}</span>
+							{#if pack.previewThumb}
+								<img src={pack.previewThumb} alt="" class="h-5 w-5 shrink-0 object-contain" aria-hidden="true" />
+							{:else}
+								<span class="text-sm leading-none" aria-hidden="true">{pack.previewChar}</span>
+							{/if}
 							<span>{pack.label}</span>
 							<span class={isActive ? 'opacity-90' : 'text-muted-foreground'}>{pack.countLabel}</span>
 						</button>
@@ -1777,12 +1783,21 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 				</div>
 
 				<div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3.5 py-2.5 text-xs">
-					<div class="space-y-0.5">
-						<div class="font-semibold text-foreground">
-							{currentEmojiSummary.label} — <span class="font-normal text-muted-foreground">{currentEmojiSummary.description}</span>
-						</div>
-						<div class="text-muted-foreground">
-							{t.author}: <span class="text-foreground">{currentEmojiSummary.author}</span> · {t.license}: <span class="font-medium text-foreground">{currentEmojiSummary.license}</span>
+					<div class="flex items-center gap-3">
+						{#if currentEmojiSummary.previewThumb}
+							<img
+								src={currentEmojiSummary.previewThumb}
+								alt={currentEmojiSummary.label}
+								class="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-border bg-card p-1 object-contain"
+							/>
+						{/if}
+						<div class="space-y-0.5">
+							<div class="font-semibold text-foreground">
+								{currentEmojiSummary.label} — <span class="font-normal text-muted-foreground">{currentEmojiSummary.description}</span>
+							</div>
+							<div class="text-muted-foreground">
+								{t.author}: <span class="text-foreground">{currentEmojiSummary.author}</span> · {t.license}: <span class="font-medium text-foreground">{currentEmojiSummary.license}</span>
+							</div>
 						</div>
 					</div>
 					<a
@@ -1972,12 +1987,37 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 			<!-- 3. Boutique Storybook Shop Patterns -->
 			<div class="space-y-4">
 				<div class="flex flex-wrap items-center justify-between gap-2">
-					<h3 class="text-base font-bold text-foreground">Boutique Shop &amp; Editorial Patterns</h3>
-					<Button size="sm" onclick={() => (cartOpen = true)}>
-						<ShoppingBag class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-						Open CartDrawer ({cartItems.reduce((s, i) => s + i.quantity, 0)})
-					</Button>
+					<h3 class="text-base font-bold text-foreground">Boutique Shop, Utility HUD &amp; Editorial Patterns</h3>
+					<div class="flex flex-wrap gap-2">
+						<Button size="sm" variant="outline" onclick={() => (searchOpen = true)}>
+							<Search class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Search (⌘K)
+						</Button>
+						<Button size="sm" variant="outline" onclick={() => (ageGateOpen = true)}>
+							AgeGate Preview
+						</Button>
+						<Button size="sm" variant="outline" aria-pressed={showNoise} onclick={() => (showNoise = !showNoise)}>
+							{showNoise ? 'Hide Film Grain' : 'Film Grain FX'}
+						</Button>
+						<Button size="sm" onclick={() => (cartOpen = true)}>
+							<ShoppingBag class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Open CartDrawer ({cartItems.reduce((s, i) => s + i.quantity, 0)})
+						</Button>
+					</div>
 				</div>
+
+				<TelemetryBar
+					status="ECOSYSTEM READY"
+					metrics={[
+						{ label: 'Palettes', value: '38 (76 schemes)', tone: 'ok' },
+						{ label: 'Styles', value: '8' },
+						{ label: 'Fonts', value: '13' },
+						{ label: 'Lark SVGs', value: '60', tone: 'ok' },
+						{ label: 'OSS Audit', value: '0 issues', tone: 'ok' },
+					]}
+				/>
+
+				<AffiliateDisclosure variant="card" href="{base}/legal#terms" linkLabel="Disclosure policy" />
 
 				<ComparisonMatrix
 					title="Format Comparison Matrix"
@@ -2577,3 +2617,27 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 		toast.success('Proceeding to checkout preview!');
 	}}
 />
+
+<SearchModal
+	bind:open={searchOpen}
+	items={[
+		{ id: 'overview', title: 'Overview & Theme Controls', subtitle: '4-axis + scrollbar + dock + drawer', category: 'Core', href: '#overview' },
+		{ id: 'editorial', title: 'DocsMint Rich-Text Editor', subtitle: 'Visual / Markdown / JSON', category: 'Editor', href: '#editorial' },
+		{ id: 'motion', title: 'Video, Audio & Parallax', subtitle: 'VideoShowcase, AudioPlayer, Tilt3dCard', category: 'FX', href: '#motion-media' },
+		{ id: 'emoji', title: '7 Emoji Packs (Lark 60)', subtitle: 'Own-style pack icons & zero blanks', category: 'Assets', href: '#emoji-showcase' },
+		{ id: 'flags', title: 'SVG Flags (Round / Square / Rect / Glass)', subtitle: '24 languages inline', category: 'Assets', href: '#flags-showcase' },
+		{ id: 'kits', title: 'Reference Style Kits', subtitle: 'TicketPanel, ColorWallTile, CartDrawer, FAQ', category: 'Patterns', href: '#reference-kits' },
+		{ id: 'integrate', title: 'Gemini, Claude, ChatGPT & MCP Hub', subtitle: 'GEMINI.md, CLAUDE.md, openapi.json, design-tokens.json', category: 'AI', href: '#integration' },
+	]}
+/>
+
+<AgeGate
+	bind:open={ageGateOpen}
+	minAge={18}
+	onConfirm={() => toast.success('Age confirmation accepted')}
+	onLeave={() => toast.info('Left restricted preview')}
+/>
+
+{#if showNoise}
+	<NoiseOverlay opacity={0.06} fixed={true} />
+{/if}

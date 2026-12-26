@@ -20,4 +20,6 @@ export {
 	type CookieDecision,
 } from './cookie-consent.js';
 export { default as SeoHead } from './SeoHead.svelte';
+export { default as SearchModal, type SearchModalItem } from './SearchModal.svelte';
+export { default as AgeGate } from './AgeGate.svelte';
 export { default as Breadcrumbs, type BreadcrumbItem } from '../components/ui/navigation/Breadcrumbs.svelte';

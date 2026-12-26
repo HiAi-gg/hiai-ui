@@ -21,7 +21,7 @@
 
 ## Packages
 
-- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), customizable scrollbars, 8 surface styles, 34 dual-mode WCAG AA palettes (68 schemes), top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs (incl. unified 36-sticker Lark SVG set), shaped & glass inline SVG flags, mobile bottom dock & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page, motion/parallax/video/audio FX, reference style kits (TicketPanel, ColorWallTile, CartDrawer, ComparisonMatrix, FaqAccordion, NewsletterBanner), and extracted DocsMint TipTap v3.35 editor.
+- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), customizable scrollbars, 8 surface styles, 38 dual-mode WCAG AA palettes (76 schemes), 13 font presets, top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs (incl. unified 60-sticker Lark SVG set from lark.tours with own-style pack icons), shaped & glass inline SVG flags, mobile bottom dock (`scrollable` / `bar` / `floating-icons`) & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page, motion/parallax/video/audio/noise FX, cross-project kits (`TicketPanel`, `ColorWallTile`, `CartDrawer`, `ComparisonMatrix`, `FaqAccordion`, `NewsletterBanner`, `AffiliateDisclosure`, `TelemetryBar`, `SearchModal`, `AgeGate`), and extracted DocsMint TipTap v3.35 editor.
 - `@hiai-gg/hiai-sdk`: Zero-Svelte TypeScript 6 contracts, client, server helpers, Project Machine wire contract, and shared preference schemas (`THEME_STYLES`, `SCROLLBAR_STYLES`, `FONT_PRESET_IDS`, `EMOJI_PACK_IDS`, `TOP_WORLD_LANGUAGES`).
 
 ## Quick Install

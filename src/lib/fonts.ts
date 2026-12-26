@@ -14,7 +14,11 @@ export type FontPresetId =
 	| 'editorial'
 	| 'storybook'
 	| 'travel'
-	| 'friendly';
+	| 'friendly'
+	| 'atlas'
+	| 'poster'
+	| 'luxury'
+	| 'comic';
 
 export interface FontPresetDef {
 	id: FontPresetId;
@@ -171,6 +175,65 @@ export const FONT_PRESETS: ReadonlyArray<FontPresetDef> = [
 			'family=Nunito:wght@400;500;600;700;800',
 			'family=JetBrains+Mono:wght@400;500',
 		],
+	},
+	{
+		id: 'atlas',
+		label: 'Atlas',
+		description: 'Cormorant Garamond + IBM Plex Mono (native EN/PT/RU)',
+		heading: '"Cormorant Garamond", ui-serif, Georgia, serif',
+		body: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+		mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+		nativeCyrillic: true,
+		googleFamilies: [
+			'family=Cormorant+Garamond:wght@500;600;700',
+			'family=IBM+Plex+Mono:wght@400;500;600',
+		],
+	},
+	{
+		id: 'poster',
+		label: 'Poster',
+		description: 'Bebas Neue + Space Grotesk (Unbounded Cyrillic display)',
+		heading: '"Bebas Neue", "Unbounded", ui-sans-serif, system-ui, sans-serif',
+		body: '"Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif',
+		mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+		nativeCyrillic: false,
+		googleFamilies: [
+			'family=Bebas+Neue',
+			'family=Space+Grotesk:wght@500;600;700',
+			'family=JetBrains+Mono:wght@400;500',
+		],
+		cyrillicFallbackFamilies: [
+			'family=Unbounded:wght@600;700;800',
+			'family=Inter:wght@400;500;600',
+		],
+	},
+	{
+		id: 'luxury',
+		label: 'Luxury',
+		description: 'Playfair Display + Manrope (native EN/PT/RU)',
+		heading: '"Playfair Display", ui-serif, Georgia, serif',
+		body: '"Manrope", ui-sans-serif, system-ui, sans-serif',
+		mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+		nativeCyrillic: true,
+		googleFamilies: [
+			'family=Playfair+Display:ital,wght@0,500;0,700;1,500',
+			'family=Manrope:wght@400;500;600;700',
+		],
+	},
+	{
+		id: 'comic',
+		label: 'Comic',
+		description: 'Schoolbell + Rubik + Nunito (playful hand-lettered zine)',
+		heading: '"Schoolbell", "Rubik", ui-sans-serif, system-ui, sans-serif',
+		body: '"Nunito", ui-sans-serif, system-ui, sans-serif',
+		mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+		nativeCyrillic: false,
+		googleFamilies: [
+			'family=Schoolbell',
+			'family=Rubik:wght@600;700;800',
+			'family=Nunito:wght@400;600;700',
+		],
+		cyrillicFallbackFamilies: ['family=Rubik:wght@600;700;800'],
 	},
 ];
 
