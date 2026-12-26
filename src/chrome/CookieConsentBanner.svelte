@@ -60,7 +60,40 @@
 	let analytics = $state(DEFAULT_COOKIE_PREFS.analytics);
 	let marketing = $state(DEFAULT_COOKIE_PREFS.marketing);
 
-	const visible = $derived(open !== undefined ? open : autoVisible);
+	let visible = $derived(open !== undefined ? open : autoVisible);
+	let bannerEl = $state<HTMLDivElement | null>(null);
+
+	$effect(() => {
+		if (typeof document === 'undefined') return;
+		const root = document.documentElement;
+		if (!visible || !bannerEl) {
+			root.style.setProperty('--cookie-banner-offset', '0px');
+			return;
+		}
+		const update = () => {
+			if (!bannerEl) {
+				root.style.setProperty('--cookie-banner-offset', '0px');
+				return;
+			}
+			const rect = bannerEl.getBoundingClientRect();
+			const isDesktop = window.innerWidth >= 1024;
+			// Floating centered pill clears corner FABs horizontally on desktop; bar & card push FABs up
+			const needsOffset = variant !== 'floating' || !isDesktop;
+			root.style.setProperty(
+				'--cookie-banner-offset',
+				needsOffset ? `${Math.ceil(rect.height + 10)}px` : '0px',
+			);
+		};
+		update();
+		const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+		ro?.observe(bannerEl);
+		window.addEventListener('resize', update, { passive: true });
+		return () => {
+			ro?.disconnect();
+			window.removeEventListener('resize', update);
+			root.style.setProperty('--cookie-banner-offset', '0px');
+		};
+	});
 
 	$effect(() => {
 		if (typeof window === 'undefined') return;
@@ -139,17 +172,18 @@
 
 {#if visible}
 	<div
+		bind:this={bannerEl}
 		use:portal
 		role="dialog"
 		aria-label={title}
 		data-slot="cookie-consent-banner"
 		data-variant={variant}
-		class={cn(wrapperClass, className)}
+		class={cn('pointer-events-none', wrapperClass, className)}
 		style="z-index: var(--z-popover, 80); bottom: calc(0.75rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));"
 	>
 		<div
 			class={cn(
-				'hiai-popover-surface bg-popover p-4 text-popover-foreground shadow-2xl',
+				'hiai-popover-surface pointer-events-auto bg-popover p-4 text-popover-foreground shadow-2xl',
 				variant === 'bar' && 'mx-auto max-w-6xl rounded-[var(--radius-panel)]',
 				variant === 'card' && 'rounded-[var(--radius-panel)]',
 				variant === 'floating' && 'rounded-[var(--radius-panel)]',

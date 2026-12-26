@@ -1657,7 +1657,7 @@ const labels = resolveEditorLabels('ru');
 				<div class="hiai-surface flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between" data-slot="card">
 					<div class="space-y-1">
 						<div class="flex items-center gap-2">
-							<Cookie class="h-5 w-5 text-primary" aria-hidden="true" />
+							<Cookie class="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
 							<h2 class="text-xl font-bold text-foreground">Cookies & Shared Legal Page (3 Tabs)</h2>
 						</div>
 						<p class="text-xs text-muted-foreground">

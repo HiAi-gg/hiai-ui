@@ -188,7 +188,7 @@
 	<!-- 3-tab segmented control -->
 	<div class="mb-5 flex justify-center">
 		<div
-			class="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-border bg-muted/70 p-1"
+			class="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-[var(--radius-panel)] border border-border bg-muted/70 p-1 sm:rounded-full"
 			role="tablist"
 			aria-label="Legal documents"
 		>
@@ -203,15 +203,15 @@
 					aria-controls={`legal-panel-${tab.id}`}
 					onclick={() => setTab(tab.id)}
 					class={cn(
-						'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+						'inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1.5 text-xs font-medium transition-colors sm:rounded-full sm:px-4 sm:text-sm',
 						'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 						isActive
 							? 'bg-primary text-primary-foreground shadow-sm'
 							: 'text-muted-foreground hover:text-foreground',
 					)}
 				>
-					<TabIcon class="h-4 w-4" aria-hidden="true" />
-					<span>{tab.label}</span>
+					<TabIcon class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+					<span class="whitespace-nowrap">{tab.label}</span>
 				</button>
 			{/each}
 		</div>

@@ -535,7 +535,7 @@
 				position === 'bottom-right' ? 'right-4' : 'left-4',
 				className,
 			)}
-			style="z-index: var(--z-popover, 80); bottom: calc(5rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));"
+			style="z-index: var(--z-popover, 80); bottom: calc(5rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom));"
 		>
 			<div class="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3">
 				<div class="flex min-w-0 items-center gap-2.5">

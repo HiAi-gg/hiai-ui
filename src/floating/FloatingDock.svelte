@@ -46,7 +46,7 @@
 		position === 'bottom-left' ? 'left-4 items-start' : 'right-4 items-end',
 		className,
 	)}
-	style="z-index: var(--z-floating, 50); bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));"
+	style="z-index: var(--z-floating, 50); bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom));"
 >
 	{@render children?.()}
 </div>
