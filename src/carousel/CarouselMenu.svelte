@@ -108,7 +108,7 @@
 			: variant === 'cards'
 				? 'border-primary bg-accent text-accent-foreground shadow-sm ring-1 ring-primary/30'
 				: variant === 'segmented'
-					? 'border-border bg-card text-foreground shadow-sm'
+					? 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground shadow-sm'
 					: 'border-primary bg-primary text-primary-foreground shadow-sm',
 	);
 
@@ -116,10 +116,10 @@
 		variant === 'underline'
 			? 'text-muted-foreground border-b-2 border-transparent hover:text-foreground hover:border-border rounded-none'
 			: variant === 'cards'
-				? 'border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted/50'
+				? 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:border-primary/50 hover:bg-muted/50'
 				: variant === 'segmented'
 					? 'border-transparent text-muted-foreground hover:text-foreground'
-					: 'border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent/50',
+					: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:border-primary/50 hover:bg-accent/50',
 	);
 
 	const containerClasses = $derived(
@@ -143,7 +143,7 @@
 			onclick={() => scrollMenu(-1)}
 			aria-label="Scroll menu left"
 			data-slot="carousel-menu-prev"
-			class="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			class="hiai-bar-surface z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-foreground transition-colors hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 			style="touch-action: manipulation;"
 		>
 			<ChevronLeft class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -177,6 +177,8 @@
 						use:registerItem={item.id}
 						href={item.href}
 						aria-current={active ? 'page' : undefined}
+						data-slot="carousel-menu-item"
+						data-active={active ? 'true' : 'false'}
 						onclick={() => selectItem(item)}
 						style="scroll-snap-align: start; touch-action: manipulation;"
 						class={cn(
@@ -210,6 +212,8 @@
 						use:registerItem={item.id}
 						disabled={item.disabled}
 						aria-current={active ? 'page' : undefined}
+						data-slot="carousel-menu-item"
+						data-active={active ? 'true' : 'false'}
 						onclick={() => selectItem(item)}
 						style="scroll-snap-align: start; touch-action: manipulation;"
 						class={cn(
@@ -269,6 +273,8 @@
 					use:registerItem={item.id}
 					disabled={item.disabled}
 					aria-selected={active}
+					data-slot="carousel-menu-item"
+					data-active={active ? 'true' : 'false'}
 					onclick={() => selectItem(item)}
 					style="scroll-snap-align: start; touch-action: manipulation;"
 					class={cn(
@@ -312,7 +318,7 @@
 			onclick={() => scrollMenu(1)}
 			aria-label="Scroll menu right"
 			data-slot="carousel-menu-next"
-			class="z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			class="hiai-bar-surface z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-foreground transition-colors hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 			style="touch-action: manipulation;"
 		>
 			<ChevronRight class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

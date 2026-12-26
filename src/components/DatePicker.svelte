@@ -194,7 +194,7 @@
 			aria-label={ariaLabel}
 			data-slot="date-picker-popover"
 			onkeydown={handleCalendarKey}
-			class="hiai-popover-surface fixed w-[280px] overflow-hidden rounded-[var(--radius-card)] bg-popover p-3 text-popover-foreground shadow-xl"
+			class="hiai-popover-surface fixed w-[280px] overflow-hidden rounded-[var(--radius-card)] p-3 text-popover-foreground"
 			style="z-index: var(--z-modal-popover, 110); top: {pos.top}px; left: {pos.left}px;"
 		>
 			<div class="mb-2 flex items-center justify-between gap-1">

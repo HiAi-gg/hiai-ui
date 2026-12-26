@@ -364,7 +364,7 @@
 									'space-y-2 rounded-2xl rounded-tl-sm border px-3.5 py-3 text-sm leading-relaxed',
 									msg.status === 'error'
 										? 'border-destructive/40 bg-destructive/10 text-destructive'
-										: 'border-border bg-card text-foreground',
+										: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground',
 								)}
 							>
 								{#each parseMarkdownBlocks(msg.content) as block, bi (bi)}
@@ -577,7 +577,7 @@
 			e.preventDefault();
 			void sendText(input);
 		}}
-		class="shrink-0 border-t border-border bg-card/80 p-3 sm:p-4"
+		class="shrink-0 border-t border-[var(--surface-border)] bg-[var(--surface-bg)] p-3 sm:p-4"
 	>
 		<div class={cn('mx-auto flex items-center gap-2', mode === 'fullscreen' && 'max-w-3xl')}>
 			<input
@@ -586,7 +586,7 @@
 				{placeholder}
 				disabled={loading}
 				autocomplete="off"
-				class="h-10 flex-1 rounded-[var(--radius-control)] border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+				class="h-10 flex-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-background/70 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
 			/>
 			<button
 				type="submit"
@@ -610,13 +610,13 @@
 			data-slot="ai-assistant-window"
 			data-mode="popover"
 			class={cn(
-				'hiai-popover-surface fixed flex h-[min(580px,calc(100dvh-7.5rem))] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[var(--radius-panel)] bg-popover text-popover-foreground shadow-2xl',
+				'hiai-popover-surface fixed flex h-[min(580px,calc(100dvh-7.5rem))] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[var(--radius-panel)] text-popover-foreground',
 				position === 'bottom-right' ? 'right-4' : 'left-4',
 				className,
 			)}
 			style="z-index: var(--z-popover, 80); bottom: calc(5rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom));"
 		>
-			<div class="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3">
+			<div class="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3">
 				<div class="flex min-w-0 items-center gap-2.5">
 					<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
 						<Sparkles class="h-4 w-4" aria-hidden="true" />
@@ -682,11 +682,11 @@
 				data-slot="ai-assistant-window"
 				data-mode="modal"
 				class={cn(
-					'hiai-popover-surface relative z-10 flex h-[min(84dvh,760px)] w-full max-w-3xl flex-col overflow-hidden rounded-[var(--radius-panel)] bg-popover text-popover-foreground shadow-2xl',
+					'hiai-popover-surface relative z-10 flex h-[min(84dvh,760px)] w-full max-w-3xl flex-col overflow-hidden rounded-[var(--radius-panel)] text-popover-foreground',
 					className,
 				)}
 			>
-				<div class="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-muted/40 px-5 py-3.5">
+				<div class="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] px-5 py-3.5">
 					<div class="flex items-center gap-2.5">
 						<div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
 							<Sparkles class="h-4.5 w-4.5" aria-hidden="true" />
@@ -743,7 +743,7 @@
 			class={cn('fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-background text-foreground', className)}
 			style="z-index: var(--z-modal, 90);"
 		>
-			<header class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
+			<header class="hiai-bar-surface flex h-14 shrink-0 items-center justify-between gap-3 border-b px-4 sm:px-6">
 				<div class="flex items-center gap-2.5">
 					<div class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-primary text-primary-foreground">
 						<Sparkles class="h-4 w-4" aria-hidden="true" />

@@ -149,7 +149,10 @@
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div class="space-y-1">
 				<h2 class="text-xl font-bold text-foreground">Inline SVG Flags (24 languages)</h2>
-				<p class="text-xs text-muted-foreground">Zero external CDN, unique mask IDs, round/square/rect shapes &amp; flat/glass finishes.</p>
+				<p class="text-xs text-muted-foreground">
+					Zero external CDN, unique mask IDs, round/square/rect shapes &amp; flat/glass finishes. Artwork from
+					<a href="https://github.com/HatScripts/circle-flags" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">Circle Flags (HatScripts, MIT)</a>.
+				</p>
 			</div>
 			<div class="flex flex-wrap items-center gap-2 text-xs">
 				<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/40 p-1" role="group" aria-label="Flag shape">

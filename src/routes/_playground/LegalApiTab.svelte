@@ -254,4 +254,50 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 			<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{AI_SNIPPETS[integrationTab]}</pre>
 		</div>
 	</section>
+
+	<!-- Sources, Attributions & Upstream Licenses -->
+	<section id="attributions" class="scroll-mt-24 hiai-surface space-y-4 p-5 sm:p-6" data-slot="card">
+		<div class="flex flex-wrap items-end justify-between gap-2">
+			<div class="space-y-1">
+				<h2 class="text-xl font-bold text-foreground">Sources, Attributions &amp; Upstream Licenses</h2>
+				<p class="text-xs text-muted-foreground">
+					Every bundled emoji pack, flag set, map dataset, editor engine, icon library, font family, and HiAi ecosystem pattern is credited below and in <code class="rounded bg-muted px-1 py-0.5 text-[11px]">NOTICE</code>.
+				</p>
+			</div>
+			<a
+				href="https://github.com/HiAi-gg/hiai-ui/blob/main/NOTICE"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-bg)] px-3 text-xs font-semibold text-foreground hover:border-primary"
+			>
+				<BookOpen class="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Full NOTICE ↗
+			</a>
+		</div>
+		<div class="overflow-x-auto rounded-[var(--radius-control)] border border-border">
+			<table class="w-full text-left text-xs">
+				<thead class="border-b border-border bg-muted/60 text-[11px] uppercase tracking-wider text-muted-foreground">
+					<tr>
+						<th class="px-3 py-2 font-semibold">Element / Asset</th>
+						<th class="px-3 py-2 font-semibold">Author / Source</th>
+						<th class="px-3 py-2 font-semibold">License</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-border bg-card/70">
+					<tr><td class="px-3 py-2 font-medium text-foreground">Sensa Emoji (102 SVGs)</td><td class="px-3 py-2"><a href="https://github.com/sensadesign/sensaemoji" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Sensa Design · sensaemoji</a></td><td class="px-3 py-2 text-muted-foreground">MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">EmojiTwo 3D (95 SVGs)</td><td class="px-3 py-2"><a href="https://emojitwo.github.io/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">EmojiTwo Contributors</a></td><td class="px-3 py-2 text-muted-foreground">CC BY 4.0 / MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Lark Stickers (60 SVGs)</td><td class="px-3 py-2"><a href="https://lark.tours" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">HiAi · Lark.Tours</a></td><td class="px-3 py-2 text-muted-foreground">MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Dotto Pixel Emoji (96 SVGs)</td><td class="px-3 py-2"><a href="https://github.com/meritite-union/dotto-emoji" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Henry Chandler · Meritite Union</a></td><td class="px-3 py-2 text-muted-foreground">CC BY 4.0 / MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Fun Emoji Set (30 presets)</td><td class="px-3 py-2"><a href="https://www.dicebear.com/styles/fun-emoji" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Davis Uche · DiceBear</a></td><td class="px-3 py-2 text-muted-foreground">CC BY 4.0 / MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Iconic Drills Pack (96 SVGs)</td><td class="px-3 py-2"><a href="https://github.com/roblo3x/iconic-drills-pack" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Roman Kuzhel</a></td><td class="px-3 py-2 text-muted-foreground">CC BY 4.0</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Beedii Doodle (52 glyphs)</td><td class="px-3 py-2"><a href="https://github.com/webkul/beedii" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Webkul Design</a></td><td class="px-3 py-2 text-muted-foreground">CC0 1.0</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Inline SVG Flags</td><td class="px-3 py-2"><a href="https://github.com/HatScripts/circle-flags" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Circle Flags · HatScripts</a></td><td class="px-3 py-2 text-muted-foreground">MIT</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">World Map &amp; 3D Globe</td><td class="px-3 py-2"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Natural Earth 110m</a></td><td class="px-3 py-2 text-muted-foreground">Public Domain (CC0)</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Rich-Text Editor &amp; Data Deletion</td><td class="px-3 py-2"><a href="https://docsmint.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">DocsMint.com</a> · <a href="https://tiptap.dev" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">TipTap v3</a> · <a href="https://prosemirror.net" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">ProseMirror</a></td><td class="px-3 py-2 text-muted-foreground">MIT / BSD-3-Clause</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">UI Primitives &amp; Icons</td><td class="px-3 py-2"><a href="https://bits-ui.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Bits UI</a> · <a href="https://shadcn-svelte.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">shadcn-svelte</a> · <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Lucide</a></td><td class="px-3 py-2 text-muted-foreground">MIT / ISC</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Typography (13 presets, 10 scripts)</td><td class="px-3 py-2"><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Google Fonts</a> (external CSS2, Noto Sans fallbacks)</td><td class="px-3 py-2 text-muted-foreground">SIL OFL 1.1 / Apache-2.0</td></tr>
+					<tr><td class="px-3 py-2 font-medium text-foreground">Mobile Bottom Dock &amp; Storefront Kits</td><td class="px-3 py-2">HiAi-Sound · HiAi-Admin · Webs · <a href="https://lark.tours" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Lark.Tours</a></td><td class="px-3 py-2 text-muted-foreground">MIT</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
 </div>

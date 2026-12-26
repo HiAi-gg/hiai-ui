@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "HiAi-UI Machine-Readable Spec API",
-    "version": "1.8.3",
+    "version": "1.8.4",
     "description": "Read-only public specification endpoints for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk, ready for ChatGPT Custom GPT Actions, Gemini Function Calling, Claude, and MCP bridges.",
     "license": {
       "name": "MIT",

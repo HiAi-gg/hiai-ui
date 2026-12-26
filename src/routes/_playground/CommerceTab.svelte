@@ -213,7 +213,7 @@
 		</div>
 	</div>
 
-	<div class="space-y-3 rounded-[var(--radius-xl)] border border-border bg-card p-4 sm:p-5">
+	<div class="hiai-surface space-y-3 p-4 sm:p-5" data-slot="card">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="space-y-0.5">
 				<h3 class="text-sm font-semibold text-card-foreground">Region Suggestion Banner (GeoBanner)</h3>

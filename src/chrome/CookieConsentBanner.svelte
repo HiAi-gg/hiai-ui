@@ -196,7 +196,7 @@
 	>
 		<div
 			class={cn(
-				'hiai-popover-surface pointer-events-auto relative p-4 text-popover-foreground shadow-2xl',
+				'hiai-popover-surface pointer-events-auto relative p-4 text-popover-foreground',
 				variant === 'bar' && 'mx-auto max-w-6xl rounded-[var(--radius-panel)]',
 				variant === 'card' && 'rounded-[var(--radius-panel)]',
 				variant === 'floating' && 'rounded-[var(--radius-panel)]',

@@ -25,11 +25,19 @@
 	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 45%, transparent);
 }
 
-[data-style="editorial"] [data-slot="card"] {
+[data-style="editorial"] .hiai-surface,
+[data-style="editorial"] [data-slot="card"],
+[data-style="editorial"] [data-slot="workspace-bar"] {
 	border-radius: 0px;
 	border-top-width: 3px;
 	border-top-color: var(--foreground);
 	box-shadow: none;
+}
+
+[data-style="editorial"] [data-slot="carousel-menu-item"] {
+	border-radius: 0px;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
 }
 
 [data-style="editorial"] [data-slot="button"] {

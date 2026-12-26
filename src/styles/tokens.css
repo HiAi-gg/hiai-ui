@@ -367,6 +367,14 @@ textarea {
 		overflow: hidden;
 		isolation: isolate;
 	}
+
+	.hiai-bar-surface {
+		background-color: var(--surface-bg);
+		border-color: var(--surface-border);
+		box-shadow: var(--surface-shadow), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	}
 }
 
 /* Isolated preview scope defaults — lets a light ThemeScope live inside a dark host page */

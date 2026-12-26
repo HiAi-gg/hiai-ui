@@ -21,13 +21,26 @@
 	--scrollbar-track: color-mix(in srgb, var(--primary) 12%, transparent);
 }
 
+[data-style="pop"] .hiai-surface,
+[data-style="pop"] .hiai-popover-surface,
 [data-style="pop"] [data-slot="card"],
+[data-style="pop"] [data-slot="workspace-bar"],
 [data-style="pop"] [data-slot="popover-content"],
-[data-style="pop"] [data-slot="dialog-content"] {
+[data-style="pop"] [data-slot="dialog-content"],
+[data-style="pop"] [data-slot="header-nav-panel"],
+[data-style="pop"] [data-slot="ai-assistant-window"],
+[data-style="pop"] [data-slot="feedback-window"] {
 	border-width: 2px;
 	border-color: var(--surface-border);
 	border-radius: var(--radius-card);
 	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}
+
+[data-style="pop"] [data-slot="carousel-menu-item"] {
+	border-width: 2px;
+	border-color: var(--surface-border);
+	font-weight: 800;
+	box-shadow: 0 3px 0 0 color-mix(in srgb, var(--primary) 35%, var(--foreground));
 }
 
 [data-style="pop"] [data-slot="button"] {

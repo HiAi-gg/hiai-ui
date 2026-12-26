@@ -24,7 +24,7 @@ const getScopedTarget = getPortalTarget();
     {avoidCollisions}
     data-slot="select-content"
     class={cn(
-      "hiai-popover-surface relative max-h-80 min-w-[8rem] overflow-hidden rounded-[var(--radius-control)] bg-popover text-popover-foreground shadow-lg",
+      "hiai-popover-surface relative max-h-80 min-w-[8rem] overflow-hidden rounded-[var(--radius-control)] text-popover-foreground",
       className
     )}
     style="z-index: var(--z-modal-popover, 110);"

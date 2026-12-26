@@ -246,7 +246,7 @@
 						data-header-menu-panel={key}
 						onkeydown={(e) => handlePanelKeyDown(e, key)}
 						class={cn(
-							'hiai-popover-surface absolute top-full mt-2 max-w-[calc(100vw-2rem)] rounded-[var(--radius-panel)] p-2 text-popover-foreground shadow-xl',
+							'hiai-popover-surface absolute top-full mt-2 max-w-[calc(100vw-2rem)] rounded-[var(--radius-panel)] p-2 text-popover-foreground',
 							isMega ? 'grid gap-3 p-3.5 ' + megaGridClass(item.groups?.length ?? 1) : 'flex min-w-[230px] flex-col gap-0.5',
 							alignClass(item.align),
 						)}

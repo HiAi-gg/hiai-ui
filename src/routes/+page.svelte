@@ -707,7 +707,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 <div class="relative min-h-screen overflow-x-clip pb-36 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
 	<!-- Clean, Minimal Header -->
 	<header
-		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)]/95 backdrop-blur-md"
+		class="hiai-bar-surface sticky top-0 border-b"
 		style="z-index: var(--z-header, 40);"
 	>
 		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-4">
@@ -805,17 +805,18 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 		<!-- Compact, Uncluttered Hero -->
 		<section
 			id="overview"
-			class="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-[var(--surface-bg)] px-5 py-6 sm:px-8 sm:py-8"
+			data-slot="card"
+			class="hiai-surface relative overflow-hidden rounded-[var(--radius-panel)] px-5 py-6 sm:px-8 sm:py-8"
 		>
 			<MeshBackdrop intensity="subtle" />
 			<div class="relative flex flex-col gap-5">
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<Breadcrumbs items={[{ label: 'hiai.gg', href: 'https://hiai.gg' }, { label: 'HiAi-UI' }]} />
 					<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold sm:text-[11px]">
-						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">11 Styles</span>
-						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">38 Palettes · 76 Schemes</span>
-						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">13 Fonts</span>
-						<span class="shrink-0 rounded-full border border-border bg-card/80 px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">Lark 60 · 7 Packs</span>
+						<span class="shrink-0 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">11 Styles</span>
+						<span class="shrink-0 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">38 Palettes · 76 Schemes</span>
+						<span class="shrink-0 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">13 Fonts</span>
+						<span class="shrink-0 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-0.5 text-foreground backdrop-blur-sm sm:px-2.5">Lark 60 · 7 Packs</span>
 					</div>
 				</div>
 
@@ -843,7 +844,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 						<button
 							type="button"
 							onclick={() => applyPreset(mp.palette, mp.style, mp.font, mp.mode)}
-							class="hiai-btn-motion inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm hover:border-primary hover:bg-accent hover:shadow-sm"
+							class="hiai-btn-motion inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm hover:border-primary hover:bg-accent hover:shadow-sm"
 						>
 							<span class="h-2.5 w-2.5 rounded-full border border-black/15" style="background-color: {mp.swatch};" aria-hidden="true"></span>
 							<span>{mp.label}</span>
@@ -852,20 +853,20 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				</div>
 
 				<!-- Direct Package, Repo & Rules Links -->
-				<div class="flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-3 text-xs">
-					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+				<div class="flex flex-wrap items-center gap-1.5 border-t border-[var(--surface-border)] pt-3 text-xs">
+					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
 						<span>npm UI</span>
 						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
 					</a>
-					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+					<a href="https://www.npmjs.com/package/@hiai-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
 						<span>npm SDK</span>
 						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
 					</a>
-					<a href="https://github.com/HiAi-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+					<a href="https://github.com/HiAi-gg/hiai-ui" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
 						<span>GitHub UI</span>
 						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
 					</a>
-					<a href="https://github.com/HiAi-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+					<a href="https://github.com/HiAi-gg/hiai-sdk" target="_blank" rel="noopener noreferrer" class="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
 						<span>GitHub SDK</span>
 						<ExternalLink class="h-3 w-3 opacity-70" aria-hidden="true" />
 					</a>
@@ -879,7 +880,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 
 		<!-- Sticky CarouselMenu Workspace Switcher -->
 		<div
-			class="sticky top-14 -mx-3 flex items-center gap-2 border-b border-border/80 bg-background/95 px-3 py-2.5 backdrop-blur-md sm:-mx-4 sm:px-4"
+			data-slot="workspace-bar"
+			class="hiai-bar-surface sticky top-16 -mx-3 flex items-center gap-2 rounded-[var(--radius-panel)] border px-3 py-2.5 sm:mx-0 sm:px-3.5"
 			style="z-index: 30;"
 		>
 			<div class="min-w-0 flex-1">
@@ -896,8 +898,10 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				type="button"
 				onclick={() => (showAllSections = !showAllSections)}
 				aria-pressed={showAllSections}
+				data-slot="carousel-menu-item"
+				data-active={showAllSections ? 'true' : 'false'}
 				title={showAllSections ? 'Switch back to focused tabs' : 'Show all workspaces on one page'}
-				class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent"
+				class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-bg)] px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent"
 			>
 				{#if showAllSections}
 					<LayoutGrid class="h-3.5 w-3.5 text-primary" aria-hidden="true" />

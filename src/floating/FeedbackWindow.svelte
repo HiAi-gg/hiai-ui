@@ -212,8 +212,8 @@
 
 	const surfaceClass = $derived(
 		variant === 'glass'
-			? 'bg-popover/85 backdrop-blur-xl border border-border shadow-2xl'
-			: 'hiai-popover-surface bg-popover shadow-2xl',
+			? 'border border-white/35 bg-popover/50 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl'
+			: 'hiai-popover-surface',
 	);
 </script>
 
@@ -370,7 +370,7 @@
 			)}
 			style="z-index: var(--z-popover, 80); bottom: calc(5rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom));"
 		>
-			<div class="flex items-start justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3">
+			<div class="flex items-start justify-between gap-2 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] px-4 py-3">
 				<div class="min-w-0">
 					<h2 class="truncate text-sm font-bold text-foreground">{title}</h2>
 					<p class="truncate text-[11px] text-muted-foreground">{subtitle}</p>
@@ -415,7 +415,7 @@
 					className,
 				)}
 			>
-				<div class="flex items-start justify-between gap-3 border-b border-border bg-muted/40 px-5 py-4">
+				<div class="flex items-start justify-between gap-3 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] px-5 py-4">
 					<div>
 						<h2 class="text-base font-bold text-foreground">{title}</h2>
 						<p class="text-xs text-muted-foreground">{subtitle}</p>

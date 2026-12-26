@@ -24,6 +24,7 @@
 	--chamfer-clip-md: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 
+[data-style="chamfer"] .hiai-surface,
 [data-style="chamfer"] [data-slot="card"],
 [data-style="chamfer"] [data-slot="popover-content"],
 [data-style="chamfer"] [data-slot="dialog-content"] {
@@ -31,6 +32,25 @@
 	border-color: var(--surface-border);
 	clip-path: var(--chamfer-clip-md);
 	background-image: linear-gradient(135deg, color-mix(in srgb, var(--primary) 7%, transparent) 0%, transparent 28%);
+}
+
+[data-style="chamfer"] .hiai-popover-surface,
+[data-style="chamfer"] [data-slot="workspace-bar"],
+[data-style="chamfer"] [data-slot="header-nav-panel"],
+[data-style="chamfer"] [data-slot="ai-assistant-window"],
+[data-style="chamfer"] [data-slot="feedback-window"] {
+	border-radius: 0px;
+	border-color: var(--surface-border);
+	background-image: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 32%);
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}
+
+[data-style="chamfer"] [data-slot="carousel-menu-item"] {
+	border-radius: 0px;
+	clip-path: var(--chamfer-clip-sm);
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
 }
 
 [data-style="chamfer"] [data-slot="button"] {

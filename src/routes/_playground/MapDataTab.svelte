@@ -127,6 +127,10 @@ console.log(km, formatCoords(-9.14, 38.72)); // 5416 "38.72° N, 9.14° W"`;
 		{#if pickedText}
 			<p class="text-xs text-muted-foreground">Last picked coordinates: <strong class="font-mono text-foreground">{pickedText}</strong></p>
 		{/if}
+		<p class="text-[11px] text-muted-foreground">
+			Zero runtime map dependencies · Vector geometry from
+			<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">Natural Earth 110m (Public Domain / CC0)</a>.
+		</p>
 	</div>
 
 	<!-- 2. Charts (@hiai-gg/hiai-ui/charts) -->

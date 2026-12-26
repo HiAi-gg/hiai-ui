@@ -21,7 +21,10 @@
 	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 22%, transparent);
 }
 
-[data-style="minimal"] [data-slot="card"] {
+[data-style="minimal"] .hiai-surface,
+[data-style="minimal"] [data-slot="card"],
+[data-style="minimal"] [data-slot="workspace-bar"],
+[data-style="minimal"] [data-slot="carousel-menu-item"] {
 	box-shadow: none;
 	border-radius: var(--radius-card);
 	transition: border-color 0.15s ease;

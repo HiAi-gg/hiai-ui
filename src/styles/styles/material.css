@@ -38,7 +38,13 @@
 	box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary) 45%, rgb(0 0 0 / 0.2));
 }
 
-[data-style="material"] [data-slot="card"] {
+[data-style="material"] .hiai-surface,
+[data-style="material"] .hiai-popover-surface,
+[data-style="material"] [data-slot="card"],
+[data-style="material"] [data-slot="workspace-bar"],
+[data-style="material"] [data-slot="header-nav-panel"],
+[data-style="material"] [data-slot="ai-assistant-window"],
+[data-style="material"] [data-slot="feedback-window"] {
 	background-color: var(--surface-bg);
 	border-color: var(--surface-border);
 	border-radius: var(--radius-card);

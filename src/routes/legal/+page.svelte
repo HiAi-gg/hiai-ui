@@ -16,9 +16,9 @@
 	canonical="https://hiai.gg/ui/legal"
 />
 
-<div class="min-h-screen bg-background text-foreground">
+<div class="min-h-screen text-foreground">
 	<header
-		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] backdrop-blur-md"
+		class="hiai-bar-surface sticky top-0 border-b"
 		style="z-index: var(--z-header, 40);"
 	>
 		<div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3 sm:px-4">

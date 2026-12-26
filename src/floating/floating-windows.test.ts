@@ -170,4 +170,25 @@ describe('CookieConsentBanner & LegalTabs (3 primary tabs + granular sync)', () 
 		expect(onDecision).toHaveBeenCalledWith('custom');
 		expect(readCookiePreferences(COOKIE_CONSENT_STORAGE_KEY)?.essential).toBe(true);
 	});
+
+	it('AiAssistantWindow and FeedbackWindow use .hiai-popover-surface without conflicting opaque bg-popover overrides', () => {
+		const aiPop = render(AiAssistantWindow, { props: { open: true, mode: 'popover' } });
+		const aiEl = document.querySelector('[data-slot="ai-assistant-window"]');
+		expect(aiEl?.classList.contains('hiai-popover-surface')).toBe(true);
+		expect(aiEl?.classList.contains('bg-popover')).toBe(false);
+		expect(aiEl?.classList.contains('shadow-2xl')).toBe(false);
+		aiPop.unmount();
+
+		const aiModal = render(AiAssistantWindow, { props: { open: true, mode: 'modal' } });
+		const aiModalEl = document.querySelector('[data-slot="ai-assistant-window"][data-mode="modal"]');
+		expect(aiModalEl?.classList.contains('hiai-popover-surface')).toBe(true);
+		expect(aiModalEl?.classList.contains('bg-popover')).toBe(false);
+		aiModal.unmount();
+
+		const fb = render(FeedbackWindow, { props: { open: true, mode: 'popover', variant: 'default' } });
+		const fbEl = document.querySelector('[data-slot="feedback-window"]');
+		expect(fbEl?.classList.contains('hiai-popover-surface')).toBe(true);
+		expect(fbEl?.classList.contains('bg-popover')).toBe(false);
+		fb.unmount();
+	});
 });

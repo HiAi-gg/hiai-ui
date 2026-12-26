@@ -49,7 +49,7 @@ npm install @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 ```json
 {
   "dependencies": {
-    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.8.3"
+    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.8.4"
   }
 }
 ```
@@ -221,6 +221,22 @@ bun run check:oss        # OSS hygiene & secret/leak gate
 - [Lark.Tours](https://lark.tours) — Source of the unified 60-sticker Lark SVG collection
 - [ExpatFlow.com](https://expatflow.com) · [Croco.Team](https://croco.team) · [GoalsPlanning.com](https://goalsplanning.com)
 - **HiAi-Admin** · **HiAi-Observe** · **HiAi-Sound**
+
+---
+
+## Upstream Sources & Licenses
+
+All bundled artwork, map data, flags, fonts, UI libraries, and ecosystem patterns are credited in full in [NOTICE](./NOTICE):
+
+| Asset / Subsystem | Source | License |
+|---|---|---|
+| **7 Emoji Packs** (`sensa`, `emojitwo`, `lark`, `dotto`, `fun-emoji`, `iconic-drills`, `beedii`) | [Sensa](https://github.com/sensadesign/sensaemoji) · [EmojiTwo](https://emojitwo.github.io/) · [Lark.Tours](https://lark.tours) · [Dotto](https://github.com/meritite-union/dotto-emoji) · [DiceBear](https://www.dicebear.com/styles/fun-emoji) · [Iconic Drills](https://github.com/roblo3x/iconic-drills-pack) · [Beedii](https://github.com/webkul/beedii) | MIT / CC BY 4.0 / CC0 1.0 |
+| **Inline SVG Flags** (`src/flags/svg-data.ts`) | [Circle Flags by HatScripts](https://github.com/HatScripts/circle-flags) | MIT |
+| **World Map & 3D Globe** (`src/map/world-data.ts`) | [Natural Earth 110m](https://www.naturalearthdata.com/) | Public Domain (CC0) |
+| **Rich-Text Editor** (`./editor*`) | [DocsMint.com](https://docsmint.com) · [TipTap v3](https://tiptap.dev) · [ProseMirror](https://prosemirror.net) · `lowlight` · `docx` | MIT / BSD-3-Clause |
+| **UI Primitives & Icons** | [Bits UI](https://bits-ui.com) · [shadcn-svelte](https://shadcn-svelte.com) · [Lucide](https://lucide.dev) · [svelte-sonner](https://github.com/wobsoriano/svelte-sonner) · [Tailwind CSS v4](https://tailwindcss.com) | MIT / ISC |
+| **Typography Presets** (13 presets, 10 scripts) | [Google Fonts](https://fonts.google.com) (Inter, Onest, Plus Jakarta Sans, Syne, Noto Sans, etc.) | SIL OFL 1.1 / Apache-2.0 |
+| **Mobile Dock Pattern** | **HiAi-Sound** (`MobileBottomDock`) | MIT |
 
 ---
 

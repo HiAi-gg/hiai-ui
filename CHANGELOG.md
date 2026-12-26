@@ -5,6 +5,15 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.4] - 2026-12-26
+
+### Fixed
+- **Surface style propagation (`glass` + all 11 styles):** Removed conflicting opaque Tailwind utility classes (`bg-popover`, `bg-background`, `shadow-2xl`, `shadow-xl`, `shadow-lg`, `border-border`) from `.hiai-popover-surface` overlays (`AiAssistantWindow`, `FeedbackWindow`, `DatePicker`, `DateRangePicker`, `DropdownMenu`, `Select`, `Popover`, `Combobox`, `HeaderNav`, `CookieConsentBanner`, `CartDrawer`) so Tailwind v4 utility layer no longer overrides `@layer components` surface rules.
+- **Main selector bar & `CarouselMenu` style adaptation:** Added `.hiai-bar-surface` token class, `data-slot="workspace-bar"`, and `data-slot="carousel-menu-item"` across `CarouselMenu`, sticky playground header, Hero, `ThemeCustomizer`, and `/ui/legal` so switching to `glass`, `brutal`, `chamfer`, `clay`, `cyber`, `wire`, `pop`, `material`, `editorial`, or `minimal` transforms every surface consistently.
+
+### Added
+- **Complete upstream attributions & licenses:** Expanded `NOTICE` in both `@hiai-gg/hiai-ui` and `@hiai-gg/hiai-sdk` to cover Circle Flags (HatScripts, MIT), Natural Earth 110m (Public Domain / CC0), DocsMint.com + TipTap v3 + ProseMirror + lowlight + docx, Bits UI, shadcn-svelte, Lucide, svelte-sonner, Tailwind CSS v4, Google Fonts, HiAi-Sound, and Lark.Tours. Added live **Sources, Attributions & Upstream Licenses** card in `Legal & API` tab and credits in `Emoji & Flags` and `Map & Data`.
+
 ## [1.8.3] - 2026-12-26
 
 ### Added

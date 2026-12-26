@@ -95,7 +95,7 @@
 
 		<aside
 			class={cn(
-				'hiai-popover-surface flex h-full w-full max-w-md flex-col rounded-none border-l border-border bg-background shadow-2xl',
+				'hiai-popover-surface flex h-full w-full max-w-md flex-col rounded-none border-l',
 				className,
 			)}
 			style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);"

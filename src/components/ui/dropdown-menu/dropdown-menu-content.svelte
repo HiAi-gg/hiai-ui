@@ -16,7 +16,7 @@ let {
     bind:ref
     {sideOffset}
     class={cn(
-      "hiai-popover-surface min-w-[10rem] overflow-hidden rounded-[var(--radius-control)] bg-popover p-1 text-popover-foreground shadow-lg",
+      "hiai-popover-surface min-w-[10rem] overflow-hidden rounded-[var(--radius-control)] p-1 text-popover-foreground",
       className
     )}
     style="z-index: var(--z-popover, 80);"

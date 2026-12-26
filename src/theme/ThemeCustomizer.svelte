@@ -107,7 +107,7 @@
 								'inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-xs font-medium transition-colors',
 								ctx.mode === opt.id
 									? 'border-primary bg-primary text-primary-foreground'
-									: 'border-border bg-card text-foreground hover:bg-accent',
+									: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-accent',
 							)}
 						>
 							<opt.Icon class="h-3.5 w-3.5" aria-hidden="true" />
@@ -133,7 +133,7 @@
 									'flex items-center justify-between rounded-[var(--radius-control)] border px-2.5 py-1.5 text-left text-xs font-medium transition-colors',
 									ctx.style === st.id
 										? 'border-primary bg-accent text-accent-foreground'
-										: 'border-border bg-card text-foreground hover:bg-muted',
+										: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 								)}
 							>
 								<span>{st.label}</span>
@@ -155,7 +155,7 @@
 										'rounded-full border px-2.5 py-0.5 text-[11px] font-medium capitalize',
 										ctx.density === d
 											? 'border-primary bg-primary text-primary-foreground'
-											: 'border-border bg-card text-foreground hover:bg-muted',
+											: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 									)}
 								>{d}</button>
 							{/each}
@@ -180,7 +180,7 @@
 								'flex items-center gap-2 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-left text-xs transition-colors',
 								ctx.palette === pal.id
 									? 'border-primary bg-accent font-semibold text-accent-foreground'
-									: 'border-border bg-card text-foreground hover:bg-muted',
+									: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 							)}
 						>
 							<span
@@ -210,7 +210,7 @@
 									'flex items-center justify-between gap-1 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-left text-xs transition-colors',
 									ctx.font === f.id
 										? 'border-primary bg-accent font-semibold text-accent-foreground'
-										: 'border-border bg-card text-foreground hover:bg-muted',
+										: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 								)}
 							>
 								<span class="leading-tight">{f.label}</span>
@@ -244,7 +244,7 @@
 								'rounded-[var(--radius-control)] border px-1.5 py-1.5 text-[11px] font-medium transition-colors',
 								ctx.scrollbar === sb.id
 									? 'border-primary bg-primary text-primary-foreground'
-									: 'border-border bg-card text-foreground hover:bg-muted',
+									: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 							)}
 						>{sb.label}</button>
 					{/each}
@@ -254,7 +254,7 @@
 			<div class="mb-2 rounded-[var(--radius-control)] border border-border bg-muted/40 px-2.5 py-1.5 text-[11px] text-muted-foreground">
 				Scrollable preview — try Thin, Auto, Bold, Neon or Hide above.
 			</div>
-			<div class="h-14 overflow-y-auto rounded-[var(--radius-control)] border border-border bg-card p-2 text-[11px] leading-relaxed text-muted-foreground" data-slot="scrollbar-preview">
+			<div class="h-14 overflow-y-auto rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-2 text-[11px] leading-relaxed text-muted-foreground" data-slot="scrollbar-preview">
 				<div>• <code>--scrollbar-size</code> controls width/height in WebKit &amp; Chromium.</div>
 				<div>• <code>--scrollbar-thumb</code> adapts to your active palette &amp; mode.</div>
 				<div>• <code>--scrollbar-radius</code> matches rounded vs brutal surfaces.</div>
@@ -276,7 +276,7 @@
 								'flex items-center justify-between rounded-[var(--radius-control)] border px-2.5 py-1.5 text-left text-xs transition-colors',
 								ctx.emojiSet === ep.id
 									? 'border-primary bg-accent font-semibold text-accent-foreground'
-									: 'border-border bg-card text-foreground hover:bg-muted',
+									: 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted',
 							)}
 						>
 							<span class="leading-tight">{ep.label}</span>
@@ -318,7 +318,7 @@
 			class="hiai-popover-surface fixed right-4 top-16 flex w-[400px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5.5rem)] flex-col overflow-hidden text-popover-foreground"
 			style="z-index: var(--z-popover, 80);"
 		>
-			<div class="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
+			<div class="flex shrink-0 items-center justify-between border-b border-[var(--surface-border)] px-4 py-3">
 				<span class="text-sm font-semibold text-foreground">Customize Theme</span>
 				<button
 					type="button"
