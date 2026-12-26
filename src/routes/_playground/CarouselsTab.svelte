@@ -199,7 +199,6 @@
 
 		<div class="flex items-center justify-between rounded-[var(--radius-control)] border border-border bg-muted/35 px-3.5 py-2 text-xs text-muted-foreground">
 			<span>Active selection: <strong class="text-foreground">{MENU_DEMO_ITEMS.find((i) => i.id === menuDemoId)?.label}</strong></span>
-			<span>Use <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">←</kbd> <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">→</kbd> <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">Home</kbd> <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">End</kbd></span>
 		</div>
 	</div>
 

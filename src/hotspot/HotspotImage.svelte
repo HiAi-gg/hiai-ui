@@ -539,7 +539,7 @@
 					{/if}
 					{#if editable}
 						<div class="font-mono text-[10px] text-muted-foreground tabular-nums">
-							Coords: x={activeItem.x.toFixed(3)}, y={activeItem.y.toFixed(3)} · Use arrows (Shift for 5%) or click photo to move.
+							Coords: x={activeItem.x.toFixed(3)}, y={activeItem.y.toFixed(3)} · Drag pin or click photo to reposition.
 						</div>
 					{/if}
 					{#if activeItem.unavailable}

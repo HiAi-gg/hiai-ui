@@ -5,6 +5,16 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1] - 2026-12-26
+
+### Added
+- **Dual-mode `SearchBar` (`mode="inline" | "modal"`):** Header search now supports both a clean modal trigger pill and a plain inline input (with a compact header toggle button on desktop and inside `MobileDrawer` on mobile, plus full-width second row on `< 640px` so `HiAi-UI` never truncates).
+- **Uniform 7-pack + `native` rating aliases:** Semantic rating mappings (`angry`, `sad`, `thinking`, `neutral`, `smile`, `star_struck`, `heart_eyes`) added across all 7 built-in emoji packs (`sensa`, `emojitwo`, `fun-emoji`, `lark`, `dotto`, `iconic-drills`, `beedii`) and `DEFAULT_EMOJI_UNICODE`.
+
+### Changed
+- **`FeedbackWindow` rating faces:** Replaced hardcoded Unicode emojis with `<Emoji>` bound to the active theme emoji collection (normalized to `'sensa'` only if a custom pack is incomplete).
+- **Cleaner UI chrome:** Removed inline keyboard shortcut hints/badges (`⌘K`, `?`, `Alt+1..9`, `↑↓ / Space + Arrows`, and `<kbd>` hints in `SearchModal`, Overview, `Studio Kits`, `Carousels`, `Commerce`, `Motion & Media`, `HotspotImage`, and `SplitPane`). Keyboard navigation continues to work and remains documented separately in `KeyboardShortcutsModal`.
+
 ## [1.8.0] - 2026-12-26
 
 ### Added

@@ -412,7 +412,7 @@
 				<Button size="sm" variant="outline" onclick={() => onApplyPreset('storybook-paper', 'material', 'storybook', 'light')}>Storybook</Button>
 				<Button size="sm" variant="outline" onclick={onOpenSearch}>
 					<Search class="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-					⌘K
+					Search
 				</Button>
 				<Button size="sm" variant="outline" onclick={onOpenAgeGate}>AgeGate</Button>
 				<Button size="sm" variant="outline" aria-pressed={showNoise} onclick={onToggleNoise}>

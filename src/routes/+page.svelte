@@ -12,8 +12,6 @@
 		ArrowLeft,
 		ArrowRight,
 		Check,
-		Search,
-		Keyboard,
 		FileText,
 		Cpu,
 		Film,
@@ -23,6 +21,8 @@
 		Smartphone,
 		Scale,
 		Map as MapIcon,
+		TextCursorInput,
+		PanelTop,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext, type ThemeStyleId } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem, type MobileDrawerVariant } from '../mobile/index.js';
@@ -176,6 +176,18 @@
 	let emojiLoading = $state(false);
 	let copiedEmoji = $state<string | null>(null);
 
+	$effect(() => {
+		const ctxPack = theme?.emojiSet;
+		if (ctxPack && ctxPack !== activeEmojiPack) {
+			activeEmojiPack = ctxPack;
+			if (ctxPack !== 'native' && !loadedPacks[ctxPack]) {
+				void loadEmojiPack(ctxPack).then((meta) => {
+					if (meta) loadedPacks = { ...loadedPacks, [ctxPack]: meta };
+				});
+			}
+		}
+	});
+
 	// Modals & windows
 	let dialogOpen = $state(false);
 	let confirmPublishOpen = $state(false);
@@ -190,9 +202,25 @@
 	let cookieBannerVariant = $state<'floating' | 'bar' | 'card'>('floating');
 	let cartOpen = $state(false);
 	let searchOpen = $state(false);
+	let headerSearchMode = $state<'modal' | 'inline'>('modal');
+	let headerInlineQuery = $state('');
 	let shortcutsOpen = $state(false);
 	let ageGateOpen = $state(false);
 	let showNoise = $state(false);
+
+	function handleInlineHeaderSearch(raw: string) {
+		const q = raw.trim().toLowerCase();
+		if (!q) return;
+		const hit = WORKSPACE_CARDS.find(
+			(w) => w.title.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || w.id.toLowerCase().includes(q),
+		);
+		if (hit) {
+			goToWorkspace(hit.id);
+			toast.success(`Opened ${hit.title}`);
+		} else {
+			toast.info(`Filtered for "${raw.trim()}"`);
+		}
+	}
 
 	let cartItems = $state<CartDrawerItem[]>([
 		{
@@ -674,26 +702,41 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 			</div>
 
 			<div class="flex shrink-0 items-center gap-1 sm:gap-2">
+				{#if headerSearchMode === 'modal'}
+					<SearchBar
+						mode="modal"
+						size="sm"
+						placeholder="Search"
+						ariaLabel="Search"
+						compactClass="w-8 justify-center px-0 md:w-28 md:justify-start md:px-2.5 md:hover:w-40"
+						onOpenModal={() => (searchOpen = true)}
+					/>
+				{:else}
+					<SearchBar
+						mode="inline"
+						size="sm"
+						bind:value={headerInlineQuery}
+						placeholder="Search..."
+						ariaLabel="Inline search"
+						class="hidden sm:block"
+						compactClass="w-36"
+						expandedClass="w-56"
+						onSearch={handleInlineHeaderSearch}
+					/>
+				{/if}
 				<button
 					type="button"
-					onclick={() => (searchOpen = true)}
-					aria-label="Search (Ctrl+K or Command+K)"
-					class="hiai-expand-input inline-flex h-8 items-center justify-between gap-1.5 rounded-full border border-border bg-card px-2 text-xs text-muted-foreground hover:border-primary hover:text-foreground active:scale-[0.97] sm:px-2.5 md:w-32 md:hover:w-48 md:focus-visible:w-48"
+					onclick={() => (headerSearchMode = headerSearchMode === 'modal' ? 'inline' : 'modal')}
+					aria-label={headerSearchMode === 'modal' ? 'Switch to inline search bar' : 'Switch to search modal'}
+					aria-pressed={headerSearchMode === 'inline'}
+					title={headerSearchMode === 'modal' ? 'Switch to inline search bar' : 'Switch to search modal'}
+					class="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-foreground md:inline-flex"
 				>
-					<span class="inline-flex items-center gap-1.5">
-						<Search class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-						<span class="hidden md:inline">Search</span>
-					</span>
-					<kbd class="hidden rounded border border-border bg-muted px-1 font-mono text-[10px] md:inline">⌘K</kbd>
-				</button>
-				<button
-					type="button"
-					onclick={() => (shortcutsOpen = true)}
-					aria-label="Keyboard & touch shortcuts (?)"
-					title="Shortcuts (?)"
-					class="hidden h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:inline-flex"
-				>
-					<Keyboard class="h-3.5 w-3.5" aria-hidden="true" />
+					{#if headerSearchMode === 'modal'}
+						<TextCursorInput class="h-3.5 w-3.5" aria-hidden="true" />
+					{:else}
+						<PanelTop class="h-3.5 w-3.5" aria-hidden="true" />
+					{/if}
 				</button>
 				<LanguageSelector
 					languages={[...TOP_WORLD_LANGUAGES]}
@@ -707,6 +750,21 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				<ThemeModeToggle allowSystem={true} />
 			</div>
 		</div>
+		{#if headerSearchMode === 'inline'}
+			<div class="border-t border-border/60 px-2.5 py-2 sm:hidden">
+				<SearchBar
+					mode="inline"
+					size="sm"
+					bind:value={headerInlineQuery}
+					placeholder="Search modules..."
+					ariaLabel="Inline search"
+					expandOnFocus={false}
+					compactClass="w-full"
+					expandedClass="w-full"
+					onSearch={handleInlineHeaderSearch}
+				/>
+			</div>
+		{/if}
 	</header>
 
 	<main class="mx-auto max-w-6xl space-y-6 px-3 py-6 sm:px-4 sm:py-8">
@@ -883,7 +941,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 
 				<!-- Clean Jump Grid to All Workspaces -->
 				<div class="space-y-3">
-					<h2 class="text-sm font-bold uppercase tracking-wider text-muted-foreground">Browse All Modules (or press Alt+1..9)</h2>
+					<h2 class="text-sm font-bold uppercase tracking-wider text-muted-foreground">Browse All Modules</h2>
 					<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 						{#each WORKSPACE_CARDS as card, idx (card.id)}
 							{@const CardIcon = card.icon}
@@ -995,6 +1053,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				onOpenSearch={() => (searchOpen = true)}
 				onOpenShortcuts={() => (shortcutsOpen = true)}
 				onOpenAgeGate={() => (ageGateOpen = true)}
+				{headerSearchMode}
+				onSetHeaderSearchMode={(m) => (headerSearchMode = m)}
 			/>
 		{/if}
 
@@ -1020,6 +1080,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				onSetFeedbackVariant={(v) => (feedbackVariant = v)}
 				onOpenFeedback={openFeedback}
 				onOpenAi={openAi}
+				{headerSearchMode}
+				onSetHeaderSearchMode={(m) => (headerSearchMode = m)}
 			/>
 		{/if}
 
@@ -1145,6 +1207,23 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					{/if}
 				</button>
 			{/each}
+		</div>
+		<div class="border-t border-border pt-3">
+			<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Search Bar Mode</div>
+			<div class="grid grid-cols-2 gap-1.5">
+				<button
+					type="button"
+					aria-pressed={headerSearchMode === 'modal'}
+					onclick={() => (headerSearchMode = 'modal')}
+					class="rounded-[var(--radius-control)] border px-2.5 py-2 text-xs font-medium {headerSearchMode === 'modal' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}"
+				>Modal Trigger</button>
+				<button
+					type="button"
+					aria-pressed={headerSearchMode === 'inline'}
+					onclick={() => (headerSearchMode = 'inline')}
+					class="rounded-[var(--radius-control)] border px-2.5 py-2 text-xs font-medium {headerSearchMode === 'inline' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}"
+				>Inline Bar</button>
+			</div>
 		</div>
 		<div class="border-t border-border pt-3">
 			<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.lang} ({TOP_WORLD_LANGUAGES.length})</div>

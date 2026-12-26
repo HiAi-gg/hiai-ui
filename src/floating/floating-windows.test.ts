@@ -54,6 +54,35 @@ describe('FeedbackWindow (3 modes + validation + submit)', () => {
 			expect(document.querySelector('[data-slot="feedback-success"]')).not.toBeNull();
 		});
 	});
+
+	it('resolves ALL 7 built-in emoji packs and native mode uniformly inside FeedbackWindow', async () => {
+		const packs = ['sensa', 'emojitwo', 'fun-emoji', 'lark', 'dotto', 'iconic-drills', 'beedii', 'native'];
+		for (const pack of packs) {
+			cleanup();
+			const { container } = render(FeedbackWindow, {
+				props: {
+					open: true,
+					mode: 'popover',
+					emojiSet: pack,
+				},
+			});
+
+			const ratingBox = container.querySelector('[data-slot="feedback-ratings"]') ?? document.querySelector('[data-slot="feedback-ratings"]');
+			expect(ratingBox).not.toBeNull();
+
+			await waitFor(() => {
+				expect(ratingBox?.getAttribute('data-emoji-set')).toBe(pack);
+				const buttons = ratingBox?.querySelectorAll('button') ?? [];
+				expect(buttons.length).toBe(5);
+			});
+
+			// Ensure no raw shortcode text leaked
+			const text = ratingBox?.textContent ?? '';
+			for (const raw of ['angry', 'sad', 'thinking', 'star_struck']) {
+				expect(text).not.toContain(raw);
+			}
+		}
+	});
 });
 
 describe('AiAssistantWindow (3 modes + rich responses)', () => {

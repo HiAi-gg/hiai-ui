@@ -41,6 +41,8 @@
 		onOpenSearch: () => void;
 		onOpenShortcuts: () => void;
 		onOpenAgeGate: () => void;
+		headerSearchMode: 'modal' | 'inline';
+		onSetHeaderSearchMode: (m: 'modal' | 'inline') => void;
 	}
 
 	let {
@@ -52,6 +54,8 @@
 		onOpenSearch,
 		onOpenShortcuts,
 		onOpenAgeGate,
+		headerSearchMode,
+		onSetHeaderSearchMode,
 	}: Props = $props();
 
 	let formName = $state('');
@@ -327,13 +331,37 @@
 		<div class="flex flex-wrap gap-2 border-t border-border pt-3">
 			<Button size="sm" variant="outline" onclick={onOpenSearch}>
 				<Search class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-				SearchModal (⌘K)
+				SearchModal
 			</Button>
 			<Button size="sm" variant="outline" onclick={onOpenShortcuts}>
 				<Keyboard class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-				Shortcuts (?)
+				Shortcuts
 			</Button>
 			<Button size="sm" variant="outline" onclick={onOpenAgeGate}>AgeGate Preview</Button>
+		</div>
+
+		<div class="space-y-2.5 rounded-[var(--radius-control)] border border-border bg-muted/35 p-3.5">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<span class="text-xs font-semibold text-foreground">Top Header Search Mode</span>
+				<div class="inline-flex rounded-[var(--radius-control)] border border-border bg-card p-0.5 text-[11px]" role="group" aria-label="Header search mode">
+					<button
+						type="button"
+						aria-pressed={headerSearchMode === 'modal'}
+						onclick={() => onSetHeaderSearchMode('modal')}
+						class="rounded-[calc(var(--radius-control)-2px)] px-2.5 py-1 font-medium transition-colors {headerSearchMode === 'modal' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+					>Modal Trigger</button>
+					<button
+						type="button"
+						aria-pressed={headerSearchMode === 'inline'}
+						onclick={() => onSetHeaderSearchMode('inline')}
+						class="rounded-[calc(var(--radius-control)-2px)] px-2.5 py-1 font-medium transition-colors {headerSearchMode === 'inline' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+					>Inline Bar</button>
+				</div>
+			</div>
+			<div class="flex flex-wrap items-center gap-2">
+				<SearchBar mode="modal" size="sm" placeholder="Modal search..." onOpenModal={onOpenSearch} compactClass="w-36" />
+				<SearchBar mode="inline" size="sm" placeholder="Inline search (no popup)..." onSearch={(q) => toast.info(`Inline search: ${q}`)} compactClass="sm:w-48" expandedClass="sm:w-64" />
+			</div>
 		</div>
 
 		<ProgressBar label="System readiness (UI + SDK parity)" value={98} showValue />

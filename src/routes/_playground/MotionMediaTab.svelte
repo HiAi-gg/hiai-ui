@@ -107,8 +107,8 @@
 		<Tilt3dCard>
 			<div class="space-y-2">
 				<div class="text-xs font-bold uppercase tracking-wider text-primary">Tilt3dCard · 03</div>
-				<h3 class="text-lg font-extrabold text-foreground">Keyboard Media</h3>
-				<p class="text-xs leading-relaxed text-muted-foreground">Focus VideoShowcase or AudioPlayer and press <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">Space</kbd> / <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">K</kbd>, <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">←/→</kbd>, or <kbd class="rounded border border-border bg-card px-1 font-mono text-[10px]">M</kbd>.</p>
+				<h3 class="text-lg font-extrabold text-foreground">Accessible Media</h3>
+				<p class="text-xs leading-relaxed text-muted-foreground">Full keyboard-accessible playback, scrubbing, speed, and volume controls across VideoShowcase and AudioPlayer.</p>
 			</div>
 		</Tilt3dCard>
 	</div>

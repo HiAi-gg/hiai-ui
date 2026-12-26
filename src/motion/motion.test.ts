@@ -33,6 +33,25 @@ describe('HiAi-UI motion & micro-interactions', () => {
 		expect(wrapper.getAttribute('data-expanded')).toBe('false');
 	});
 
+	it('SearchBar supports modal trigger mode with zero kbd hotkey hints', async () => {
+		let opened = 0;
+		const { container, getByRole } = render(SearchBar, {
+			mode: 'modal',
+			size: 'sm',
+			placeholder: 'Search',
+			ariaLabel: 'Search',
+			onOpenModal: () => {
+				opened += 1;
+			},
+		});
+
+		const btn = getByRole('button', { name: 'Search' });
+		expect(btn.getAttribute('data-mode')).toBe('modal');
+		expect(container.querySelector('kbd')).toBeNull();
+		await fireEvent.click(btn);
+		expect(opened).toBe(1);
+	});
+
 	it('Button renders tactile hiai-btn-motion class', () => {
 		const { container } = render(Button, {});
 		const btn = container.querySelector('button');

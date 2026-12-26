@@ -21,8 +21,18 @@
 		Clock,
 		Sparkles,
 	} from 'lucide-svelte';
+	import { onDestroy } from 'svelte';
 	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
+	import {
+		Emoji,
+		getEmojiSet,
+		hasEmojiSet,
+		subscribeEmojiRegistry,
+		isBuiltInEmojiPack,
+		loadEmojiPack,
+	} from '../emoji/index.js';
+	import { getThemeContext } from '../theme/theme.svelte.js';
 	import { Field, FieldError } from '../components/ui/field/index.js';
 	import { Input } from '../components/ui/input/index.js';
 	import { Textarea } from '../components/ui/textarea/index.js';
@@ -40,6 +50,8 @@
 		channels?: Partial<Record<'email' | 'telegram' | 'whatsapp' | 'website' | 'phone', string>>;
 		categories?: ReadonlyArray<FeedbackCategory>;
 		showRating?: boolean;
+		/** Optional emoji set id for rating faces (defaults to active ThemeProvider set, normalized to 'sensa' if incomplete). */
+		emojiSet?: string;
 		onSubmit?: (payload: FeedbackPayload) => void | Promise<void>;
 		class?: string;
 	}
@@ -52,12 +64,14 @@
 	];
 
 	const RATINGS = [
-		{ value: 1, emoji: '😡', label: 'Very unhappy' },
-		{ value: 2, emoji: '😕', label: 'Unhappy' },
-		{ value: 3, emoji: '😐', label: 'Neutral' },
-		{ value: 4, emoji: '🙂', label: 'Happy' },
-		{ value: 5, emoji: '🤩', label: 'Love it' },
+		{ value: 1, emojiId: 'angry', label: 'Very unhappy' },
+		{ value: 2, emojiId: 'sad', label: 'Unhappy' },
+		{ value: 3, emojiId: 'thinking', label: 'Neutral' },
+		{ value: 4, emojiId: 'smile', label: 'Happy' },
+		{ value: 5, emojiId: 'star_struck', label: 'Love it' },
 	] as const;
+
+	const FALLBACK_RATING_SET = 'sensa';
 
 	let {
 		open = $bindable(false),
@@ -70,9 +84,44 @@
 		channels = {},
 		categories = DEFAULT_CATEGORIES,
 		showRating = true,
+		emojiSet,
 		onSubmit,
 		class: className = '',
 	}: Props = $props();
+
+	const themeCtx = getThemeContext();
+	let emojiRegistryTick = $state(0);
+	const unsubEmoji = subscribeEmojiRegistry(() => {
+		emojiRegistryTick += 1;
+	});
+	onDestroy(unsubEmoji);
+
+	const candidateEmojiSet = $derived(emojiSet ?? themeCtx?.emojiSet ?? FALLBACK_RATING_SET);
+
+	$effect(() => {
+		if (!showRating || typeof window === 'undefined') return;
+		const id = candidateEmojiSet;
+		if (id !== 'native' && isBuiltInEmojiPack(id) && !hasEmojiSet(id)) {
+			void loadEmojiPack(id);
+		}
+		if (!hasEmojiSet(FALLBACK_RATING_SET)) {
+			void loadEmojiPack(FALLBACK_RATING_SET);
+		}
+	});
+
+	function isCompleteRatingSet(id: string): boolean {
+		if (!id || id === 'native' || !hasEmojiSet(id)) return false;
+		const adapter = getEmojiSet(id);
+		return RATINGS.every((r) => adapter.resolve(r.emojiId).type !== 'unicode');
+	}
+
+	const resolvedRatingSet = $derived.by(() => {
+		void emojiRegistryTick;
+		if (candidateEmojiSet === 'native') return 'native';
+		if (isCompleteRatingSet(candidateEmojiSet)) return candidateEmojiSet;
+		if (isCompleteRatingSet(FALLBACK_RATING_SET)) return FALLBACK_RATING_SET;
+		return null;
+	});
 
 	let name = $state('');
 	let email = $state('');
@@ -247,7 +296,7 @@
 			</div>
 
 			{#if showRating}
-				<div class="space-y-1.5">
+				<div class="space-y-1.5" data-slot="feedback-ratings" data-emoji-set={resolvedRatingSet ?? 'loading'}>
 					<span class="text-xs font-medium text-foreground">How is your experience?</span>
 					<div class="flex gap-1.5">
 						{#each RATINGS as r (r.value)}
@@ -258,12 +307,18 @@
 								aria-pressed={rating === r.value}
 								onclick={() => (rating = r.value)}
 								class={cn(
-									'flex h-9 flex-1 items-center justify-center rounded-[var(--radius-control)] border text-base transition-all',
+									'flex h-10 flex-1 items-center justify-center rounded-[var(--radius-control)] border transition-all',
 									rating === r.value
 										? 'border-primary bg-accent scale-[1.04]'
 										: 'border-border bg-card hover:bg-muted',
 								)}
-							>{r.emoji}</button>
+							>
+								{#if resolvedRatingSet}
+									<Emoji name={r.emojiId} set={resolvedRatingSet} size={22} />
+								{:else}
+									<span class="h-5 w-5 animate-pulse rounded-full bg-muted-foreground/20" aria-hidden="true"></span>
+								{/if}
+							</button>
 						{/each}
 					</div>
 				</div>

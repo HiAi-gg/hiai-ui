@@ -43,8 +43,10 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 					const raw = nameOrChar.trim();
 					const stripped = raw.replace(/\uFE0F/g, '');
 					const key = normalizeKey(stripped);
+					const SENSA_EXTRA_ALIASES: Record<string, string> = { neutral: 'thinking' };
 					const slug =
 						SENSA_SVGS[key] ? key :
+						SENSA_EXTRA_ALIASES[key] ??
 						SENSA_ALIASES[key] ??
 						SENSA_BY_CHAR[raw] ??
 						SENSA_BY_CHAR[stripped] ??
@@ -68,8 +70,10 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 					const raw = nameOrChar.trim();
 					const stripped = raw.replace(/\uFE0F/g, '');
 					const key = normalizeKey(stripped);
+					const EMOJITWO_EXTRA_ALIASES: Record<string, string> = { neutral: 'thinking' };
 					const slug =
 						EMOJITWO_SVGS[key] ? key :
+						EMOJITWO_EXTRA_ALIASES[key] ??
 						EMOJITWO_ALIASES[key] ??
 						EMOJITWO_BY_CHAR[raw] ??
 						EMOJITWO_BY_CHAR[stripped] ??
@@ -93,13 +97,20 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 					const raw = nameOrChar.trim();
 					const stripped = raw.replace(/\uFE0F/g, '');
 					const key = normalizeKey(stripped);
+					const LARK_RATING_ALIASES: Record<string, string> = {
+						sad: 'cry',
+						neutral: 'thinking',
+						smile: 'laugh',
+						star_struck: 'heart_eyes',
+					};
 					const slug =
-						LARK_DATA_URIS[key] ? key :
+						LARK_RATING_ALIASES[key] ??
+						(LARK_DATA_URIS[key] ? key :
 						LARK_ALIASES[key] ??
 						LARK_BY_CHAR[raw] ??
 						LARK_BY_CHAR[stripped] ??
 						LARK_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''] ??
-						LARK_BY_CHAR[(DEFAULT_EMOJI_UNICODE[key] ?? '').replace(/\uFE0F/g, '')];
+						LARK_BY_CHAR[(DEFAULT_EMOJI_UNICODE[key] ?? '').replace(/\uFE0F/g, '')]);
 					if (slug && LARK_DATA_URIS[slug]) {
 						return { type: 'img', src: LARK_DATA_URIS[slug], alt: slug };
 					}
@@ -117,8 +128,18 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 				resolve(nameOrChar) {
 					const raw = nameOrChar.trim();
 					const key = normalizeKey(raw);
+					const DOTTO_ALIASES: Record<string, string> = {
+						angry: 'angry-face',
+						sad: 'frowning-face',
+						thinking: 'thinking-face',
+						neutral: 'thinking-face',
+						smile: 'slightly-smiling',
+						star_struck: 'grinning-star-eyes',
+						heart_eyes: 'smiling-hearts',
+					};
 					const slug =
 						DOTTO_SVGS[key] ? key :
+						DOTTO_ALIASES[key] ??
 						DOTTO_BY_CHAR[raw] ??
 						DOTTO_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''];
 					if (slug && DOTTO_SVGS[slug]) {
@@ -151,8 +172,18 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 				resolve(nameOrChar) {
 					const raw = nameOrChar.trim();
 					const key = normalizeKey(raw);
+					const DRILLS_ALIASES: Record<string, string> = {
+						angry: 'enraged-face',
+						sad: 'crying-face',
+						thinking: 'thinking-face',
+						neutral: 'thinking-face',
+						smile: 'grinning-face',
+						star_struck: 'smiling-face-with-heart-eyes',
+						heart_eyes: 'smiling-face-with-heart-eyes',
+					};
 					const slug =
 						ICONIC_DRILLS_SVGS[key] ? key :
+						DRILLS_ALIASES[key] ??
 						ICONIC_DRILLS_BY_CHAR[raw] ??
 						ICONIC_DRILLS_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''];
 					if (slug && ICONIC_DRILLS_SVGS[slug]) {
@@ -176,11 +207,16 @@ async function importAndRegister(id: string): Promise<EmojiPackMeta | null> {
 					const raw = nameOrChar.trim();
 					const stripped = raw.replace(/\uFE0F/g, '');
 					const key = normalizeKey(stripped);
-					const customSlug = BEEDII_CUSTOM_SVGS[key] ? key : BEEDII_CHAR_TO_SLUG[stripped];
+					const BEEDII_EXTRA_ALIASES: Record<string, string> = {
+						thinking: 'neutral',
+						star_struck: 'happy',
+					};
+					const resolvedKey = BEEDII_EXTRA_ALIASES[key] ?? key;
+					const customSlug = BEEDII_CUSTOM_SVGS[resolvedKey] ? resolvedKey : BEEDII_CHAR_TO_SLUG[stripped];
 					if (customSlug && BEEDII_CUSTOM_SVGS[customSlug]) {
 						return { type: 'svg', html: BEEDII_CUSTOM_SVGS[customSlug] };
 					}
-					const ch = BEEDII_MAP[key] ?? (BEEDII_CHARS.has(stripped) ? stripped : undefined);
+					const ch = BEEDII_MAP[resolvedKey] ?? (BEEDII_CHARS.has(stripped) ? stripped : undefined);
 					if (ch) {
 						return { type: 'font-glyph', char: ch, fontFamily: 'HiAiBeedii' };
 					}

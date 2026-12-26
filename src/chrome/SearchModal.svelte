@@ -204,11 +204,6 @@
 					{/each}
 				{/if}
 			</div>
-
-			<div class="flex items-center justify-between border-t border-border px-4 py-2 text-[10px] text-muted-foreground">
-				<span>↑↓ Navigate · Enter Open · Esc Close</span>
-				<span class="font-mono">⌘K / Ctrl+K</span>
-			</div>
 		</div>
 	</div>
 {/if}

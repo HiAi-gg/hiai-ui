@@ -28,6 +28,8 @@
 		onSetFeedbackVariant: (v: 'default' | 'compact' | 'glass') => void;
 		onOpenFeedback: (m: WindowPresentationMode) => void;
 		onOpenAi: (m: WindowPresentationMode) => void;
+		headerSearchMode: 'modal' | 'inline';
+		onSetHeaderSearchMode: (m: 'modal' | 'inline') => void;
 	}
 
 	let {
@@ -47,6 +49,8 @@
 		onSetFeedbackVariant,
 		onOpenFeedback,
 		onOpenAi,
+		headerSearchMode,
+		onSetHeaderSearchMode,
 	}: Props = $props();
 </script>
 
@@ -73,7 +77,25 @@
 			</Button>
 		</div>
 
-		<div class="grid gap-3 pt-1 md:grid-cols-3">
+		<div class="grid gap-3 pt-1 md:grid-cols-2 lg:grid-cols-4">
+			<div class="space-y-2 rounded-[var(--radius-control)] border border-border bg-muted/35 p-3.5 text-xs">
+				<div class="font-bold text-foreground">Top Header Search Mode</div>
+				<div class="flex flex-wrap gap-1">
+					{#each [
+						{ id: 'modal', label: 'Modal Trigger' },
+						{ id: 'inline', label: 'Inline Bar' },
+					] as smOpt (smOpt.id)}
+						<button
+							type="button"
+							aria-pressed={headerSearchMode === smOpt.id}
+							onclick={() => onSetHeaderSearchMode(smOpt.id as 'modal' | 'inline')}
+							class="rounded-[var(--radius-control)] border px-2.5 py-1 font-medium transition-colors {headerSearchMode === smOpt.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'}"
+						>{smOpt.label}</button>
+					{/each}
+				</div>
+				<p class="text-[11px] text-muted-foreground">Switch between popup modal search and plain inline input in the top bar.</p>
+			</div>
+
 			<div class="space-y-2 rounded-[var(--radius-control)] border border-border bg-muted/35 p-3.5 text-xs">
 				<div class="font-bold text-foreground">Bottom Dock Variant</div>
 				<div class="flex flex-wrap gap-1">
