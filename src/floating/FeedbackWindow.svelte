@@ -212,7 +212,7 @@
 
 	const surfaceClass = $derived(
 		variant === 'glass'
-			? 'border border-white/35 bg-popover/50 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl'
+			? 'border border-white/35 bg-popover/85 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl'
 			: 'hiai-popover-surface',
 	);
 </script>

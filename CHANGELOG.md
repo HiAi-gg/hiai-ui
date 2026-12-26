@@ -5,6 +5,12 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.5] - 2026-12-26
+
+### Fixed
+- **Liquid Glass readability over scrolled text:** Raised frosted glass opacity & blur in two tiers (`--surface-bg` `70%`/`64%` for base cards; `--surface-elevated` `84%`/`82%` + `28px` blur for sticky bars, `MobileBottomDock`, menus, `AiAssistantWindow`, and `FeedbackWindow`; `88%` + `32px` blur for fullscreen AI), added crisp frosted backing to `input`, `textarea`, and `select-trigger` controls, raised `FeedbackWindow` `variant="glass"` to `bg-popover/85`, and brightened idle `carousel-menu-item` tabs (`76%`/`70%`).
+- **Emoji Collections tabs style sync:** Added `data-slot="carousel-menu-item"` and `--surface-bg` / `--surface-border` tokens to the 7 Emoji Collections tab buttons in `EmojiFlagsTab` so they match all 11 surface styles.
+
 ## [1.8.4] - 2026-12-26
 
 ### Fixed

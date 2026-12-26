@@ -79,8 +79,10 @@
 					type="button"
 					role="tab"
 					aria-selected={isActive}
+					data-slot="carousel-menu-item"
+					data-active={isActive ? 'true' : 'false'}
 					onclick={() => onSelectPack(pack.id)}
-					class="inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card text-foreground hover:bg-muted'}"
+					class="inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-[var(--surface-border)] bg-[var(--surface-bg)] text-foreground hover:bg-muted'}"
 				>
 					{#if pack.previewThumb}
 						<img src={pack.previewThumb} alt="" class="h-5 w-5 shrink-0 object-contain" aria-hidden="true" />

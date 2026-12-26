@@ -1,18 +1,19 @@
-/* @hiai-gg/hiai-ui — Style: glass (True Translucent Liquid Glass over Ambient Mesh) */
+/* @hiai-gg/hiai-ui — Style: glass (Legible Tiered Frosted Liquid Glass over Ambient Mesh) */
 [data-style="glass"] {
 	--radius: 1rem;
 	--radius-control: 0.875rem;
 	--radius-card: 1.35rem;
 	--radius-panel: 1.75rem;
 	--border-width: 1px;
-	--surface-bg: color-mix(in oklch, var(--card) 42%, transparent);
-	--surface-elevated: color-mix(in oklch, var(--popover) 54%, transparent);
-	--surface-blur: 24px;
-	--surface-saturate: 210%;
-	--surface-border: rgb(255 255 255 / 0.45);
+	--surface-bg: color-mix(in oklch, var(--card) 72%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 88%, transparent);
+	--surface-blur: 22px;
+	--surface-blur-elevated: 28px;
+	--surface-saturate: 185%;
+	--surface-border: color-mix(in srgb, var(--foreground) 12%, rgb(255 255 255 / 0.72));
 	--surface-shadow: 0 12px 36px -14px color-mix(in srgb, var(--primary) 26%, rgb(0 0 0 / 0.22));
 	--surface-shadow-lg: 0 26px 64px -18px rgb(0 0 0 / 0.34);
-	--surface-highlight: inset 0 1px 1.5px rgb(255 255 255 / 0.72), inset 0 -1px 1px rgb(255 255 255 / 0.16);
+	--surface-highlight: inset 0 1px 1.5px rgb(255 255 255 / 0.8), inset 0 -1px 1px rgb(255 255 255 / 0.2);
 	--dock-radius: 9999px;
 	--dock-margin: 0.75rem;
 	--scrollbar-size: 6px;
@@ -22,8 +23,8 @@
 
 .dark[data-style="glass"],
 [data-mode="dark"][data-style="glass"] {
-	--surface-bg: color-mix(in oklch, var(--card) 36%, transparent);
-	--surface-elevated: color-mix(in oklch, var(--popover) 48%, transparent);
+	--surface-bg: color-mix(in oklch, var(--card) 66%, transparent);
+	--surface-elevated: color-mix(in oklch, var(--popover) 86%, transparent);
 	--surface-border: rgb(255 255 255 / 0.22);
 	--surface-shadow: 0 16px 42px -14px rgb(0 0 0 / 0.65);
 	--surface-shadow-lg: 0 28px 70px -18px rgb(0 0 0 / 0.8);
@@ -54,11 +55,9 @@ html[data-style="glass"] body,
 	background-attachment: fixed;
 }
 
+/* Base glass cards over ambient mesh */
 [data-style="glass"] .hiai-surface,
-[data-style="glass"] .hiai-bar-surface,
-[data-style="glass"] [data-slot="card"],
-[data-style="glass"] [data-slot="workspace-bar"],
-[data-style="glass"] header {
+[data-style="glass"] [data-slot="card"] {
 	background-color: var(--surface-bg);
 	border-color: var(--surface-border);
 	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
@@ -66,6 +65,19 @@ html[data-style="glass"] body,
 	box-shadow: var(--surface-shadow), var(--surface-highlight);
 }
 
+/* Sticky bars & navigation docks get elevated heavy frost so scrolled text stays illegible underneath */
+[data-style="glass"] .hiai-bar-surface,
+[data-style="glass"] [data-slot="workspace-bar"],
+[data-style="glass"] header,
+[data-style="glass"] [data-slot="mobile-bottom-dock"] .hiai-dock-shell {
+	background-color: var(--surface-elevated);
+	border-color: var(--surface-border);
+	backdrop-filter: blur(var(--surface-blur-elevated, 28px)) saturate(var(--surface-saturate));
+	-webkit-backdrop-filter: blur(var(--surface-blur-elevated, 28px)) saturate(var(--surface-saturate));
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}
+
+/* Floating menus, AI Assistant, Feedback & dialogs get high-opacity elevated frost */
 [data-style="glass"] .hiai-popover-surface,
 [data-style="glass"] [data-slot="popover-content"],
 [data-style="glass"] [data-slot="dropdown-menu-content"],
@@ -76,18 +88,50 @@ html[data-style="glass"] body,
 [data-style="glass"] [data-slot="feedback-window"] {
 	background-color: var(--surface-elevated);
 	border-color: var(--surface-border);
-	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	backdrop-filter: blur(var(--surface-blur-elevated, 28px)) saturate(var(--surface-saturate));
+	-webkit-backdrop-filter: blur(var(--surface-blur-elevated, 28px)) saturate(var(--surface-saturate));
 	box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
 }
 
+/* HeaderNav dropdown/mega-menu sits inside <header> (which creates a backdrop-filter root in browsers),
+ * so give it an opaque palette-tinted frosted surface so unblurred scrolled text never bleeds through. */
+[data-style="glass"] [data-slot="header-nav-panel"] {
+	background-color: color-mix(in oklch, var(--popover) 96%, var(--primary) 4%);
+	border-color: color-mix(in srgb, var(--foreground) 14%, rgb(255 255 255 / 0.85));
+	box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
+}
+
+.dark[data-style="glass"] [data-slot="header-nav-panel"],
+[data-mode="dark"][data-style="glass"] [data-slot="header-nav-panel"] {
+	background-color: color-mix(in oklch, var(--popover) 93%, var(--primary) 7%);
+	border-color: rgb(255 255 255 / 0.24);
+}
+
 [data-style="glass"] [data-slot="ai-assistant-window"][data-mode="fullscreen"] {
-	background-color: color-mix(in oklch, var(--background) 62%, transparent);
+	background-color: color-mix(in oklch, var(--background) 88%, transparent);
 	background-image:
-		radial-gradient(at 12% 14%, color-mix(in srgb, var(--primary) 26%, transparent) 0px, transparent 50%),
-		radial-gradient(at 88% 82%, color-mix(in srgb, var(--violet, #8b5cf6) 24%, transparent) 0px, transparent 48%);
-	backdrop-filter: blur(28px) saturate(210%);
-	-webkit-backdrop-filter: blur(28px) saturate(210%);
+		radial-gradient(at 12% 14%, color-mix(in srgb, var(--primary) 24%, transparent) 0px, transparent 50%),
+		radial-gradient(at 88% 82%, color-mix(in srgb, var(--violet, #8b5cf6) 22%, transparent) 0px, transparent 48%);
+	backdrop-filter: blur(32px) saturate(190%);
+	-webkit-backdrop-filter: blur(32px) saturate(190%);
+}
+
+/* Form controls get crisp frosted backing so text behind never bleeds through */
+[data-style="glass"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-style="glass"] textarea,
+[data-style="glass"] [data-slot="select-trigger"] {
+	background-color: color-mix(in oklch, var(--background) 80%, transparent);
+	border-color: color-mix(in srgb, var(--foreground) 18%, var(--surface-border));
+}
+
+.dark[data-style="glass"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dark[data-style="glass"] textarea,
+.dark[data-style="glass"] [data-slot="select-trigger"],
+[data-mode="dark"][data-style="glass"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-mode="dark"][data-style="glass"] textarea,
+[data-mode="dark"][data-style="glass"] [data-slot="select-trigger"] {
+	background-color: color-mix(in oklch, var(--background) 74%, transparent);
+	border-color: rgb(255 255 255 / 0.24);
 }
 
 [data-style="glass"] [data-slot="carousel-menu-item"] {
@@ -97,8 +141,13 @@ html[data-style="glass"] body,
 }
 
 [data-style="glass"] [data-slot="carousel-menu-item"][data-active="false"] {
-	background-color: var(--surface-bg);
+	background-color: color-mix(in oklch, var(--card) 76%, transparent);
 	border-color: var(--surface-border);
+}
+
+.dark[data-style="glass"] [data-slot="carousel-menu-item"][data-active="false"],
+[data-mode="dark"][data-style="glass"] [data-slot="carousel-menu-item"][data-active="false"] {
+	background-color: color-mix(in oklch, var(--card) 70%, transparent);
 }
 
 [data-style="glass"] [data-slot="carousel-menu-item"][data-active="true"] {

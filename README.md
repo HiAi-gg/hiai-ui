@@ -49,7 +49,7 @@ npm install @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 ```json
 {
   "dependencies": {
-    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.8.4"
+    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.8.5"
   }
 }
 ```
