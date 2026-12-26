@@ -23,6 +23,7 @@
 		TelemetryBar,
 	} from '../../content/index.js';
 	import { Button } from '../../components/ui/button/index.js';
+	import { GeoBanner, type GeoBannerVariant } from '../../chrome/index.js';
 	import type { CompareItem } from '../../floating/index.js';
 	import type { MediaCarouselSlide } from '../../carousel/index.js';
 
@@ -67,6 +68,9 @@
 	let productModalOpen = $state(false);
 	let serviceModalOpen = $state(false);
 	let productQty = $state(1);
+	let geoBannerOpen = $state(true);
+	let geoBannerVariant = $state<GeoBannerVariant>('accent');
+	let geoBannerChoice = $state<'switched' | 'stay' | null>(null);
 
 	const PRODUCTS = [
 		{
@@ -207,6 +211,74 @@
 				Cart ({cartCount})
 			</Button>
 		</div>
+	</div>
+
+	<div class="space-y-3 rounded-[var(--radius-xl)] border border-border bg-card p-4 sm:p-5">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<div class="space-y-0.5">
+				<h3 class="text-sm font-semibold text-card-foreground">Region Suggestion Banner (GeoBanner)</h3>
+				<p class="text-xs text-muted-foreground">
+					Prop-driven market &amp; locale prompt from <code class="rounded bg-muted px-1 py-0.5 text-[11px]">@hiai-gg/hiai-ui/chrome</code> with optional flag, <code class="rounded bg-muted px-1 py-0.5 text-[11px]">storageKey</code>, and <code class="rounded bg-muted px-1 py-0.5 text-[11px]">Escape</code> dismissal.
+				</p>
+			</div>
+			<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="GeoBanner variant">
+				{#each (['accent', 'subtle', 'surface'] as const) as v (v)}
+					<button
+						type="button"
+						onclick={() => {
+							geoBannerVariant = v;
+							geoBannerOpen = true;
+							geoBannerChoice = null;
+						}}
+						aria-pressed={geoBannerVariant === v}
+						class="cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-semibold capitalize transition-colors {geoBannerVariant === v
+							? 'border-primary bg-primary text-primary-foreground'
+							: 'border-border bg-background text-muted-foreground hover:text-foreground'}"
+					>
+						{v}
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		{#if geoBannerOpen}
+			<GeoBanner
+				bind:open={geoBannerOpen}
+				variant={geoBannerVariant}
+				flagCode="br"
+				lang="pt-BR"
+				message="Você está vendo Europa (EUR). Mudar para Brasil (BRL)?"
+				switchLabel="Mudar para Brasil"
+				stayLabel="Continuar aqui"
+				dismissLabel="Fechar aviso de região"
+				storageKey=""
+				class={geoBannerVariant === 'surface' ? '' : 'rounded-[var(--radius-lg)]'}
+				onSwitch={() => {
+					geoBannerChoice = 'switched';
+					toast.success('Switched market preference to Brazil (BRL)');
+				}}
+				onStay={() => {
+					geoBannerChoice = 'stay';
+					toast.info('Kept Europe (EUR) market');
+				}}
+			/>
+		{:else}
+			<div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-dashed border-border bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground">
+				<span>
+					GeoBanner dismissed ({geoBannerChoice === 'switched' ? 'switched to Brasil / BRL' : 'staying on Europa / EUR'}).
+				</span>
+				<Button
+					size="sm"
+					variant="outline"
+					onclick={() => {
+						geoBannerOpen = true;
+						geoBannerChoice = null;
+					}}
+				>
+					Restore GeoBanner
+				</Button>
+			</div>
+		{/if}
 	</div>
 
 	<!-- 1. Product Cards (vertical) -->

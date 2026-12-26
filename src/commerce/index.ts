@@ -24,3 +24,4 @@ export { default as StorefrontHeader } from './StorefrontHeader.svelte';
 export { default as StorefrontHero } from './StorefrontHero.svelte';
 export { default as StorefrontCollection } from './StorefrontCollection.svelte';
 export { default as HotspotImage, type HotspotItem } from '../hotspot/HotspotImage.svelte';
+export { default as GeoBanner, type GeoBannerVariant } from '../chrome/GeoBanner.svelte';

@@ -73,7 +73,7 @@ const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
 		{ path: '@hiai-gg/hiai-ui/flags', desc: 'Inline SVG flags with round/square/rect shapes & glass finish' },
 		{ path: '@hiai-gg/hiai-ui/mobile', desc: 'MobileBottomDock (3 variants), BottomSheet (swipe ↓), MobileDrawer (5 variants, swipe ↔)' },
 		{ path: '@hiai-gg/hiai-ui/floating', desc: 'FloatingDock, FloatingContacts, Feedback & AI Assistant (3 modes)' },
-		{ path: '@hiai-gg/hiai-ui/chrome', desc: 'CookieConsentBanner, LegalTabs, SearchModal, KeyboardShortcutsModal, AgeGate, SeoHead' },
+		{ path: '@hiai-gg/hiai-ui/chrome', desc: 'HeaderNav (dropdown/mega-menu), GeoBanner, SearchBar, SearchModal, CookieConsentBanner, LegalTabs, PrivacyDataPanel, AgeGate, SeoHead, SplitPane' },
 		{ path: '@hiai-gg/hiai-ui/motion', desc: 'Reveal, ParallaxBand, Tilt3dCard, MarqueeStrip' },
 		{ path: '@hiai-gg/hiai-ui/fx', desc: 'GlowBlobs, MeshBackdrop, VideoShowcase, AudioPlayer, NoiseOverlay' },
 		{ path: '@hiai-gg/hiai-ui/vite', desc: 'hiaiUi() Lucide deep-import optimizer for fast dev startup' },

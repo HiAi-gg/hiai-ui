@@ -41,3 +41,4 @@ export {
 	type HeaderNavGroup,
 } from '../components/header/HeaderNav.svelte';
 export { default as Breadcrumbs, type BreadcrumbItem } from '../components/ui/navigation/Breadcrumbs.svelte';
+export { default as GeoBanner, type GeoBannerVariant } from './GeoBanner.svelte';

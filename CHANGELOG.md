@@ -5,6 +5,14 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.3] - 2026-12-26
+
+### Added
+- **`GeoBanner` (`@hiai-gg/hiai-ui/chrome` & `./commerce`):** Universal, prop-driven region / market / locale suggestion banner with optional inline `<Flag />`, BCP-47 `lang`, `accent` / `subtle` / `surface` variants, optional `localStorage` `storageKey`, `switchHref` (`<a>` vs `<button>`), `Escape` and `×` dismissal, and interactive Commerce playground showcase.
+
+### Changed
+- **Public `README.md` refresh:** Added live npm badge, quick links (npm, GitHub, Playground, Companion SDK), updated subpath exports table (`HeaderNav` mega-menu, `GeoBanner`, dual-mode `SearchBar`, `ScrollScene`), 6 Usage Rules, `build:playground` command, and synced all references to `v1.8.3`.
+
 ## [1.8.2] - 2026-12-26
 
 ### Added
