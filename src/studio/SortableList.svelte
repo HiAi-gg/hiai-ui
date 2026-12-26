@@ -48,6 +48,7 @@
 	let draggingActive = $state(false);
 	let ghostPos = $state({ x: 0, y: 0, width: 240 });
 	let pointerId: number | null = null;
+	let suppressClick = false;
 	let startX = 0;
 	let startY = 0;
 	let grabOffsetX = 0;
@@ -81,18 +82,12 @@
 
 	function startPointerDrag(e: PointerEvent, index: number, rowEl: HTMLElement | null) {
 		if (e.pointerType === 'mouse' && e.button !== 0) return;
-		// Allow dragging from grip handle or row background, never from action buttons
-		if (e.target instanceof Element && e.target.closest('button:not([data-reorder-handle])')) {
+		// Allow dragging from grip handle, row label, or row padding — never from action buttons
+		if (e.target instanceof Element && Boolean(e.target.closest('[data-sortable-no-drag]'))) {
 			return;
 		}
-		if (rowEl && typeof rowEl.setPointerCapture === 'function') {
-			try {
-				rowEl.setPointerCapture(e.pointerId);
-			} catch {
-				// synthetic events in tests may not support capture
-			}
-		}
 		const rect = rowEl?.getBoundingClientRect();
+		const listRect = listEl?.getBoundingClientRect();
 		pointerId = e.pointerId;
 		dragIndex = index;
 		dropIndex = index;
@@ -102,22 +97,25 @@
 		grabOffsetX = rect ? e.clientX - rect.left : 20;
 		grabOffsetY = rect ? e.clientY - rect.top : 20;
 		ghostPos = {
-			x: e.clientX - grabOffsetX,
-			y: e.clientY - grabOffsetY,
+			x: rect && listRect ? rect.left - listRect.left : 0,
+			y: rect && listRect ? rect.top - listRect.top : 0,
 			width: rect?.width ?? 240,
 		};
 	}
 
 	function onPointerMove(e: PointerEvent) {
-		if (dragIndex === null || pointerId !== e.pointerId) return;
+		if (dragIndex === null || (pointerId !== null && e.pointerId !== pointerId)) return;
 		const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
 		if (!draggingActive && dist >= 4) {
 			draggingActive = true;
+			suppressClick = true;
+			window.getSelection?.()?.removeAllRanges?.();
 		}
 		if (!draggingActive) return;
+		const listRect = listEl?.getBoundingClientRect();
 		ghostPos = {
-			x: e.clientX - grabOffsetX,
-			y: e.clientY - grabOffsetY,
+			x: listRect ? e.clientX - listRect.left - grabOffsetX : 0,
+			y: listRect ? e.clientY - listRect.top - grabOffsetY : 0,
 			width: ghostPos.width,
 		};
 		if (listEl) {
@@ -131,14 +129,20 @@
 	}
 
 	function onPointerUp(e: PointerEvent) {
-		if (dragIndex === null || pointerId !== e.pointerId) return;
-		if (draggingActive && dropIndex !== null) {
+		if (dragIndex === null || (pointerId !== null && e.pointerId !== pointerId)) return;
+		const wasDragging = draggingActive;
+		if (wasDragging && dropIndex !== null) {
 			const target = dropIndex > dragIndex ? dropIndex - 1 : dropIndex;
 			if (target !== dragIndex) {
 				commitMove(dragIndex, target);
 			}
 		}
 		cancelPointerDrag();
+		if (wasDragging) {
+			setTimeout(() => {
+				suppressClick = false;
+			}, 0);
+		}
 	}
 
 	function handleKeyDown(e: KeyboardEvent, index: number, item: SortableSectionItem) {
@@ -172,12 +176,20 @@
 		if (e.key === 'Escape' && draggingActive) {
 			e.preventDefault();
 			cancelPointerDrag();
+			setTimeout(() => {
+				suppressClick = false;
+			}, 0);
 			liveMsg = 'Drag reordering cancelled.';
 		}
 	}
 </script>
 
-<svelte:window onkeydown={handleWindowKey} />
+<svelte:window
+	onpointermove={onPointerMove}
+	onpointerup={onPointerUp}
+	onpointercancel={cancelPointerDrag}
+	onkeydown={handleWindowKey}
+/>
 
 <div
 	bind:this={listEl}
@@ -214,11 +226,10 @@
 				role="listitem"
 				data-sortable-row={item.id}
 				onpointerdown={(e) => startPointerDrag(e, idx, e.currentTarget as HTMLElement)}
-				onpointermove={onPointerMove}
-				onpointerup={onPointerUp}
-				onpointercancel={cancelPointerDrag}
+				ondragstart={(e) => e.preventDefault()}
 				class={cn(
-					'flex items-center gap-2 rounded-[var(--radius-control)] border px-2.5 py-2 text-xs transition-all',
+					'flex select-none items-center gap-2 rounded-[var(--radius-control)] border px-2.5 py-2 text-xs transition-all',
+					draggingActive ? 'cursor-grabbing' : 'cursor-grab',
 					isSource
 						? 'border-dashed border-primary/60 bg-accent/30 opacity-45'
 						: grabbed
@@ -238,7 +249,7 @@
 					onkeydown={(e) => handleKeyDown(e, idx, item)}
 					class={cn(
 						'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground',
-						isSource ? 'cursor-grabbing' : 'cursor-grab',
+						draggingActive ? 'cursor-grabbing' : 'cursor-grab',
 					)}
 				>
 					<GripVertical class="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,8 +257,12 @@
 
 				<button
 					type="button"
-					onclick={() => { selectedId = item.id; onSelect?.(item.id); }}
-					class="min-w-0 flex-1 text-left"
+					onclick={() => {
+						if (suppressClick) return;
+						selectedId = item.id;
+						onSelect?.(item.id);
+					}}
+					class={cn('min-w-0 flex-1 text-left', draggingActive ? 'cursor-grabbing' : 'cursor-grab')}
 				>
 					<span class="block truncate font-semibold text-foreground">{item.label}</span>
 					<span class="block font-mono text-[10px] text-muted-foreground">{item.type}</span>
@@ -256,28 +271,31 @@
 				<div class="flex shrink-0 items-center gap-0.5">
 					<button
 						type="button"
+						data-sortable-no-drag=""
 						disabled={idx === 0}
 						aria-label={`Move ${item.label} up`}
 						onclick={() => move(idx, -1)}
-						class="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-35"
+						class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						<ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
 					</button>
 					<button
 						type="button"
+						data-sortable-no-drag=""
 						disabled={idx === items.length - 1}
 						aria-label={`Move ${item.label} down`}
 						onclick={() => move(idx, 1)}
-						class="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-35"
+						class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						<ArrowDown class="h-3.5 w-3.5" aria-hidden="true" />
 					</button>
 					{#if onToggleVisible}
 						<button
 							type="button"
+							data-sortable-no-drag=""
 							aria-label={item.visible === false ? `Show ${item.label}` : `Hide ${item.label}`}
 							onclick={() => onToggleVisible?.(item.id)}
-							class="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+							class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
 						>
 							{#if item.visible === false}
 								<EyeOff class="h-3.5 w-3.5" aria-hidden="true" />
@@ -302,19 +320,19 @@
 			{/if}
 		</div>
 	{/each}
-</div>
 
-{#if draggingActive && draggedItem}
-	<div
-		aria-hidden="true"
-		data-slot="sortable-drag-ghost"
-		class="hiai-popover-surface pointer-events-none fixed z-[120] flex items-center gap-2 rounded-[var(--radius-control)] border-2 border-primary bg-card px-2.5 py-2 text-xs shadow-2xl opacity-95"
-		style="left: {ghostPos.x}px; top: {ghostPos.y}px; width: {ghostPos.width}px; transform: rotate(1deg) scale(1.02);"
-	>
-		<GripVertical class="h-3.5 w-3.5 shrink-0 text-primary" />
-		<div class="min-w-0 flex-1">
-			<div class="truncate font-semibold text-foreground">{draggedItem.label}</div>
-			<div class="font-mono text-[10px] text-muted-foreground">{draggedItem.type}</div>
+	{#if draggingActive && draggedItem}
+		<div
+			aria-hidden="true"
+			data-slot="sortable-drag-ghost"
+			class="hiai-popover-surface pointer-events-none absolute z-30 flex items-center gap-2 rounded-[var(--radius-control)] border-2 border-primary bg-card px-2.5 py-2 text-xs shadow-2xl opacity-95"
+			style="left: {ghostPos.x}px; top: {ghostPos.y}px; width: {ghostPos.width}px; transform: rotate(1deg) scale(1.02);"
+		>
+			<GripVertical class="h-3.5 w-3.5 shrink-0 text-primary" />
+			<div class="min-w-0 flex-1">
+				<div class="truncate font-semibold text-foreground">{draggedItem.label}</div>
+				<div class="font-mono text-[10px] text-muted-foreground">{draggedItem.type}</div>
+			</div>
 		</div>
-	</div>
-{/if}
+	{/if}
+</div>

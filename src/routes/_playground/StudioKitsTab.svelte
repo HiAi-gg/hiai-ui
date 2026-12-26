@@ -237,7 +237,13 @@
 		<div class="grid gap-4 lg:grid-cols-3">
 			<div class="space-y-3">
 				<div class="text-[11px] text-muted-foreground">Drag rows to reorder, or use ↑↓ / Space + Arrows</div>
-				<SortableList bind:items={sections} bind:selectedId={selectedSectionId} />
+				<SortableList
+					bind:items={sections}
+					bind:selectedId={selectedSectionId}
+					onToggleVisible={(id) => {
+						sections = sections.map((s) => (s.id === id ? { ...s, visible: s.visible === false ? true : false } : s));
+					}}
+				/>
 				<RevisionHistory
 					currentRevision={3}
 					revisions={[

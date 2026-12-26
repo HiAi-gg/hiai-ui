@@ -75,27 +75,75 @@
 	let listEl = $state<HTMLUListElement | null>(null);
 	let listDragIdx = $state<number | null>(null);
 	let listDropIdx = $state<number | null>(null);
+	let listDraggingActive = $state(false);
+	let listGhostPos = $state({ x: 0, y: 0, width: 240 });
 	let listPointerId: number | null = null;
+	let listStartX = 0;
+	let listStartY = 0;
+	let listGrabOffsetX = 0;
+	let listGrabOffsetY = 0;
+	let suppressListClick = false;
 
-	function onListGripDown(e: PointerEvent, idx: number, rowEl: HTMLElement | null) {
+	const listDraggedItem = $derived(listDragIdx !== null && items[listDragIdx] ? items[listDragIdx] : null);
+
+	function cancelListDrag() {
+		listDragIdx = null;
+		listDropIdx = null;
+		listDraggingActive = false;
+		listPointerId = null;
+	}
+
+	function onListRowDown(e: PointerEvent, idx: number, rowEl: HTMLElement | null) {
 		if (!editable || (e.pointerType === 'mouse' && e.button !== 0)) return;
 		e.stopPropagation();
-		try { rowEl?.setPointerCapture?.(e.pointerId); } catch {}
+		const rect = rowEl?.getBoundingClientRect();
+		const listRect = listEl?.getBoundingClientRect();
 		listPointerId = e.pointerId;
 		listDragIdx = idx;
 		listDropIdx = idx;
+		listDraggingActive = false;
+		listStartX = e.clientX;
+		listStartY = e.clientY;
+		listGrabOffsetX = rect ? e.clientX - rect.left : 20;
+		listGrabOffsetY = rect ? e.clientY - rect.top : 20;
+		listGhostPos = {
+			x: rect && listRect ? rect.left - listRect.left : 0,
+			y: rect && listRect ? rect.top - listRect.top : 0,
+			width: rect?.width ?? 240,
+		};
 	}
-	function onListGripMove(e: PointerEvent) {
-		if (listDragIdx === null || listPointerId !== e.pointerId || !listEl) return;
+
+	function handleWindowPointerMove(e: PointerEvent) {
+		if (editable && draggingId) {
+			const coords = clientToNormalized(e.clientX, e.clientY);
+			if (coords) updateCoords(draggingId, coords);
+		}
+		if (listDragIdx === null || (listPointerId !== null && e.pointerId !== listPointerId)) return;
+		const dist = Math.hypot(e.clientX - listStartX, e.clientY - listStartY);
+		if (!listDraggingActive && dist >= 4) {
+			listDraggingActive = true;
+			suppressListClick = true;
+			window.getSelection?.()?.removeAllRanges?.();
+		}
+		if (!listDraggingActive || !listEl) return;
+		const listRect = listEl.getBoundingClientRect();
+		listGhostPos = {
+			x: e.clientX - listRect.left - listGrabOffsetX,
+			y: e.clientY - listRect.top - listGrabOffsetY,
+			width: listGhostPos.width,
+		};
 		const rows = Array.from(listEl.querySelectorAll<HTMLElement>('[data-hotspot-list-row]')).map((el) => {
 			const r = el.getBoundingClientRect();
 			return { top: r.top, height: r.height };
 		});
 		listDropIdx = computeDropIndex(rows, e.clientY);
 	}
-	function onListGripUp(e: PointerEvent) {
-		if (listDragIdx === null || listPointerId !== e.pointerId) return;
-		if (listDropIdx !== null) {
+
+	function handleWindowPointerUp(e: PointerEvent) {
+		if (draggingId) draggingId = null;
+		if (listDragIdx === null || (listPointerId !== null && e.pointerId !== listPointerId)) return;
+		const wasDragging = listDraggingActive;
+		if (wasDragging && listDropIdx !== null) {
 			const target = listDropIdx > listDragIdx ? listDropIdx - 1 : listDropIdx;
 			if (target !== listDragIdx) {
 				const next = reorderList(items, listDragIdx, target);
@@ -103,9 +151,17 @@
 				onReorder?.(next);
 			}
 		}
-		listDragIdx = null;
-		listDropIdx = null;
-		listPointerId = null;
+		cancelListDrag();
+		if (wasDragging) {
+			setTimeout(() => {
+				suppressListClick = false;
+			}, 0);
+		}
+	}
+
+	function handleWindowPointerCancel() {
+		draggingId = null;
+		cancelListDrag();
 	}
 
 	$effect(() => {
@@ -197,12 +253,6 @@
 		onHotspotChange?.(itemId, coords);
 	}
 
-	function handleStagePointerMove(e: PointerEvent) {
-		if (!editable || !draggingId) return;
-		const coords = clientToNormalized(e.clientX, e.clientY);
-		if (coords) updateCoords(draggingId, coords);
-	}
-
 	function handleStageClick(e: MouseEvent) {
 		if (!editable || !selectedItemId) return;
 		if (e.target instanceof Element && e.target.closest('[data-hotspot-pin]')) return;
@@ -224,6 +274,14 @@
 		else if (e.key === 'ArrowDown') { e.preventDefault(); updateCoords(item.id, { x: item.x, y: clamp01(item.y + step) }); }
 	}
 	function handleGlobalEscape(e: KeyboardEvent) {
+		if (e.key === 'Escape' && listDraggingActive) {
+			e.preventDefault();
+			cancelListDrag();
+			setTimeout(() => {
+				suppressListClick = false;
+			}, 0);
+			return;
+		}
 		if (e.key === 'Escape' && selectedItemId) {
 			e.preventDefault();
 			closeDetail();
@@ -231,7 +289,12 @@
 	}
 </script>
 
-<svelte:window onkeydown={handleGlobalEscape} />
+<svelte:window
+	onpointermove={handleWindowPointerMove}
+	onpointerup={handleWindowPointerUp}
+	onpointercancel={handleWindowPointerCancel}
+	onkeydown={handleGlobalEscape}
+/>
 
 <div class={cn('space-y-3', className)} data-slot="hotspot-collection">
 	{#if needsVerification}
@@ -276,9 +339,6 @@
 			<div
 				bind:this={stageEl}
 				onclick={handleStageClick}
-				onpointermove={handleStagePointerMove}
-				onpointerup={() => (draggingId = null)}
-				onpointercancel={() => (draggingId = null)}
 				class={cn(
 					'relative w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-muted select-none',
 					aspectClass,
@@ -338,28 +398,49 @@
 
 		<!-- Synchronized Accessible Item List & Detail -->
 		<div class="flex flex-col gap-3">
-			<ul bind:this={listEl} class="space-y-1.5" aria-label="Items in this collection" data-slot="hotspot-list">
+			<ul bind:this={listEl} class={cn('relative space-y-1.5', listDraggingActive && 'select-none cursor-grabbing')} aria-label="Items in this collection" data-slot="hotspot-list" data-dragging={listDraggingActive ? 'true' : undefined}>
 				{#each projectedItems as p (p.item.id)}
 					{@const active = selectedItemId === p.item.id}
-					{@const isListDragging = listDragIdx === p.idx}
-					{@const showDropBefore = listDragIdx !== null && listDropIdx === p.idx && listDragIdx !== p.idx && listDragIdx !== p.idx - 1}
+					{@const isListDragging = listDraggingActive && listDragIdx === p.idx}
+					{@const showDropBefore = listDraggingActive && listDropIdx === p.idx && listDragIdx !== p.idx && listDragIdx !== p.idx - 1}
+					{@const showDropAfter =
+						listDraggingActive &&
+						p.idx === items.length - 1 &&
+						listDropIdx === items.length &&
+						listDragIdx !== items.length - 1}
 					<li
 						data-hotspot-list-row={p.item.id}
 						class="relative"
 					>
 						{#if showDropBefore}
-							<div aria-hidden="true" class="pointer-events-none absolute -top-[4px] inset-x-1 z-10 h-0.5 rounded-full bg-primary"></div>
+							<div data-slot="hotspot-drop-indicator" aria-hidden="true" class="pointer-events-none absolute -top-[4px] inset-x-1 z-10 flex items-center">
+								<span class="h-2 w-2 rounded-full bg-primary shadow-sm"></span>
+								<span class="h-0.5 flex-1 rounded-full bg-primary"></span>
+								<span class="h-2 w-2 rounded-full bg-primary shadow-sm"></span>
+							</div>
 						{/if}
-						<div class={cn('flex items-center gap-1', isListDragging && 'opacity-45')}>
+						<!-- svelte-ignore a11y_no_static_element_interactions -->
+						<div
+							onpointerdown={(e) => {
+								if (!editable) return;
+								onListRowDown(e, p.idx, e.currentTarget.closest('[data-hotspot-list-row]') as HTMLElement | null);
+							}}
+							ondragstart={(e) => e.preventDefault()}
+							class={cn(
+								'flex items-center gap-1',
+								editable && (listDraggingActive ? 'select-none cursor-grabbing' : 'select-none cursor-grab'),
+								isListDragging && 'opacity-45',
+							)}
+							style={editable ? 'touch-action: none;' : undefined}
+						>
 							{#if editable}
 								<button
 									type="button"
 									aria-label={`Drag to reorder ${p.item.label}`}
-									onpointerdown={(e) => onListGripDown(e, p.idx, e.currentTarget as HTMLElement)}
-									onpointermove={onListGripMove}
-									onpointerup={onListGripUp}
-									onpointercancel={() => { listDragIdx = null; listDropIdx = null; listPointerId = null; }}
-									class="inline-flex h-9 w-6 shrink-0 cursor-grab items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+									class={cn(
+										'inline-flex h-9 w-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground',
+										listDraggingActive ? 'cursor-grabbing' : 'cursor-grab',
+									)}
 									style="touch-action: none;"
 								>
 									<GripVertical class="h-3.5 w-3.5" aria-hidden="true" />
@@ -370,9 +451,13 @@
 								data-item-id={p.item.id}
 								data-variant-id={p.item.variantId ?? undefined}
 								aria-pressed={active}
-								onclick={(e) => selectItem(p.item, e.currentTarget)}
+								onclick={(e) => {
+									if (suppressListClick) return;
+									selectItem(p.item, e.currentTarget);
+								}}
 								class={cn(
 									'flex w-full min-w-0 flex-1 items-center justify-between gap-2 rounded-[var(--radius-control)] border px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									editable && (listDraggingActive ? 'cursor-grabbing' : 'cursor-grab'),
 									active
 										? 'border-primary bg-accent text-accent-foreground'
 										: 'border-border bg-card text-foreground hover:border-primary/60',
@@ -396,8 +481,31 @@
 								{/if}
 							</button>
 						</div>
+						{#if showDropAfter}
+							<div data-slot="hotspot-drop-indicator" aria-hidden="true" class="pointer-events-none absolute -bottom-[4px] inset-x-1 z-10 flex items-center">
+								<span class="h-2 w-2 rounded-full bg-primary shadow-sm"></span>
+								<span class="h-0.5 flex-1 rounded-full bg-primary"></span>
+								<span class="h-2 w-2 rounded-full bg-primary shadow-sm"></span>
+							</div>
+						{/if}
 					</li>
 				{/each}
+				{#if listDraggingActive && listDraggedItem}
+					<li
+						aria-hidden="true"
+						data-slot="hotspot-drag-ghost"
+						class="hiai-popover-surface pointer-events-none absolute z-30 flex items-center justify-between gap-2 rounded-[var(--radius-control)] border-2 border-primary bg-card px-3 py-2 text-xs shadow-2xl opacity-95"
+						style="left: {listGhostPos.x}px; top: {listGhostPos.y}px; width: {listGhostPos.width}px; transform: rotate(1deg) scale(1.02);"
+					>
+						<span class="flex min-w-0 items-center gap-2">
+							<GripVertical class="h-3.5 w-3.5 shrink-0 text-primary" />
+							<span class="truncate font-semibold text-foreground">{listDraggedItem.label}</span>
+						</span>
+						{#if listDraggedItem.priceLabel}
+							<span class="shrink-0 font-mono text-[11px] font-semibold tabular-nums">{listDraggedItem.priceLabel}</span>
+						{/if}
+					</li>
+				{/if}
 			</ul>
 
 			{#if activeItem}

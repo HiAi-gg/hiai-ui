@@ -73,6 +73,161 @@ describe('HiAi-UI v1.8 verification', () => {
 		expect(onReorder.mock.calls[0][0].map((x: { id: string }) => x.id)).toEqual(['b', 'a']);
 	});
 
+	it('SortableList drags a row by its title text and suppresses trailing click selection', async () => {
+		const onReorder = vi.fn();
+		const onSelect = vi.fn();
+		const { container, getByText } = render(SortableList, {
+			items: [
+				{ id: 'a', label: 'Hero', type: 'hero' },
+				{ id: 'b', label: 'Board', type: 'board' },
+				{ id: 'c', label: 'Grid', type: 'grid' },
+			],
+			onReorder,
+			onSelect,
+		});
+
+		const makePtr = (type: string, x: number, y: number, pointerId = 1) => {
+			const e = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;
+			Object.defineProperties(e, {
+				pointerId: { value: pointerId },
+				pointerType: { value: 'mouse' },
+				isPrimary: { value: true },
+				button: { value: 0 },
+				clientX: { value: x },
+				clientY: { value: y },
+			});
+			return e;
+		};
+
+		const listEl = container.querySelector('[data-slot="studio-sortable-list"]') as HTMLElement;
+		vi.spyOn(listEl, 'getBoundingClientRect').mockReturnValue({
+			top: 0, left: 0, bottom: 140, right: 260, width: 260, height: 140, x: 0, y: 0, toJSON: () => ({}),
+		} as DOMRect);
+		const rows = Array.from(container.querySelectorAll<HTMLElement>('[data-sortable-row]'));
+		rows.forEach((row, idx) => {
+			vi.spyOn(row, 'getBoundingClientRect').mockReturnValue({
+				top: idx * 48, left: 0, bottom: idx * 48 + 40, right: 260, width: 260, height: 40, x: 0, y: idx * 48, toJSON: () => ({}),
+			} as DOMRect);
+		});
+
+		const heroTitle = getByText('Hero');
+		await fireEvent(heroTitle, makePtr('pointerdown', 80, 20, 1));
+		await fireEvent(window, makePtr('pointermove', 80, 130, 1));
+
+		// Drag ghost and drop indicator must appear while dragging from row title
+		expect(container.querySelector('[data-slot="sortable-drag-ghost"]')).not.toBeNull();
+		expect(container.querySelector('[data-slot="sortable-drop-indicator"]')).not.toBeNull();
+
+		await fireEvent(window, makePtr('pointerup', 80, 130, 1));
+		// Trailing click right after drag must not select the row
+		await fireEvent.click(heroTitle);
+
+		expect(onReorder).toHaveBeenCalledTimes(1);
+		expect(onReorder.mock.calls[0][0].map((x: { id: string }) => x.id)).toEqual(['b', 'c', 'a']);
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it('SortableList single click on row title selects without reordering', async () => {
+		const onReorder = vi.fn();
+		const onSelect = vi.fn();
+		const { getByText } = render(SortableList, {
+			items: [
+				{ id: 'a', label: 'Hero', type: 'hero' },
+				{ id: 'b', label: 'Grid', type: 'grid' },
+			],
+			onReorder,
+			onSelect,
+		});
+		const makePtr = (type: string, x: number, y: number, pointerId = 2) => {
+			const e = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;
+			Object.defineProperties(e, {
+				pointerId: { value: pointerId },
+				pointerType: { value: 'mouse' },
+				isPrimary: { value: true },
+				button: { value: 0 },
+				clientX: { value: x },
+				clientY: { value: y },
+			});
+			return e;
+		};
+		const gridTitle = getByText('Grid');
+		await fireEvent(gridTitle, makePtr('pointerdown', 60, 60, 2));
+		await fireEvent(window, makePtr('pointermove', 61, 61, 2));
+		await fireEvent(window, makePtr('pointerup', 61, 61, 2));
+		await fireEvent.click(gridTitle);
+
+		expect(onReorder).not.toHaveBeenCalled();
+		expect(onSelect).toHaveBeenCalledWith('b');
+	});
+
+	it('SortableList reorders with keyboard Space + ArrowDown + Space on handle', async () => {
+		const onReorder = vi.fn();
+		const { getByLabelText } = render(SortableList, {
+			items: [
+				{ id: 'a', label: 'Hero', type: 'hero' },
+				{ id: 'b', label: 'Grid', type: 'grid' },
+			],
+			onReorder,
+		});
+		const handle = getByLabelText('Reorder Hero');
+		await fireEvent.keyDown(handle, { key: ' ' });
+		expect(handle.getAttribute('aria-pressed')).toBe('true');
+		await fireEvent.keyDown(handle, { key: 'ArrowDown' });
+		expect(onReorder).toHaveBeenCalledTimes(1);
+		expect(onReorder.mock.calls[0][0].map((x: { id: string }) => x.id)).toEqual(['b', 'a']);
+		await fireEvent.keyDown(handle, { key: ' ' });
+		expect(handle.getAttribute('aria-pressed')).toBe('false');
+	});
+
+	it('HotspotImage editable mode drags synchronized list row by its text to reorder', async () => {
+		const onReorder = vi.fn();
+		const { container, getByText } = render(HotspotImage, {
+			src: 'https://example.com/photo.jpg',
+			alt: 'Demo table',
+			editable: true,
+			items: [
+				{ id: 'i1', label: 'Kettle', x: 0.2, y: 0.3 },
+				{ id: 'i2', label: 'Napkin', x: 0.5, y: 0.6 },
+				{ id: 'i3', label: 'Spoon', x: 0.7, y: 0.4 },
+			],
+			onReorder,
+		});
+
+		const listEl = container.querySelector('[data-slot="hotspot-list"]') as HTMLElement;
+		vi.spyOn(listEl, 'getBoundingClientRect').mockReturnValue({
+			top: 0, left: 0, bottom: 140, right: 260, width: 260, height: 140, x: 0, y: 0, toJSON: () => ({}),
+		} as DOMRect);
+		const rows = Array.from(container.querySelectorAll<HTMLElement>('[data-hotspot-list-row]'));
+		rows.forEach((row, idx) => {
+			vi.spyOn(row, 'getBoundingClientRect').mockReturnValue({
+				top: idx * 48, left: 0, bottom: idx * 48 + 40, right: 260, width: 260, height: 40, x: 0, y: idx * 48, toJSON: () => ({}),
+			} as DOMRect);
+		});
+
+		const makePtr = (type: string, x: number, y: number, pointerId = 3) => {
+			const e = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;
+			Object.defineProperties(e, {
+				pointerId: { value: pointerId },
+				pointerType: { value: 'mouse' },
+				isPrimary: { value: true },
+				button: { value: 0 },
+				clientX: { value: x },
+				clientY: { value: y },
+			});
+			return e;
+		};
+
+		const kettleLabel = getByText('Kettle');
+		await fireEvent(kettleLabel, makePtr('pointerdown', 80, 20, 3));
+		await fireEvent(window, makePtr('pointermove', 80, 130, 3));
+		expect(container.querySelector('[data-slot="hotspot-drag-ghost"]')).not.toBeNull();
+		expect(container.querySelector('[data-slot="hotspot-drop-indicator"]')).not.toBeNull();
+
+		await fireEvent(window, makePtr('pointerup', 80, 130, 3));
+		expect(onReorder).toHaveBeenCalledTimes(1);
+		expect(onReorder.mock.calls[0][0].map((x: { id: string }) => x.id)).toEqual(['i2', 'i3', 'i1']);
+	});
+
 	it('PrivacyDataPanel keeps delete disabled until email, phrase, and both checkboxes match', async () => {
 		const onDelete = vi.fn();
 		const { container, getByPlaceholderText, getAllByRole } = render(PrivacyDataPanel, {
