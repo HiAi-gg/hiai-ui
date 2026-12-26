@@ -1,0 +1,46 @@
+/* @hiai-gg/hiai-ui — Style: material (Expressive Material 3 Tonal Elevation) */
+[data-style="material"] {
+	--radius: 1.125rem;
+	--radius-control: 9999px;
+	--radius-card: 1.5rem;
+	--radius-panel: 2rem;
+	--border-width: 1px;
+	--surface-bg: color-mix(in oklch, var(--card) 92%, var(--primary));
+	--surface-elevated: color-mix(in oklch, var(--popover) 88%, var(--primary));
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: color-mix(in oklch, var(--primary) 12%, transparent);
+	--surface-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.08), 0 8px 20px -6px color-mix(in srgb, var(--primary) 14%, rgb(0 0 0 / 0.08));
+	--surface-shadow-lg: 0 12px 30px -6px rgb(0 0 0 / 0.16), 0 4px 10px 0 rgb(0 0 0 / 0.08);
+	--surface-highlight: inset 0 1px 0 rgb(255 255 255 / 0.25);
+	--dock-radius: 1.5rem;
+	--dock-margin: 0.5rem;
+	--scrollbar-size: 8px;
+	--scrollbar-radius: 9999px;
+	--scrollbar-thumb: color-mix(in srgb, var(--primary) 38%, var(--border));
+}
+
+.dark[data-style="material"],
+[data-mode="dark"][data-style="material"] {
+	--surface-bg: color-mix(in oklch, var(--card) 88%, var(--primary));
+	--surface-elevated: color-mix(in oklch, var(--popover) 84%, var(--primary));
+	--surface-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.42);
+	--surface-shadow-lg: 0 14px 34px -6px rgb(0 0 0 / 0.62);
+}
+
+[data-style="material"] [data-slot="button"] {
+	border-radius: 9999px;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-style="material"] [data-slot="button"]:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary) 45%, rgb(0 0 0 / 0.2));
+}
+
+[data-style="material"] [data-slot="card"] {
+	background-color: var(--surface-bg);
+	border-color: var(--surface-border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--surface-shadow), var(--surface-highlight);
+}

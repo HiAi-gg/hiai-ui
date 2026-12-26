@@ -1,0 +1,39 @@
+# Third-Party Notices & Attributions
+
+`@hiai-gg/hiai-ui` is licensed under the MIT License (`LICENSE`).
+The bundled optional emoji collections under `src/emoji/packs/` carry the following upstream licenses and attributions:
+
+## 1. Sensa Emoji
+- **Author:** Sensa Design
+- **Source:** https://github.com/sensadesign/sensaemoji
+- **License:** MIT
+
+## 2. EmojiTwo (fork of EmojiOne 2)
+- **Authors:** EmojiTwo & EmojiOne 2 Contributors
+- **Source:** https://emojitwo.github.io/ (https://github.com/EmojiTwo/emojitwo)
+- **License:** CC BY 4.0 (SVG artwork) / MIT (non-artwork metadata)
+
+## 3. Lark Stickers
+- **Author:** HiAi · Lark.Tours
+- **Source:** https://lark.tours
+- **License:** MIT
+
+## 4. Dotto Emoji
+- **Authors:** Henry Chandler and the Meritite Union
+- **Source:** https://github.com/meritite-union/dotto-emoji
+- **License:** CC BY 4.0 (graphics) / MIT (code)
+
+## 5. Fun Emoji Set (via DiceBear)
+- **Author:** Davis Uche (style) & Florian Körner / DiceBear (runtime)
+- **Source:** https://www.dicebear.com/styles/fun-emoji
+- **License:** CC BY 4.0 (artwork) / MIT (`@dicebear/core` & `@dicebear/fun-emoji`)
+
+## 6. Iconic Drills Pack
+- **Author:** Roman Kuzhel, Kyrgyzstan
+- **Source:** https://github.com/roblo3x/iconic-drills-pack
+- **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+## 7. Beedii Emoji Font
+- **Author:** Webkul Design
+- **Source:** https://github.com/webkul/beedii
+- **License:** CC0 1.0 Universal (Public Domain)
