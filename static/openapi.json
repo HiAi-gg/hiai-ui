@@ -37,7 +37,7 @@
       "get": {
         "operationId": "getDesignTokens",
         "summary": "Get W3C Design Tokens JSON",
-        "description": "Returns all 34 dual-mode palettes (68 WCAG AA schemes), 9 font presets, 8 surface styles, scrollbar presets, and z-index layers for Web and Native mobile apps.",
+        "description": "Returns all 38 dual-mode palettes (76 WCAG AA schemes), 13 font presets, 8 surface styles, scrollbar presets, and z-index layers for Web and Native mobile apps.",
         "responses": {
           "200": {
             "description": "W3C Design Tokens JSON",

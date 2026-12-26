@@ -11,6 +11,7 @@
 <script lang="ts">
 	import { Menu, X, ChevronUp } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { rovingTabindex } from '../lib/interactions/keyboard.js';
 
 	export interface MobileDockItem {
 		id: string;
@@ -215,6 +216,7 @@
 			{#if variant === 'scrollable'}
 				<div
 					bind:this={scrollEl}
+					use:rovingTabindex={{ orientation: 'horizontal' }}
 					class="hiai-no-scrollbar hiai-dock-fade flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth px-1"
 				>
 					{#each items as item (item.id)}
@@ -270,7 +272,7 @@
 					{/each}
 				</div>
 			{:else if variant === 'floating-icons'}
-				<div class="flex items-center gap-1">
+				<div class="flex items-center gap-1" use:rovingTabindex={{ orientation: 'horizontal' }}>
 					{#each items as item (item.id)}
 						{@const active = item.id === activeId}
 						{@const ItemIcon = item.icon}
@@ -334,7 +336,7 @@
 					{/each}
 				</div>
 			{:else}
-				<div class="flex flex-1 items-center justify-around gap-1">
+				<div class="flex flex-1 items-center justify-around gap-1" use:rovingTabindex={{ orientation: 'horizontal' }}>
 					{#each items as item (item.id)}
 						{@const active = item.id === activeId}
 						{@const ItemIcon = item.icon}
@@ -401,7 +403,7 @@
 					data-slot="mobile-dock-close"
 					class={cn(
 						'ml-1 inline-flex shrink-0 items-center justify-center border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-						variant === 'floating-icons' ? 'h-9 w-9 rounded-full' : 'min-h-[40px] min-w-[40px] rounded-[var(--radius-control)]',
+						variant === 'floating-icons' ? 'h-11 w-11 rounded-full' : 'min-h-[44px] min-w-[44px] rounded-[var(--radius-control)]',
 					)}
 				>
 					<X class="h-4 w-4" aria-hidden="true" />

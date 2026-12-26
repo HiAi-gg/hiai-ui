@@ -76,6 +76,16 @@
       "svelte": "./dist/commerce/index.js",
       "default": "./dist/commerce/index.js"
     },
+    "./carousel": {
+      "types": "./dist/carousel/index.d.ts",
+      "svelte": "./dist/carousel/index.js",
+      "default": "./dist/carousel/index.js"
+    },
+    "./interactions": {
+      "types": "./dist/lib/interactions/index.d.ts",
+      "svelte": "./dist/lib/interactions/index.js",
+      "default": "./dist/lib/interactions/index.js"
+    },
     "./content": {
       "types": "./dist/content/index.d.ts",
       "svelte": "./dist/content/index.js",

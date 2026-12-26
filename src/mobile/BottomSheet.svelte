@@ -7,6 +7,7 @@
 	import { X } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 	import { portal } from '../lib/portal.js';
+	import { focusTrap, swipe } from '../lib/interactions/index.js';
 
 	interface Props {
 		open?: boolean;
@@ -29,8 +30,12 @@
 	}: Props = $props();
 
 	let sheetEl = $state<HTMLDivElement | null>(null);
+	let dragY = $state(0);
+	let dragging = $state(false);
 
 	function close() {
+		dragY = 0;
+		dragging = false;
 		open = false;
 		onClose?.();
 	}
@@ -76,11 +81,31 @@
 		<div
 			bind:this={sheetEl}
 			tabindex="-1"
+			use:focusTrap={{ enabled: true, restoreFocus: true }}
+			use:swipe={{
+				axis: 'y',
+				respectScrollTop: true,
+				threshold: 80,
+				onMove: (_dx, dy) => {
+					if (dy > 0) {
+						dragging = true;
+						dragY = dy;
+					} else {
+						dragY = 0;
+					}
+				},
+				onEnd: () => {
+					dragging = false;
+					dragY = 0;
+				},
+				onSwipeDown: () => close(),
+			}}
 			class={cn(
 				'hiai-popover-surface relative z-10 flex max-h-[88dvh] w-full max-w-lg flex-col rounded-b-none rounded-t-[var(--radius-panel)] outline-none',
+				!dragging && 'transition-transform duration-200 ease-out',
 				className,
 			)}
-			style="padding-bottom: env(safe-area-inset-bottom);"
+			style="padding-bottom: env(safe-area-inset-bottom); transform: translateY({dragY}px);"
 		>
 			{#if showHandle}
 				<div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">

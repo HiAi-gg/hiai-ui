@@ -13,6 +13,11 @@ export {
 	getEditorExtensions,
 	editorExtensions,
 } from "./lib/editor/editorExtensions.js";
+export {
+	HiAiEmoji,
+	notifyEditorEmojiPackChange,
+	subscribeEditorEmojiPack,
+} from "./lib/editor/emojiExtension.js";
 export { markdownToJson, type EditorOutput } from "./lib/editor/markdown.js";
 
 // Extracted DocsMint production engine utilities

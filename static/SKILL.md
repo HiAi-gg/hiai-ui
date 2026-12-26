@@ -18,7 +18,7 @@ description: Build Svelte 5 + Tailwind CSS v4 apps with @hiai-gg/hiai-ui and @hi
 4. **4-Axis Theming + Scrollbar**: Wrap your root layout in `<ThemeProvider defaultMode="light" defaultStyle="hiai" defaultPalette="mint-canon" defaultFont="hiai" defaultScrollbar="default" loadGoogleFonts={true}>`. Never hardcode hex backgrounds on cards — use `--surface-bg`, `--surface-border`, `--surface-shadow`, and `.hiai-surface` / `.hiai-popover-surface`.
 5. **Available Surface Styles (8)**: `hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`.
 6. **Scrollbar Presets (5)**: `thin`, `default`, `bold`, `accent`, `hidden` via `data-scrollbar="..."`.
-7. **Lazy Subpaths**: Import TipTap editor only from `@hiai-gg/hiai-ui/editor`, and load emoji packs lazily via `loadEmojiPack(id)` from `@hiai-gg/hiai-ui/emoji`.
+7. **Lazy Subpaths**: Import TipTap editor only from `@hiai-gg/hiai-ui/editor` (automatically syncs inline emojis & picker with active `emojiSet`), and load emoji packs lazily via `loadEmojiPack(id)` from `@hiai-gg/hiai-ui/emoji`. Use `@hiai-gg/hiai-ui/carousel` for universal carousels & menus, `@hiai-gg/hiai-ui/commerce` for products/services cards & detail views, and `@hiai-gg/hiai-ui/interactions` for swipe & keyboard helpers.
 8. **RTL & Top 10 Languages**: Always set `<html lang={code} dir={getLanguageDir(code)}>` using `getLanguageDir` from `@hiai-gg/hiai-ui/flags` or `@hiai-gg/hiai-sdk`.
 9. **Overlays & Dismissal**: Every `BottomSheet`, `MobileDrawer`, `CookieConsentBanner`, `CompareTray`, `FeedbackWindow`, and `AiAssistantWindow` must portal above sticky headers and provide an explicit close (`×`) button + `Escape` dismissal.
 10. **Docs & Endpoints**:

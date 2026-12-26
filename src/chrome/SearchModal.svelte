@@ -6,6 +6,7 @@
 <script lang="ts">
 	import { Search, X, CornerDownLeft } from 'lucide-svelte';
 	import { portal } from '../lib/portal.js';
+	import { focusTrap } from '../lib/interactions/keyboard.js';
 	import { cn } from '../lib/utils.js';
 
 	export interface SearchModalItem {
@@ -83,15 +84,22 @@
 		if (!open || typeof window === 'undefined') return;
 		queueMicrotask(() => inputEl?.focus());
 		const onKey = (e: KeyboardEvent) => {
+			if (e.isComposing) return;
 			if (e.key === 'Escape') {
 				e.preventDefault();
 				close();
 			} else if (e.key === 'ArrowDown') {
 				e.preventDefault();
-				activeIdx = Math.min(filtered.length - 1, activeIdx + 1);
+				activeIdx = Math.min(Math.max(0, filtered.length - 1), activeIdx + 1);
 			} else if (e.key === 'ArrowUp') {
 				e.preventDefault();
 				activeIdx = Math.max(0, activeIdx - 1);
+			} else if (e.key === 'Home') {
+				e.preventDefault();
+				activeIdx = 0;
+			} else if (e.key === 'End') {
+				e.preventDefault();
+				activeIdx = Math.max(0, filtered.length - 1);
 			} else if (e.key === 'Enter' && filtered[activeIdx]) {
 				e.preventDefault();
 				pick(filtered[activeIdx]);
@@ -113,12 +121,19 @@
 		style="z-index: var(--z-modal, 90);"
 	>
 		<button type="button" class="fixed inset-0 cursor-default" aria-label="Close search" onclick={close}></button>
-		<div class={cn('hiai-popover-surface relative z-10 flex max-h-[70dvh] w-full max-w-xl flex-col overflow-hidden rounded-[var(--radius-panel)]', className)}>
+		<div
+			use:focusTrap={{ enabled: true, initialFocus: 'input[type="search"]', restoreFocus: true }}
+			class={cn('hiai-popover-surface relative z-10 flex max-h-[70dvh] w-full max-w-xl flex-col overflow-hidden rounded-[var(--radius-panel)]', className)}
+		>
 			<div class="flex items-center gap-2.5 border-b border-border px-4 py-3">
 				<Search class="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
 				<input
 					bind:this={inputEl}
 					type="search"
+					role="combobox"
+					aria-expanded="true"
+					aria-controls="hiai-search-listbox"
+					aria-activedescendant={filtered[activeIdx] ? `hiai-search-opt-${filtered[activeIdx].id}` : undefined}
 					bind:value={query}
 					{placeholder}
 					class="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
@@ -127,19 +142,22 @@
 					type="button"
 					onclick={close}
 					aria-label="Close search modal"
-					class="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+					class="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
 				>
 					<X class="h-4 w-4" aria-hidden="true" />
 				</button>
 			</div>
 
-			<div class="flex-1 overflow-y-auto overscroll-contain p-2">
+			<div id="hiai-search-listbox" role="listbox" aria-label="Search results" class="flex-1 overflow-y-auto overscroll-contain p-2">
 				{#if filtered.length === 0}
 					<div class="py-10 text-center text-xs text-muted-foreground">No results matching "{query}".</div>
 				{:else}
 					{#each filtered as item, idx (item.id)}
 						{#if item.href}
 							<a
+								id={`hiai-search-opt-${item.id}`}
+								role="option"
+								aria-selected={idx === activeIdx}
 								href={item.href}
 								onclick={() => pick(item)}
 								class={cn(
@@ -162,6 +180,9 @@
 							</a>
 						{:else}
 							<button
+								id={`hiai-search-opt-${item.id}`}
+								role="option"
+								aria-selected={idx === activeIdx}
 								type="button"
 								onclick={() => pick(item)}
 								class={cn(

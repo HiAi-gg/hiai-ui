@@ -9,6 +9,7 @@
 	import { onMount } from 'svelte';
 	import { Play, Pause, Square, Volume2, VolumeX, Maximize2, Repeat } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { isEditableTarget } from '../lib/interactions/keyboard.js';
 
 	const SPEEDS = [0.5, 1, 1.25, 1.5, 2] as const;
 	const SYNTH_DURATION_SEC = 30;
@@ -250,15 +251,53 @@
 			drawCanvasFrame();
 		}
 	}
+
+	function seekBy(deltaSec: number) {
+		const nextSec = Math.max(0, Math.min(durationSec, currentSec + deltaSec));
+		currentSec = nextSec;
+		canvasTime = nextSec;
+		progress = durationSec > 0 ? (nextSec / durationSec) * 100 : 0;
+		if (videoEl && Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+			videoEl.currentTime = Math.max(0, Math.min(videoEl.duration, videoEl.currentTime + deltaSec));
+		} else {
+			drawCanvasFrame();
+		}
+	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		if (e.isComposing || isEditableTarget(e.target)) return;
+		const t = e.target as HTMLElement | null;
+		const onButton = t && t !== rootEl && t.closest('button, a');
+		if (e.key === ' ' || e.key.toLowerCase() === 'k') {
+			if (e.key === ' ' && onButton) return;
+			e.preventDefault();
+			togglePlay();
+		} else if (e.key === 'ArrowRight') {
+			e.preventDefault();
+			seekBy(5);
+		} else if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			seekBy(-5);
+		} else if (e.key.toLowerCase() === 'm') {
+			e.preventDefault();
+			toggleMute();
+		}
+	}
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
 	bind:this={rootEl}
+	role="region"
+	aria-label={title}
+	tabindex="0"
+	onkeydown={handleKeyDown}
 	data-slot="video-showcase"
 	data-playing={playing ? 'true' : 'false'}
 	data-speed={playbackRate}
 	class={cn(
-		'group relative aspect-video w-full overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-black shadow-lg',
+		'group relative aspect-video w-full overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-black shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 		className,
 	)}
 >
@@ -314,7 +353,7 @@
 			onclick={togglePlay}
 			aria-label={playing ? 'Pause video' : 'Play video'}
 			data-slot="video-play-toggle"
-			class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+			class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-9 sm:w-9"
 		>
 			{#if playing}
 				<Pause class="h-4 w-4" aria-hidden="true" />

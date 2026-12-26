@@ -6,6 +6,9 @@
   import EditorToolbar from "./EditorToolbar.svelte";
   import { getEditorExtensions } from "$lib/../lib/editor/editorExtensions.js";
   import { markdownToJson, type EditorOutput } from "$lib/../lib/editor/markdown.js";
+  import { notifyEditorEmojiPackChange } from "$lib/../lib/editor/emojiExtension.js";
+  import { isBuiltInEmojiPack, loadEmojiPack } from "../../emoji/packs/loaders.js";
+  import { getThemeContext } from "../../theme/theme.svelte.js";
 
   let {
     content = "",
@@ -13,13 +16,30 @@
     placeholder = "Start writing...",
     onUpdate = (_output: EditorOutput) => {},
     editable = true,
+    emojiSet,
   }: {
     content?: string;
     contentJson?: object;
     placeholder?: string;
     onUpdate?: (output: EditorOutput) => void;
     editable?: boolean;
+    /** Active emoji pack id synced with the toolbar picker and inline emoji nodes. */
+    emojiSet?: string;
   } = $props();
+
+  const themeCtx = getThemeContext();
+  const activeEmojiSet = $derived(emojiSet ?? themeCtx?.emojiSet ?? "sensa");
+
+  $effect(() => {
+    const packId = activeEmojiSet;
+    if (typeof window !== "undefined" && packId !== "native" && isBuiltInEmojiPack(packId)) {
+      void loadEmojiPack(packId).finally(() => {
+        notifyEditorEmojiPackChange();
+      });
+    } else {
+      notifyEditorEmojiPackChange();
+    }
+  });
 
   let editorStore: ReturnType<typeof createEditor> | null = null;
   let editor = $state<Editor | null>(null);
@@ -63,7 +83,9 @@
     }
 
     editorStore = createEditor({
-      extensions: getEditorExtensions(),
+      extensions: getEditorExtensions({
+        getActivePack: () => activeEmojiSet,
+      }),
       content: resolveInitialContent(),
       editable,
       editorProps: {
@@ -165,7 +187,7 @@
 
 <div class="hiai-editor-wrapper" onclick={handleWrapperClick} role="presentation">
   {#if ready && editor}
-    <EditorToolbar {editor} />
+    <EditorToolbar {editor} emojiSet={activeEmojiSet} />
     <div class="editor-content">
       <EditorContent editor={editor as any} />
     </div>
@@ -432,6 +454,32 @@
     background-color: var(--highlight-default, #fde68a);
     border-radius: 2px;
     padding: 0 2px;
+  }
+
+  /* Synced inline emoji nodes */
+  .editor-content :global(.tiptap .hiai-editor-emoji) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35em;
+    height: 1.35em;
+    vertical-align: -0.25em;
+    margin: 0 0.08em;
+    user-select: all;
+  }
+
+  .editor-content :global(.tiptap .hiai-editor-emoji svg),
+  .editor-content :global(.tiptap .hiai-editor-emoji img) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .editor-content :global(.tiptap .hiai-editor-emoji-pixelated img),
+  .editor-content :global(.tiptap .hiai-editor-emoji-pixelated svg) {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
 
   /* Skeleton loading state */

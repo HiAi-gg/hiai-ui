@@ -27,10 +27,15 @@ import TextAlign from "@tiptap/extension-text-align";
 import { Markdown } from "@tiptap/markdown";
 import StarterKit from "@tiptap/starter-kit";
 import { common, createLowlight } from "lowlight";
+import { HiAiEmoji } from "./emojiExtension.js";
 
 const lowlight = createLowlight(common);
 
-export function getEditorExtensions() {
+export interface GetEditorExtensionsOptions {
+	getActivePack?: () => string;
+}
+
+export function getEditorExtensions(options?: GetEditorExtensionsOptions) {
 	return [
 		StarterKit.configure({
 			heading: { levels: [1, 2, 3] },
@@ -50,6 +55,9 @@ export function getEditorExtensions() {
 		Highlight.configure({ multicolor: true }),
 		CodeBlockLowlight.configure({ lowlight }),
 		TextAlign.configure({ types: ["heading", "paragraph"] }),
+		HiAiEmoji.configure({
+			getActivePack: options?.getActivePack ?? (() => "sensa"),
+		}),
 		// Tables: TableKit bundles Table + TableRow + TableHeader + TableCell.
 		// `resizable` lets users drag column widths; the toolbar inserts tables
 		// with a header row via `insertTable`.

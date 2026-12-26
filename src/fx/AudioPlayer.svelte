@@ -9,6 +9,7 @@
 	import { onDestroy } from 'svelte';
 	import { Play, Pause, Square, Volume2, VolumeX, Repeat, Music } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { isEditableTarget } from '../lib/interactions/keyboard.js';
 
 	const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
 	const BAR_HEIGHTS = [28, 52, 76, 40, 88, 62, 95, 48, 70, 35, 82, 58, 92, 44, 68, 32, 74, 54, 86, 42, 66, 38, 78, 50, 84, 60, 46, 72] as const;
@@ -217,15 +218,41 @@
 		muted = !muted;
 		if (audioEl) audioEl.muted = muted;
 	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		if (e.isComposing || isEditableTarget(e.target)) return;
+		const t = e.target as HTMLElement | null;
+		const onButton = t && t !== e.currentTarget && t.closest('button, a');
+		if (e.key === ' ' || e.key.toLowerCase() === 'k') {
+			if (e.key === ' ' && onButton) return;
+			e.preventDefault();
+			togglePlay();
+		} else if (e.key === 'ArrowRight') {
+			e.preventDefault();
+			seekTo(progress + 10);
+		} else if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			seekTo(progress - 10);
+		} else if (e.key.toLowerCase() === 'm') {
+			e.preventDefault();
+			toggleMute();
+		}
+	}
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
+	role="region"
+	aria-label="{title} audio player"
+	tabindex="0"
+	onkeydown={handleKeyDown}
 	data-slot="audio-player"
 	data-playing={playing ? 'true' : 'false'}
 	data-speed={playbackRate}
 	data-variant={variant}
 	class={cn(
-		'hiai-surface flex flex-col gap-3.5 p-4 sm:p-5',
+		'hiai-surface flex flex-col gap-3.5 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5',
 		variant === 'compact' && 'p-3 gap-2.5',
 		className,
 	)}
@@ -307,7 +334,7 @@
 				onclick={togglePlay}
 				aria-label={playing ? 'Pause audio' : 'Play audio'}
 				data-slot="audio-play-toggle"
-				class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 			>
 				{#if playing}
 					<Pause class="h-4 w-4" aria-hidden="true" />

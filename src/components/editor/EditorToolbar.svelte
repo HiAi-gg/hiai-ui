@@ -30,12 +30,21 @@
 		Undo,
 	} from "lucide-svelte";
 	import LinkDialog from "./LinkDialog.svelte";
+	import Emoji from "../../emoji/Emoji.svelte";
+	import { BUILTIN_EMOJI_PACK_META } from "../../emoji/packs/meta.js";
+	import { isBuiltInEmojiPack, loadEmojiPack, type EmojiPackMeta } from "../../emoji/packs/loaders.js";
+	import { getThemeContext } from "../../theme/theme.svelte.js";
+	import { rovingTabindex } from "../../lib/interactions/keyboard.js";
 
 	let {
 		editor = null,
+		emojiSet,
 	}: {
 		editor?: Editor | null;
+		emojiSet?: string;
 	} = $props();
+
+	const themeCtx = getThemeContext();
 
 	// Preset highlight colors.
 	const HIGHLIGHT_COLORS = [
@@ -49,13 +58,85 @@
 		{ name: "Gray", value: "#e5e7eb" },
 	] as const;
 
-	// Curated list of emojis.
-	const EMOJIS = [
-		"😀", "😂", "😍", "🤔", "😎",
-		"😢", "😡", "🥳", "👍", "👏",
-		"🙏", "🔥", "⭐", "✅", "❌",
-		"❤️", "🎉", "💡", "📌", "🚀"
+	// Native Unicode fallback list when user selects the `native` emoji set.
+	const NATIVE_EMOJIS = [
+		{ id: "😀", label: "Grinning face", char: "😀" },
+		{ id: "😂", label: "Tears of joy", char: "😂" },
+		{ id: "😍", label: "Heart eyes", char: "😍" },
+		{ id: "🤔", label: "Thinking", char: "🤔" },
+		{ id: "😎", label: "Cool", char: "😎" },
+		{ id: "😢", label: "Crying", char: "😢" },
+		{ id: "😡", label: "Angry", char: "😡" },
+		{ id: "🥳", label: "Party", char: "🥳" },
+		{ id: "👍", label: "Thumbs up", char: "👍" },
+		{ id: "👏", label: "Clapping", char: "👏" },
+		{ id: "🙏", label: "Thank you", char: "🙏" },
+		{ id: "🔥", label: "Fire", char: "🔥" },
+		{ id: "⭐", label: "Star", char: "⭐" },
+		{ id: "✅", label: "Check", char: "✅" },
+		{ id: "❌", label: "Cross", char: "❌" },
+		{ id: "❤️", label: "Heart", char: "❤️" },
+		{ id: "🎉", label: "Celebration", char: "🎉" },
+		{ id: "💡", label: "Lightbulb", char: "💡" },
+		{ id: "📌", label: "Pin", char: "📌" },
+		{ id: "🚀", label: "Rocket", char: "🚀" },
 	] as const;
+
+	const externalEmojiSet = $derived(emojiSet ?? themeCtx?.emojiSet ?? "sensa");
+	let localPackOverride = $state<string | null>(null);
+	let lastExternalPack = "";
+	$effect(() => {
+		const ext = externalEmojiSet;
+		if (ext !== lastExternalPack) {
+			lastExternalPack = ext;
+			localPackOverride = null;
+		}
+	});
+	const activePackId = $derived(localPackOverride ?? externalEmojiSet);
+	let emojiSearch = $state("");
+	let emojiPackData = $state<Record<string, EmojiPackMeta>>({});
+	let emojiPackLoading = $state(false);
+
+	const activePackMeta = $derived(
+		BUILTIN_EMOJI_PACK_META.find((p) => p.id === activePackId),
+	);
+
+	const activePackLabel = $derived(activePackMeta?.label ?? "System Unicode");
+
+	async function ensurePackLoaded(id: string) {
+		if (id === "native" || !isBuiltInEmojiPack(id) || emojiPackData[id]) return;
+		emojiPackLoading = true;
+		try {
+			const meta = await loadEmojiPack(id);
+			if (meta) {
+				emojiPackData = { ...emojiPackData, [id]: meta };
+			}
+		} finally {
+			emojiPackLoading = false;
+		}
+	}
+
+	$effect(() => {
+		if (emojiPickerOpen) {
+			void ensurePackLoaded(activePackId);
+		}
+	});
+
+	const visibleEmojis = $derived.by(() => {
+		const q = emojiSearch.trim().toLowerCase();
+		const source =
+			activePackId === "native"
+				? NATIVE_EMOJIS
+				: (emojiPackData[activePackId]?.catalog ?? []).map((item) => ({
+						id: item.id,
+						label: item.label,
+						char: item.emoji ?? "",
+					}));
+		if (!q) return source;
+		return source.filter(
+			(item) => item.id.toLowerCase().includes(q) || item.label.toLowerCase().includes(q),
+		);
+	});
 
 	type TextAlignValue = "left" | "center" | "right" | "justify";
 
@@ -165,10 +246,34 @@
 		emojiPickerOpen = !emojiPickerOpen;
 	}
 
-	function insertEmoji(emoji: string) {
+	function insertEmoji(item: { id: string; label: string; char: string }) {
 		if (!editor) return;
-		editor.chain().focus().insertContent(emoji).run();
+		if (activePackId === "native") {
+			editor.chain().focus().insertContent(item.char || item.id).run();
+		} else if (editor.schema.nodes.hiaiEmoji) {
+			editor
+				.chain()
+				.focus()
+				.insertContent({
+					type: "hiaiEmoji",
+					attrs: {
+						name: item.id,
+						pack: localPackOverride ? activePackId : null,
+						char: item.char || "",
+						label: item.label || item.id,
+					},
+				})
+				.run();
+		} else {
+			editor.chain().focus().insertContent(item.char || item.id).run();
+		}
 		emojiPickerOpen = false;
+	}
+
+	function switchToolbarEmojiPack(id: string) {
+		localPackOverride = id;
+		emojiSearch = "";
+		void ensurePackLoaded(id);
 	}
 
 	const TABLE_GRID_MAX = 8;
@@ -345,7 +450,7 @@
 </script>
 
 {#if editor}
-	<div class="toolbar" role="toolbar" aria-label="Text formatting">
+	<div class="toolbar" role="toolbar" aria-label="Text formatting" use:rovingTabindex={{ orientation: 'horizontal' }}>
 		<!-- Undo / Redo -->
 		<button
 			class="toolbar-btn"
@@ -768,36 +873,101 @@
 			onchange={handleImageSelected}
 		/>
 
-		<!-- Emojis Picker -->
+		<!-- Emojis Picker (synced to active HiAi-UI emoji pack) -->
 		<div class="emoji-picker" bind:this={emojiPickerRoot}>
 			<button
 				class="toolbar-btn"
 				disabled={isDisabled()}
 				onclick={toggleEmojiPicker}
-				title="Insert Emoji"
-				aria-label="Insert Emoji"
+				title={`Insert Emoji (${activePackLabel})`}
+				aria-label={`Insert Emoji (${activePackLabel})`}
 				aria-haspopup="true"
 				aria-expanded={emojiPickerOpen}
+				data-slot="editor-emoji-trigger"
+				data-emoji-pack={activePackId}
 				type="button"
 			>
-				<Smile size={16} />
+				{#if activePackMeta?.previewThumb}
+					<img src={activePackMeta.previewThumb} alt="" class="h-4 w-4 object-contain" aria-hidden="true" />
+				{:else}
+					<Smile size={16} />
+				{/if}
 			</button>
 
 			{#if emojiPickerOpen}
-				<div class="emoji-popover" role="menu" aria-label="Insert Emoji">
-					<div class="emoji-grid">
-						{#each EMOJIS as emoji (emoji)}
+				<div class="emoji-popover" role="dialog" aria-label={`Insert ${activePackLabel} emoji`} data-slot="editor-emoji-popover">
+					<div class="emoji-popover-header">
+						<div class="emoji-pack-title">
+							{#if activePackMeta?.previewThumb}
+								<img src={activePackMeta.previewThumb} alt="" class="h-4 w-4 object-contain" aria-hidden="true" />
+							{:else}
+								<Smile size={14} />
+							{/if}
+							<span>{activePackLabel}</span>
+							<span class="emoji-pack-count">{visibleEmojis.length}</span>
+						</div>
+					</div>
+
+					<div class="emoji-pack-switcher" role="group" aria-label="Emoji collection">
+						{#each BUILTIN_EMOJI_PACK_META as pack (pack.id)}
 							<button
 								type="button"
-								class="emoji-button"
-								role="menuitem"
-								onclick={() => insertEmoji(emoji)}
-								aria-label={emoji}
+								class="emoji-pack-pill"
+								class:active={activePackId === pack.id}
+								onclick={() => switchToolbarEmojiPack(pack.id)}
+								title={pack.label}
+								aria-pressed={activePackId === pack.id}
 							>
-								{emoji}
+								{#if pack.previewThumb}
+									<img src={pack.previewThumb} alt="" class="h-3.5 w-3.5 object-contain" aria-hidden="true" />
+								{/if}
+								<span>{pack.id === 'iconic-drills' ? 'Drills' : pack.id === 'fun-emoji' ? 'Fun' : pack.id === 'emojitwo' ? '3D' : pack.label.split(' ')[0]}</span>
 							</button>
 						{/each}
+						<button
+							type="button"
+							class="emoji-pack-pill"
+							class:active={activePackId === 'native'}
+							onclick={() => switchToolbarEmojiPack('native')}
+							title="System Unicode"
+							aria-pressed={activePackId === 'native'}
+						>
+							<span>Unicode</span>
+						</button>
 					</div>
+
+					<input
+						type="search"
+						bind:value={emojiSearch}
+						placeholder={`Search ${activePackLabel}...`}
+						aria-label={`Search ${activePackLabel}`}
+						class="emoji-search-input"
+					/>
+
+					{#if emojiPackLoading && visibleEmojis.length === 0}
+						<div class="emoji-empty">Loading {activePackLabel}...</div>
+					{:else if visibleEmojis.length === 0}
+						<div class="emoji-empty">No emojis match "{emojiSearch}".</div>
+					{:else}
+						<div class="emoji-grid" role="menu">
+							{#each visibleEmojis as item (item.id)}
+								<button
+									type="button"
+									class="emoji-button"
+									role="menuitem"
+									onclick={() => insertEmoji(item)}
+									title={item.label}
+									aria-label={item.label}
+								>
+									{#if activePackId === 'native'}
+										<span>{item.char || item.id}</span>
+									{:else}
+										<Emoji name={item.id} set={activePackId} size={24} />
+									{/if}
+								</button>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			{/if}
 		</div>
@@ -1055,21 +1225,100 @@
 	.emoji-popover {
 		position: absolute;
 		top: calc(100% + 6px);
-		left: 0;
+		right: 0;
 		z-index: 50;
-		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 10px;
 		background: var(--popover);
 		color: var(--popover-foreground);
 		border: 1px solid var(--border);
-		border-radius: 8px;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-		min-width: 220px;
+		border-radius: 10px;
+		box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+		width: min(312px, calc(100vw - 2rem));
+	}
+
+	.emoji-popover-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+	}
+
+	.emoji-pack-title {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--foreground);
+	}
+
+	.emoji-pack-count {
+		border-radius: 9999px;
+		background: var(--muted);
+		padding: 1px 6px;
+		font-size: 0.68rem;
+		font-weight: 600;
+		color: var(--muted-foreground);
+	}
+
+	.emoji-pack-switcher {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.emoji-pack-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 3px 7px;
+		border-radius: 9999px;
+		border: 1px solid var(--border);
+		background: var(--card);
+		color: var(--muted-foreground);
+		font-size: 0.68rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.emoji-pack-pill.active {
+		border-color: var(--primary);
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+
+	.emoji-search-input {
+		width: 100%;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		background: var(--background);
+		color: var(--foreground);
+		padding: 5px 8px;
+		font-size: 0.75rem;
+		outline: none;
+	}
+
+	.emoji-search-input:focus {
+		border-color: var(--primary);
 	}
 
 	.emoji-grid {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(6, 1fr);
 		gap: 4px;
+		max-height: 220px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	.emoji-empty {
+		padding: 18px 8px;
+		text-align: center;
+		font-size: 0.75rem;
+		color: var(--muted-foreground);
 	}
 
 	.emoji-button {

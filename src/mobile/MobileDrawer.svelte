@@ -12,6 +12,7 @@
 	import { X } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 	import { portal } from '../lib/portal.js';
+	import { focusTrap, swipe } from '../lib/interactions/index.js';
 	import { getThemeContext } from '../theme/theme.svelte.js';
 
 	export type MobileDrawerVariant = 'auto' | 'compact' | 'floating' | 'editorial' | 'fullscreen';
@@ -40,6 +41,8 @@
 
 	const themeCtx = getThemeContext();
 	let panelEl = $state<HTMLElement | null>(null);
+	let dragX = $state(0);
+	let dragging = $state(false);
 
 	const resolvedVariant = $derived.by<Exclude<MobileDrawerVariant, 'auto'>>(() => {
 		if (variant !== 'auto') return variant;
@@ -50,6 +53,8 @@
 	});
 
 	function close() {
+		dragX = 0;
+		dragging = false;
 		open = false;
 		onClose?.();
 	}
@@ -113,12 +118,40 @@
 		<div class="fixed inset-0 bg-black/55 backdrop-blur-[3px]" aria-hidden="true"></div>
 		<aside
 			bind:this={panelEl}
+			use:focusTrap={{ enabled: true, restoreFocus: true }}
+			use:swipe={{
+				axis: 'x',
+				threshold: 72,
+				disabled: resolvedVariant === 'fullscreen',
+				onMove: (dx) => {
+					if (side === 'left' && dx < 0) {
+						dragging = true;
+						dragX = dx;
+					} else if (side === 'right' && dx > 0) {
+						dragging = true;
+						dragX = dx;
+					} else {
+						dragX = 0;
+					}
+				},
+				onEnd: () => {
+					dragging = false;
+					dragX = 0;
+				},
+				onSwipeLeft: () => {
+					if (side === 'left') close();
+				},
+				onSwipeRight: () => {
+					if (side === 'right') close();
+				},
+			}}
 			class={cn(
 				'hiai-popover-surface relative z-10 flex flex-col',
+				!dragging && 'transition-transform duration-200 ease-out',
 				panelClasses,
 				className,
 			)}
-			style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);"
+			style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); transform: translateX({dragX}px);"
 		>
 			<div
 				class={cn(

@@ -22,7 +22,10 @@ Drop this file into your repository root for **Claude Code**, or upload it to **
 - Wrap root layout in `<ThemeProvider defaultMode="light" defaultStyle="hiai" defaultPalette="mint-canon" defaultFont="hiai" defaultScrollbar="default" loadGoogleFonts={true}>`.
 - Bottom mobile navigation: `MobileBottomDock` supports `variant="scrollable"`, `variant="bar"`, and `variant="floating-icons"` (plus `dismissible={true}`).
 - Every modal, sheet, drawer, tray, and cookie banner must include an explicit close (`×`) button and `Escape` dismissal.
-- Keep TipTap editor in lazy subpath `@hiai-gg/hiai-ui/editor`.
+- Keep TipTap editor in lazy subpath `@hiai-gg/hiai-ui/editor` (emoji picker & inline `HiAiEmoji` nodes sync automatically with active `emojiSet`).
+- Carousels & carousel menus: import from `@hiai-gg/hiai-ui/carousel`.
+- Touch swipe & keyboard helpers: import from `@hiai-gg/hiai-ui/interactions`.
+- Expanded products & services (`ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`): import from `@hiai-gg/hiai-ui/commerce`.
 - Keep emoji packs lazy via `loadEmojiPack(id)` from `@hiai-gg/hiai-ui/emoji`.
 
 ## Claude Desktop / Claude Code MCP Config (`.mcp.json`)
