@@ -155,7 +155,7 @@
 
 			<div
 				class={cn(
-					'flex-1 overflow-y-auto',
+					'flex-1 overflow-y-auto overscroll-contain',
 					resolvedVariant === 'fullscreen'
 						? 'mx-auto w-full max-w-4xl px-6 py-6 hiai-drawer-fullscreen-body'
 						: resolvedVariant === 'editorial'

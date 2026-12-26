@@ -115,7 +115,7 @@
 				</div>
 			{/if}
 
-			<div class="flex-1 overflow-y-auto px-4 py-3">
+			<div class="flex-1 overflow-y-auto overscroll-contain px-4 py-3">
 				{@render children?.()}
 			</div>
 

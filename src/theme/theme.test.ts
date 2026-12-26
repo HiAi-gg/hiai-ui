@@ -6,6 +6,7 @@ import { ALL_PALETTES } from './palettes.js';
 import { contrastRatio } from './contrast.js';
 import { buildThemeInitScript, parseThemeCookie } from './init-script.js';
 import { buildGoogleFontsUrl, FONT_PRESETS } from '../lib/fonts.js';
+import { createThemeState } from './theme.svelte.js';
 
 describe('4-axis theme palettes (WCAG AA contrast)', () => {
 	for (const palette of ALL_PALETTES) {
@@ -70,5 +71,34 @@ describe('EN + PT + RU + top 10 world language font presets', () => {
 		expect(buildGoogleFontsUrl('hiai', { locale: 'zh' })).toContain('Noto+Sans+SC');
 		expect(buildGoogleFontsUrl('hiai', { locale: 'hi' })).toContain('Noto+Sans+Devanagari');
 		expect(buildGoogleFontsUrl('hiai', { locale: 'bn' })).toContain('Noto+Sans+Bengali');
+	});
+});
+
+describe('ThemeController applies all 4 axes + density + scrollbar + emojiSet', () => {
+	it('sets matching data-* attributes on target element', () => {
+		const el = document.createElement('html');
+		const ctrl = createThemeState({ applyToDocument: false, writeCookie: false });
+		ctrl.setMode('dark');
+		ctrl.setStyle('editorial');
+		ctrl.setDensity('pop');
+		ctrl.setPalette('travel-postcard');
+		ctrl.setFont('travel');
+		ctrl.setScrollbar('accent');
+		ctrl.setEmojiSet('lark');
+		ctrl.applyToElement(el);
+
+		expect(el.classList.contains('dark')).toBe(true);
+		expect(el.getAttribute('data-mode')).toBe('dark');
+		expect(el.getAttribute('data-style')).toBe('editorial');
+		expect(el.getAttribute('data-style-density')).toBe('pop');
+		expect(el.getAttribute('data-palette')).toBe('travel-postcard');
+		expect(el.getAttribute('data-font')).toBe('travel');
+		expect(el.getAttribute('data-scrollbar')).toBe('accent');
+		expect(el.getAttribute('data-emoji-set')).toBe('lark');
+
+		ctrl.setScrollbar('default');
+		ctrl.applyToElement(el);
+		expect(el.getAttribute('data-scrollbar')).toBeNull();
+		ctrl.dispose();
 	});
 });

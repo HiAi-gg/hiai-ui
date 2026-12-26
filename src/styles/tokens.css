@@ -69,7 +69,15 @@
 	--radius-panel: calc(var(--radius) + 6px);
 	--radius-pill: 9999px;
 
-	/* Scrollbar customization tokens (overridden by [data-scrollbar] and [data-style]) */
+	/* Native mobile & touch ergonomics (Capacitor / Tauri Mobile / WebView) */
+	button,
+	a,
+	[role="button"] {
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	/* Scrollbar customization tokens (overridden by :root[data-scrollbar] and [data-style]) */
 	--scrollbar-size: 8px;
 	--scrollbar-radius: 9999px;
 	--scrollbar-track: transparent;
@@ -395,11 +403,10 @@ textarea {
 	line-height: 1.2;
 }
 
-/* Theme-adaptive customizable scrollbar (controlled via [data-scrollbar] & [data-style]) */
-* {
-	scrollbar-width: thin;
-	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}
+/* Theme-adaptive customizable scrollbar (controlled via [data-scrollbar] & [data-style]).
+ * NOTE: In Chromium 121+, setting `scrollbar-width`/`scrollbar-color` disables `::-webkit-scrollbar`!
+ * Standard properties are therefore scoped strictly to Firefox via `@supports not selector(::-webkit-scrollbar)`.
+ */
 ::-webkit-scrollbar {
 	width: var(--scrollbar-size);
 	height: var(--scrollbar-size);
@@ -416,30 +423,60 @@ textarea {
 ::-webkit-scrollbar-thumb:hover {
 	background-color: var(--scrollbar-thumb-hover);
 }
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
 
-[data-scrollbar="thin"] {
-	--scrollbar-size: 5px;
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+	}
+	:root[data-scrollbar="thin"] {
+		scrollbar-width: thin;
+	}
+	:root[data-scrollbar="bold"] {
+		scrollbar-width: auto;
+	}
+	:root[data-scrollbar="accent"] {
+		scrollbar-color: var(--primary) var(--scrollbar-track);
+	}
+	:root[data-scrollbar="hidden"],
+	:root[data-scrollbar="hidden"] * {
+		scrollbar-width: none;
+	}
+}
+
+/* Higher-specificity :root[data-scrollbar] overrides so user choice always beats [data-style] defaults */
+:root[data-scrollbar="thin"] {
+	--scrollbar-size: 4px;
 	--scrollbar-border: 0px solid transparent;
 	--scrollbar-radius: 9999px;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 32%, transparent);
+	--scrollbar-track: transparent;
 }
-[data-scrollbar="bold"] {
+:root[data-scrollbar="bold"] {
+	--scrollbar-size: 14px;
+	--scrollbar-border: 2px solid var(--background);
+	--scrollbar-radius: 6px;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 58%, transparent);
+	--scrollbar-track: color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+:root[data-scrollbar="accent"] {
 	--scrollbar-size: 12px;
 	--scrollbar-border: 2px solid transparent;
-	--scrollbar-radius: 6px;
-	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 38%, transparent);
-}
-[data-scrollbar="accent"] {
-	--scrollbar-size: 10px;
-	--scrollbar-border: 2px solid transparent;
 	--scrollbar-radius: 9999px;
-	--scrollbar-thumb: color-mix(in srgb, var(--primary) 75%, transparent);
-	--scrollbar-thumb-hover: var(--primary);
-	--scrollbar-track: color-mix(in srgb, var(--primary) 8%, transparent);
+	--scrollbar-thumb: var(--primary);
+	--scrollbar-thumb-hover: var(--primary-hover, var(--primary));
+	--scrollbar-track: color-mix(in srgb, var(--primary) 16%, transparent);
 }
-[data-scrollbar="hidden"] {
+:root[data-scrollbar="hidden"] {
 	--scrollbar-size: 0px;
 	scrollbar-width: none;
 }
-[data-scrollbar="hidden"]::-webkit-scrollbar {
+:root[data-scrollbar="hidden"]::-webkit-scrollbar,
+:root[data-scrollbar="hidden"] ::-webkit-scrollbar {
 	display: none;
+	width: 0;
+	height: 0;
 }

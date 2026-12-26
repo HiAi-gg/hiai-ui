@@ -51,6 +51,29 @@ describe('MobileBottomDock (HiAi-Sound pattern)', () => {
 		});
 		expect(container.querySelector('[data-variant="bar"]')).not.toBeNull();
 	});
+
+	it('renders compact floating-icons pill and supports dismissible close + restore', async () => {
+		const { container } = render(MobileBottomDock, {
+			props: {
+				items,
+				activeId: 'home',
+				variant: 'floating-icons',
+				dismissible: true,
+				mobileOnly: false,
+				publishOffset: false,
+			},
+		});
+		expect(container.querySelector('[data-variant="floating-icons"]')).not.toBeNull();
+		const closeBtn = container.querySelector('[data-slot="mobile-dock-close"]') as HTMLButtonElement;
+		expect(closeBtn).not.toBeNull();
+
+		await fireEvent.click(closeBtn);
+		const restore = container.querySelector('[data-slot="mobile-bottom-dock-restore"] button') as HTMLButtonElement;
+		expect(restore).not.toBeNull();
+
+		await fireEvent.click(restore);
+		expect(container.querySelector('[data-variant="floating-icons"]')).not.toBeNull();
+	});
 });
 
 describe('FloatingContacts dismissal & placement contract', () => {

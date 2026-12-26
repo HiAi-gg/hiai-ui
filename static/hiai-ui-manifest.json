@@ -6,6 +6,10 @@
   "docs": {
     "llmsTxt": "https://hiai.gg/ui/llms.txt",
     "skillMd": "https://hiai.gg/ui/SKILL.md",
+    "geminiMd": "https://hiai.gg/ui/GEMINI.md",
+    "claudeMd": "https://hiai.gg/ui/CLAUDE.md",
+    "openApi": "https://hiai.gg/ui/openapi.json",
+    "designTokens": "https://hiai.gg/ui/design-tokens.json",
     "manifest": "https://hiai.gg/ui/hiai-ui-manifest.json",
     "legalDemo": "https://hiai.gg/ui/legal"
   },
@@ -25,6 +29,7 @@
   },
   "styles": ["hiai", "glass", "material", "minimal", "brutal", "editorial", "cyber", "pop"],
   "scrollbarPresets": ["thin", "default", "bold", "accent", "hidden"],
+  "mobileDockVariants": ["scrollable", "bar", "floating-icons"],
   "languages": ["en", "pt", "ru", "es", "fr", "zh", "hi", "ar", "bn", "id"],
   "paletteCount": 34,
   "schemeCount": 68,
@@ -32,6 +37,11 @@
   "flagShapes": ["round", "square", "rect"],
   "flagFinishes": ["flat", "glass"],
   "drawerVariants": ["auto", "compact", "floating", "editorial", "fullscreen"],
+  "nativeMobileReadiness": {
+    "capacitorOrTauriMobile": "ready (full UI + SDK)",
+    "reactNativeOrExpo": "partial (SDK contracts/Zod + W3C design-tokens.json; UI is Svelte/DOM)",
+    "swiftUiKotlinFlutter": "tokens-only (W3C design-tokens.json)"
+  },
   "subpaths": [
     "@hiai-gg/hiai-ui",
     "@hiai-gg/hiai-ui/theme",

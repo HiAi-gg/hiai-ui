@@ -251,6 +251,16 @@
 				</div>
 			</div>
 
+			<div class="mb-2 rounded-[var(--radius-control)] border border-border bg-muted/40 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+				Scrollable preview — try Thin, Auto, Bold, Neon or Hide above.
+			</div>
+			<div class="h-14 overflow-y-auto rounded-[var(--radius-control)] border border-border bg-card p-2 text-[11px] leading-relaxed text-muted-foreground" data-slot="scrollbar-preview">
+				<div>• <code>--scrollbar-size</code> controls width/height in WebKit &amp; Chromium.</div>
+				<div>• <code>--scrollbar-thumb</code> adapts to your active palette &amp; mode.</div>
+				<div>• <code>--scrollbar-radius</code> matches rounded vs brutal surfaces.</div>
+				<div>• <code>--scrollbar-track</code> highlights the rail in Neon Accent mode.</div>
+				<div>• <code>Hide</code> suppresses scrollbars cleanly while keeping scroll working.</div>
+			</div>
 			<!-- Emoji Pack -->
 			<div>
 				<div class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">

@@ -1,10 +1,11 @@
 <!--
   @hiai-gg/hiai-ui — MobileBottomDock
-  Inspired by the HiAi-Sound scrollable pill dock pattern:
-    - variant="scrollable" (default): horizontal scroll without scrollbar, edge fade hints,
-      auto-centering active item, 44px touch targets, optional pinned Menu trigger.
-    - variant="bar": classic 3–5 tab icon + label bar.
-  Publishes its rendered height to CSS variable `--bottom-nav-offset` via ResizeObserver.
+  Supports 3 mobile navigation patterns:
+    - variant="scrollable" (default, HiAi-Sound pattern): horizontal scroll without scrollbar,
+      edge fade hints, auto-centering active item, 44px touch targets, optional Menu trigger.
+    - variant="bar": classic full-width 3–5 tab icon + label bar.
+    - variant="floating-icons": compact centered floating pill for 3–5 icon items.
+  Publishes its rendered height to `--bottom-nav-offset` via ResizeObserver.
   Default `mobileOnly="lg"` shows on Mobile & Tablet (<1024px) and hides on Desktop (>=1024px).
 -->
 <script lang="ts">
@@ -24,7 +25,7 @@
 	interface Props {
 		items: ReadonlyArray<MobileDockItem>;
 		activeId?: string;
-		variant?: 'scrollable' | 'bar';
+		variant?: 'scrollable' | 'bar' | 'floating-icons';
 		showMenuTrigger?: boolean;
 		menuLabel?: string;
 		onMenuTrigger?: () => void;
@@ -170,170 +171,244 @@
 		</button>
 	</div>
 {:else}
-<nav
-	bind:this={dockEl}
-	aria-label={ariaLabel}
-	data-slot="mobile-bottom-dock"
-	data-variant={variant}
-	class={cn(
-		'fixed inset-x-0 bottom-0 transition-transform duration-200 ease-out',
-		hideClass,
-		hidden && 'translate-y-full pointer-events-none',
-		className,
-	)}
-	style="z-index: var(--z-bottom-dock, 45); padding: 0 var(--dock-margin, 0px) calc(var(--dock-margin, 0px) + env(safe-area-inset-bottom));"
->
-	<div
-		class="hiai-dock-shell flex items-center border-t border-[var(--surface-border)] bg-[var(--surface-bg)] px-2 py-2"
-		style="
-			border-radius: var(--dock-radius, 0px);
-			border-width: var(--border-width, 1px);
-			backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-			-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-			box-shadow: var(--surface-shadow), var(--surface-highlight);
-		"
+	<nav
+		bind:this={dockEl}
+		aria-label={ariaLabel}
+		data-slot="mobile-bottom-dock"
+		data-variant={variant}
+		class={cn(
+			'fixed inset-x-0 bottom-0 transition-transform duration-200 ease-out',
+			variant === 'floating-icons' && 'pointer-events-none',
+			hideClass,
+			hidden && 'translate-y-full pointer-events-none',
+			className,
+		)}
+		style="z-index: var(--z-bottom-dock, 45); padding: 0 max(var(--dock-margin, 0px), env(safe-area-inset-left)) calc(max(var(--dock-margin, 0px), 0.35rem) + env(safe-area-inset-bottom)) max(var(--dock-margin, 0px), env(safe-area-inset-right));"
 	>
-		{#if showMenuTrigger}
-			<button
-				type="button"
-				onclick={() => onMenuTrigger?.()}
-				aria-label={menuLabel}
-				data-slot="mobile-dock-menu"
-				class="mr-1.5 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-			>
-				<Menu class="h-5 w-5" aria-hidden="true" />
-			</button>
-		{/if}
+		<div
+			class={cn(
+				'hiai-dock-shell flex items-center border-[var(--surface-border)] bg-[var(--surface-bg)]',
+				variant === 'floating-icons'
+					? 'pointer-events-auto mx-auto w-fit max-w-[calc(100vw-1.5rem)] gap-1 rounded-full border px-2 py-1.5 shadow-xl'
+					: 'border-t px-2 py-2',
+			)}
+			style="
+				border-radius: {variant === 'floating-icons' ? '9999px' : 'var(--dock-radius, 0px)'};
+				border-width: var(--border-width, 1px);
+				backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+				-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+				box-shadow: var(--surface-shadow), var(--surface-highlight);
+			"
+		>
+			{#if showMenuTrigger && variant !== 'floating-icons'}
+				<button
+					type="button"
+					onclick={() => onMenuTrigger?.()}
+					aria-label={menuLabel}
+					data-slot="mobile-dock-menu"
+					class="mr-1.5 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				>
+					<Menu class="h-5 w-5" aria-hidden="true" />
+				</button>
+			{/if}
 
-		{#if variant === 'scrollable'}
-			<div
-				bind:this={scrollEl}
-				class="hiai-no-scrollbar hiai-dock-fade flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth px-1"
-			>
-				{#each items as item (item.id)}
-					{@const active = item.id === activeId}
-					{@const ItemIcon = item.icon}
-					{#if item.href}
-						<a
-							href={item.href}
-							use:registerTab={item.id}
-							onclick={() => handleItemClick(item)}
-							aria-current={active ? 'page' : undefined}
-							class={cn(
-								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-								active
-									? 'border-transparent bg-primary text-primary-foreground'
-									: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
-							)}
-						>
-							{#if ItemIcon}
-								<ItemIcon size={16} aria-hidden="true" />
-							{/if}
-							<span>{item.label}</span>
-							{#if item.badge !== undefined && item.badge !== ''}
-								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
-									{item.badge}
-								</span>
-							{/if}
-						</a>
-					{:else}
-						<button
-							type="button"
-							use:registerTab={item.id}
-							onclick={() => handleItemClick(item)}
-							aria-current={active ? 'page' : undefined}
-							class={cn(
-								'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-								active
-									? 'border-transparent bg-primary text-primary-foreground'
-									: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
-							)}
-						>
-							{#if ItemIcon}
-								<ItemIcon size={16} aria-hidden="true" />
-							{/if}
-							<span>{item.label}</span>
-							{#if item.badge !== undefined && item.badge !== ''}
-								<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
-									{item.badge}
-								</span>
-							{/if}
-						</button>
-					{/if}
-				{/each}
-			</div>
-		{:else}
-			<div class="flex flex-1 items-center justify-around gap-1">
-				{#each items as item (item.id)}
-					{@const active = item.id === activeId}
-					{@const ItemIcon = item.icon}
-					{#if item.href}
-						<a
-							href={item.href}
-							onclick={() => handleItemClick(item)}
-							aria-current={active ? 'page' : undefined}
-							class={cn(
-								'relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-								active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
-							)}
-						>
-							<span class={cn(
-								'relative inline-flex items-center justify-center rounded-full px-3 py-1 transition-colors',
-								active && 'bg-accent text-accent-foreground',
-							)}>
+			{#if variant === 'scrollable'}
+				<div
+					bind:this={scrollEl}
+					class="hiai-no-scrollbar hiai-dock-fade flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth px-1"
+				>
+					{#each items as item (item.id)}
+						{@const active = item.id === activeId}
+						{@const ItemIcon = item.icon}
+						{#if item.href}
+							<a
+								href={item.href}
+								use:registerTab={item.id}
+								onclick={() => handleItemClick(item)}
+								aria-current={active ? 'page' : undefined}
+								class={cn(
+									'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active
+										? 'border-transparent bg-primary text-primary-foreground'
+										: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
+								)}
+							>
 								{#if ItemIcon}
-									<ItemIcon size={18} aria-hidden="true" />
+									<ItemIcon size={16} aria-hidden="true" />
 								{/if}
+								<span>{item.label}</span>
 								{#if item.badge !== undefined && item.badge !== ''}
-									<span class="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+									<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
 										{item.badge}
 									</span>
 								{/if}
-							</span>
-							<span class="max-w-full truncate">{item.label}</span>
-						</a>
-					{:else}
-						<button
-							type="button"
-							onclick={() => handleItemClick(item)}
-							aria-current={active ? 'page' : undefined}
-							class={cn(
-								'relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-								active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
-							)}
-						>
-							<span class={cn(
-								'relative inline-flex items-center justify-center rounded-full px-3 py-1 transition-colors',
-								active && 'bg-accent text-accent-foreground',
-							)}>
+							</a>
+						{:else}
+							<button
+								type="button"
+								use:registerTab={item.id}
+								onclick={() => handleItemClick(item)}
+								aria-current={active ? 'page' : undefined}
+								class={cn(
+									'relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active
+										? 'border-transparent bg-primary text-primary-foreground'
+										: 'border-[var(--surface-border)] bg-card text-foreground hover:bg-accent',
+								)}
+							>
 								{#if ItemIcon}
-									<ItemIcon size={18} aria-hidden="true" />
+									<ItemIcon size={16} aria-hidden="true" />
 								{/if}
+								<span>{item.label}</span>
 								{#if item.badge !== undefined && item.badge !== ''}
-									<span class="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+									<span class="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-background/25 px-1.5 text-[11px] font-semibold">
 										{item.badge}
 									</span>
 								{/if}
-							</span>
-							<span class="max-w-full truncate">{item.label}</span>
-						</button>
-					{/if}
-				{/each}
-			</div>
-		{/if}
-		{#if dismissible}
-			<button
-				type="button"
-				onclick={() => (dismissed = true)}
-				aria-label={dismissLabel}
-				data-slot="mobile-dock-close"
-				class="ml-1.5 inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-			>
-				<X class="h-4 w-4" aria-hidden="true" />
-			</button>
-		{/if}
-	</div>
-</nav>
+							</button>
+						{/if}
+					{/each}
+				</div>
+			{:else if variant === 'floating-icons'}
+				<div class="flex items-center gap-1">
+					{#each items as item (item.id)}
+						{@const active = item.id === activeId}
+						{@const ItemIcon = item.icon}
+						{#if item.href}
+							<a
+								href={item.href}
+								onclick={() => handleItemClick(item)}
+								aria-label={item.label}
+								aria-current={active ? 'page' : undefined}
+								title={item.label}
+								class={cn(
+									'relative inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active
+										? 'bg-primary px-3.5 text-primary-foreground shadow-sm'
+										: 'w-11 px-0 text-muted-foreground hover:bg-accent hover:text-foreground',
+								)}
+							>
+								{#if ItemIcon}
+									<ItemIcon size={18} aria-hidden="true" />
+								{:else}
+									<span class="text-[11px]">{item.label.slice(0, 2)}</span>
+								{/if}
+								{#if active}
+									<span class="hidden whitespace-nowrap sm:inline">{item.label}</span>
+								{/if}
+								{#if item.badge !== undefined && item.badge !== ''}
+									<span class="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold text-destructive-foreground">
+										{item.badge}
+									</span>
+								{/if}
+							</a>
+						{:else}
+							<button
+								type="button"
+								onclick={() => handleItemClick(item)}
+								aria-label={item.label}
+								aria-current={active ? 'page' : undefined}
+								title={item.label}
+								class={cn(
+									'relative inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active
+										? 'bg-primary px-3.5 text-primary-foreground shadow-sm'
+										: 'w-11 px-0 text-muted-foreground hover:bg-accent hover:text-foreground',
+								)}
+							>
+								{#if ItemIcon}
+									<ItemIcon size={18} aria-hidden="true" />
+								{:else}
+									<span class="text-[11px]">{item.label.slice(0, 2)}</span>
+								{/if}
+								{#if active}
+									<span class="hidden whitespace-nowrap sm:inline">{item.label}</span>
+								{/if}
+								{#if item.badge !== undefined && item.badge !== ''}
+									<span class="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold text-destructive-foreground">
+										{item.badge}
+									</span>
+								{/if}
+							</button>
+						{/if}
+					{/each}
+				</div>
+			{:else}
+				<div class="flex flex-1 items-center justify-around gap-1">
+					{#each items as item (item.id)}
+						{@const active = item.id === activeId}
+						{@const ItemIcon = item.icon}
+						{#if item.href}
+							<a
+								href={item.href}
+								onclick={() => handleItemClick(item)}
+								aria-current={active ? 'page' : undefined}
+								class={cn(
+									'relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+								)}
+							>
+								<span class={cn(
+									'relative inline-flex items-center justify-center rounded-full px-3 py-1 transition-colors',
+									active && 'bg-accent text-accent-foreground',
+								)}>
+									{#if ItemIcon}
+										<ItemIcon size={18} aria-hidden="true" />
+									{/if}
+									{#if item.badge !== undefined && item.badge !== ''}
+										<span class="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+											{item.badge}
+										</span>
+									{/if}
+								</span>
+								<span class="max-w-full truncate">{item.label}</span>
+							</a>
+						{:else}
+							<button
+								type="button"
+								onclick={() => handleItemClick(item)}
+								aria-current={active ? 'page' : undefined}
+								class={cn(
+									'relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+									active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+								)}
+							>
+								<span class={cn(
+									'relative inline-flex items-center justify-center rounded-full px-3 py-1 transition-colors',
+									active && 'bg-accent text-accent-foreground',
+								)}>
+									{#if ItemIcon}
+										<ItemIcon size={18} aria-hidden="true" />
+									{/if}
+									{#if item.badge !== undefined && item.badge !== ''}
+										<span class="absolute -right-1 -top-1 inline-flex min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+											{item.badge}
+										</span>
+									{/if}
+								</span>
+								<span class="max-w-full truncate">{item.label}</span>
+							</button>
+						{/if}
+					{/each}
+				</div>
+			{/if}
+
+			{#if dismissible}
+				<button
+					type="button"
+					onclick={() => (dismissed = true)}
+					aria-label={dismissLabel}
+					data-slot="mobile-dock-close"
+					class={cn(
+						'ml-1 inline-flex shrink-0 items-center justify-center border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+						variant === 'floating-icons' ? 'h-9 w-9 rounded-full' : 'min-h-[40px] min-w-[40px] rounded-[var(--radius-control)]',
+					)}
+				>
+					<X class="h-4 w-4" aria-hidden="true" />
+				</button>
+			{/if}
+		</div>
+	</nav>
 {/if}
 
 <style>

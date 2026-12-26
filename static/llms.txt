@@ -7,8 +7,17 @@
 - UI Repository: https://github.com/HiAi-gg/hiai-ui
 - SDK Repository: https://github.com/HiAi-gg/hiai-sdk
 - Machine Manifest: https://hiai.gg/ui/hiai-ui-manifest.json
+- W3C Design Tokens (Native iOS/Android/Flutter/RN): https://hiai.gg/ui/design-tokens.json
+- OpenAPI 3.1 (ChatGPT Actions / Gemini Tools): https://hiai.gg/ui/openapi.json
 - Agent Skill File: https://hiai.gg/ui/SKILL.md
+- Gemini Rules: https://hiai.gg/ui/GEMINI.md
+- Claude Rules: https://hiai.gg/ui/CLAUDE.md
 - Rich-Text Editor Upstream: https://docsmint.com
+
+## Native Mobile Readiness
+- **Capacitor / Tauri Mobile / WebView**: Ready today (`@hiai-gg/hiai-ui` + `@hiai-gg/hiai-sdk/client`, safe-area insets, `touch-action: manipulation`, `overscroll-behavior: contain`).
+- **React Native / Expo**: Contracts & types ready (`@hiai-gg/hiai-sdk/contracts`) + `design-tokens.json`; Svelte UI components require WebView.
+- **SwiftUI / Kotlin Compose / Flutter**: Tokens ready via W3C `design-tokens.json` (Style Dictionary / Tokens Studio).
 
 ## Packages
 

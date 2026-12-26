@@ -134,11 +134,12 @@
 	let sheetOpen = $state(false);
 	let compareOpen = $state(false);
 	let previewDockOnDesktop = $state(false);
+	let dockVariant = $state<'scrollable' | 'bar' | 'floating-icons'>('scrollable');
 	let dockDismissed = $state(false);
 	let floatingLayout = $state<'split' | 'right' | 'left'>('split');
 	let flagShape = $state<FlagShape>('round');
 	let flagFinish = $state<FlagFinish>('flat');
-	let integrationTab = $state<'chatgpt' | 'mcp' | 'skill'>('mcp');
+	let integrationTab = $state<'gemini' | 'claude' | 'chatgpt' | 'mcp' | 'native'>('gemini');
 	let locale = $state<WorldLocaleCode>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
@@ -992,6 +993,73 @@ const labels = resolveEditorLabels('ru');
 		},
 	];
 
+	const compactDockItems = $derived<MobileDockItem[]>([
+		{ id: 'overview', label: t.navOverview, href: '#overview', icon: Home },
+		{ id: 'editorial', label: t.navEditorial, href: '#editorial', icon: Newspaper },
+		{ id: 'motion', label: 'FX', href: '#motion-media', icon: Film },
+		{ id: 'emoji', label: t.navEmoji, href: '#emoji-showcase', icon: Sparkles },
+		{ id: 'integrate', label: 'API', href: '#integration', icon: Cpu },
+	]);
+
+	const activeDockItems = $derived(dockVariant === 'scrollable' ? dockItems : compactDockItems);
+
+	// Keep ThemeCustomizer Emoji Pack selection synced with the Playground gallery
+	$effect(() => {
+		const desired = theme?.emojiSet;
+		if (desired && desired !== 'native' && desired !== activeEmojiPack && BUILTIN_EMOJI_PACK_META.some((p) => p.id === desired)) {
+			void selectEmojiPack(desired);
+		}
+	});
+
+	const AI_SNIPPETS: Readonly<Record<'gemini' | 'claude' | 'chatgpt' | 'mcp' | 'native', string>> = {
+		gemini: `// Google Gemini API (@google/genai) + MCP + GEMINI.md
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const rules = await fetch('https://hiai.gg/ui/GEMINI.md').then((r) => r.text());
+
+const res = await ai.interactions.create({
+  model: 'gemini-2.5-flash',
+  input: 'Create a HiAi-UI Liquid Glass card with Acid Cyber palette.',
+  system_instruction: rules,
+  tools: [{ type: 'mcp_server', name: 'hiai_ui_docs', url: 'https://your-mcp-host/mcp' }],
+});
+
+// Gemini CLI / Antigravity: save rules into project root
+// curl -sSL https://hiai.gg/ui/GEMINI.md -o GEMINI.md`,
+		claude: `# Claude Code / Claude Desktop / Claude Projects
+curl -sSL https://hiai.gg/ui/CLAUDE.md -o CLAUDE.md
+
+// .mcp.json (or claude_desktop_config.json)
+{
+  "mcpServers": {
+    "hiai-ui-docs": {
+      "type": "http",
+      "url": "https://your-mcp-host.example.com/mcp"
+    }
+  }
+}`,
+		chatgpt: `# ChatGPT Custom GPT / Actions Setup
+1. Actions -> Import from URL: https://hiai.gg/ui/openapi.json
+2. Knowledge -> Upload: https://hiai.gg/ui/SKILL.md and https://hiai.gg/ui/design-tokens.json
+3. System prompt rule:
+   "Use @hiai-gg/hiai-ui 4-axis tokens, HiAi/HiAi-UI spelling, and lazy /editor subpath."`,
+		mcp: `// Universal MCP Server resources (Claude, Gemini, Antigravity, Cursor)
+const manifest = await fetch('https://hiai.gg/ui/hiai-ui-manifest.json').then(r => r.json());
+const tokens   = await fetch('https://hiai.gg/ui/design-tokens.json').then(r => r.json());
+const skill    = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
+// Expose as MCP resources: ui://hiai/manifest, ui://hiai/tokens, ui://hiai/skill`,
+		native: `// Native Mobile App Readiness Matrix
+// 1. Capacitor / Tauri Mobile (WebView):
+//    READY NOW -> bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
+//    Includes safe-area insets, touch-action: manipulation, overscroll-contain.
+// 2. React Native / Expo:
+//    CONTRACTS + TOKENS -> @hiai-gg/hiai-sdk/contracts (pure Zod, zero DOM)
+//    + https://hiai.gg/ui/design-tokens.json (Svelte UI stays Web/WebView).
+// 3. SwiftUI / Kotlin Compose / Flutter:
+//    TOKENS READY -> import https://hiai.gg/ui/design-tokens.json via Style Dictionary.`,
+	};
+
 	const SUBPATH_API = [
 		{ path: '@hiai-gg/hiai-ui/theme', desc: 'ThemeProvider, ThemeCustomizer, 32 palettes, scrollbars, init script' },
 		{ path: '@hiai-gg/hiai-ui/styles/all-styles.css', desc: '8 styles: hiai, glass, material, minimal, brutal, editorial, cyber, pop' },
@@ -1173,6 +1241,25 @@ const labels = resolveEditorLabels('ru');
 						aria-pressed={previewDockOnDesktop}
 						onclick={() => (previewDockOnDesktop = !previewDockOnDesktop)}
 					>{previewDockOnDesktop ? t.hideDock : t.previewDock}</Button>
+					<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card p-1 text-xs" role="group" aria-label="Bottom dock variant">
+						<span class="px-1.5 font-medium text-muted-foreground">Dock:</span>
+						{#each [
+							{ id: 'scrollable', label: 'Scroll' },
+							{ id: 'bar', label: 'Bar (5)' },
+							{ id: 'floating-icons', label: 'Icons (5)' },
+						] as dv (dv.id)}
+							<button
+								type="button"
+								aria-pressed={dockVariant === dv.id}
+								onclick={() => {
+									dockVariant = dv.id as 'scrollable' | 'bar' | 'floating-icons';
+									dockDismissed = false;
+									previewDockOnDesktop = true;
+								}}
+								class="rounded-[var(--radius-control)] px-2 py-1 font-medium transition-colors {dockVariant === dv.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>{dv.label}</button>
+						{/each}
+					</div>
 					<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card p-1 text-xs" role="group" aria-label="Floating contacts placement">
 						<span class="px-2 font-medium text-muted-foreground">{t.floatingLabel}</span>
 						{#each [
@@ -2160,16 +2247,48 @@ const labels = resolveEditorLabels('ru');
 								SKILL.md
 							</a>
 							<a
+								href="{base}/GEMINI.md"
+								download="GEMINI.md"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Download class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								GEMINI.md
+							</a>
+							<a
+								href="{base}/CLAUDE.md"
+								download="CLAUDE.md"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Download class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								CLAUDE.md
+							</a>
+							<a
+								href="{base}/openapi.json"
+								target="_blank"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Code class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								openapi.json
+							</a>
+							<a
+								href="{base}/design-tokens.json"
+								target="_blank"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Code class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								design-tokens.json
+							</a>
+							<a
 								href="{base}/hiai-ui-manifest.json"
 								target="_blank"
 								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
 							>
 								<Code class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-								hiai-ui-manifest.json
+								manifest.json
 							</a>
 						</div>
 						<p class="text-[11px] text-muted-foreground">
-							Drop <code>llms.txt</code> or <code>SKILL.md</code> into ChatGPT Custom GPT knowledge, Antigravity, Cursor, or Claude Code rules.
+							Ready for <strong>Gemini</strong>, <strong>Claude</strong>, <strong>ChatGPT Actions</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> &amp; <strong>Native Mobile</strong> (SwiftUI / Kotlin / Flutter / RN).
 						</p>
 					</div>
 				</div>
@@ -2205,42 +2324,40 @@ const labels = resolveEditorLabels('ru');
 					</table>
 				</div>
 
-				<!-- AI / MCP / ChatGPT Setup Tabs -->
+				<!-- AI / MCP / Native Mobile Integration Tabs -->
 				<div class="space-y-3 rounded-[var(--radius-control)] border border-border bg-muted/30 p-4">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<div class="text-xs font-bold text-foreground">Connect AI Agents & Plugins</div>
-						<div class="inline-flex gap-1 rounded-[var(--radius-control)] border border-border bg-card p-1 text-xs" role="tablist">
-							{#each [
-								{ id: 'mcp', label: 'MCP Server' },
-								{ id: 'chatgpt', label: 'ChatGPT Plugin / GPT' },
-								{ id: 'skill', label: 'Agent SKILL.md' },
-							] as tab (tab.id)}
-								<button
-									type="button"
-									role="tab"
-									aria-selected={integrationTab === tab.id}
-									onclick={() => (integrationTab = tab.id as 'chatgpt' | 'mcp' | 'skill')}
-									class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {integrationTab === tab.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
-								>{tab.label}</button>
-							{/each}
+						<div class="text-xs font-bold text-foreground">Connect Gemini, Claude, ChatGPT, MCP &amp; Native Apps</div>
+						<div class="flex flex-wrap items-center gap-2">
+							<div class="inline-flex flex-wrap gap-1 rounded-[var(--radius-control)] border border-border bg-card p-1 text-xs" role="tablist">
+								{#each [
+									{ id: 'gemini', label: 'Gemini' },
+									{ id: 'claude', label: 'Claude' },
+									{ id: 'chatgpt', label: 'ChatGPT' },
+									{ id: 'mcp', label: 'MCP Server' },
+									{ id: 'native', label: 'Native Mobile' },
+								] as tab (tab.id)}
+									<button
+										type="button"
+										role="tab"
+										aria-selected={integrationTab === tab.id}
+										onclick={() => (integrationTab = tab.id as 'gemini' | 'claude' | 'chatgpt' | 'mcp' | 'native')}
+										class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {integrationTab === tab.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+									>{tab.label}</button>
+								{/each}
+							</div>
+							<button
+								type="button"
+								onclick={() => copyText(AI_SNIPPETS[integrationTab], `Copied ${integrationTab.toUpperCase()} snippet`)}
+								class="inline-flex h-8 items-center gap-1 rounded-[var(--radius-control)] border border-border bg-card px-2.5 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Copy class="h-3.5 w-3.5" aria-hidden="true" />
+								Copy
+							</button>
 						</div>
 					</div>
 
-					{#if integrationTab === 'mcp'}
-						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`// Fetch live HiAi-UI catalog in any MCP tool or resource handler
-const manifest = await fetch('https://hiai.gg/ui/hiai-ui-manifest.json').then(r => r.json());
-const rules = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
-// Expose as MCP resources: ui://hiai/manifest and ui://hiai/skill`}</pre>
-					{:else if integrationTab === 'chatgpt'}
-						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`# ChatGPT Custom GPT / Plugin Instructions
-1. Upload https://hiai.gg/ui/SKILL.md to Knowledge.
-2. Point Actions / Reader to https://hiai.gg/ui/hiai-ui-manifest.json.
-3. Require "HiAi" / "HiAi-UI" spelling, 4-axis tokens, and DocsMint editor subpath.`}</pre>
-					{:else}
-						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`# Download into your project's agent skills folder
-mkdir -p .agents/skills/hiai-ui
-curl -sSL https://hiai.gg/ui/SKILL.md -o .agents/skills/hiai-ui/SKILL.md`}</pre>
-					{/if}
+					<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{AI_SNIPPETS[integrationTab]}</pre>
 				</div>
 			</div>
 		</section>
@@ -2316,11 +2433,11 @@ curl -sSL https://hiai.gg/ui/SKILL.md -o .agents/skills/hiai-ui/SKILL.md`}</pre>
 />
 
 <MobileBottomDock
-	items={dockItems}
+	items={activeDockItems}
 	activeId={activeSection}
-	variant="scrollable"
+	variant={dockVariant}
 	mobileOnly={previewDockOnDesktop ? false : 'lg'}
-	showMenuTrigger={true}
+	showMenuTrigger={dockVariant !== 'floating-icons'}
 	dismissible={true}
 	bind:dismissed={dockDismissed}
 	onMenuTrigger={() => (drawerOpen = true)}

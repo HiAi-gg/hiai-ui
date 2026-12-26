@@ -47,7 +47,7 @@
 }
 
 [data-font="travel"] {
-	--font-heading: "Bricolage Grotesque", "Onest", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Barlow Condensed", "Bricolage Grotesque", "Onest", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-body: "Plus Jakarta Sans", "Manrope", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
