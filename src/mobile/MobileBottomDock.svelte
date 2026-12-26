@@ -8,7 +8,7 @@
   Default `mobileOnly="lg"` shows on Mobile & Tablet (<1024px) and hides on Desktop (>=1024px).
 -->
 <script lang="ts">
-	import { Menu } from 'lucide-svelte';
+	import { Menu, X, ChevronUp } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 
 	export interface MobileDockItem {
@@ -32,6 +32,11 @@
 		hideOnScroll?: boolean;
 		/** Responsive visibility: 'lg' (<1024px), 'md' (<768px), 'sm' (<640px), true (alias 'md'), false (always visible) */
 		mobileOnly?: boolean | 'sm' | 'md' | 'lg';
+		/** Allow user to collapse/hide the dock with an explicit close button */
+		dismissible?: boolean;
+		dismissed?: boolean;
+		dismissLabel?: string;
+		restoreLabel?: string;
 		publishOffset?: boolean;
 		ariaLabel?: string;
 		class?: string;
@@ -47,6 +52,10 @@
 		onSelect,
 		hideOnScroll = false,
 		mobileOnly = 'lg',
+		dismissible = false,
+		dismissed = $bindable(false),
+		dismissLabel = 'Hide bottom menu',
+		restoreLabel = 'Menu',
 		publishOffset = true,
 		ariaLabel = 'Bottom navigation',
 		class: className = '',
@@ -91,10 +100,14 @@
 	});
 
 	$effect(() => {
-		if (!publishOffset || typeof document === 'undefined' || !dockEl) return;
+		if (!publishOffset || typeof document === 'undefined') return;
 		const root = document.documentElement;
+		if (!dockEl || dismissed || hidden) {
+			root.style.setProperty('--bottom-nav-offset', '0px');
+			return;
+		}
 		const update = () => {
-			if (!dockEl || hidden) {
+			if (!dockEl || dismissed || hidden) {
 				root.style.setProperty('--bottom-nav-offset', '0px');
 				return;
 			}
@@ -140,6 +153,23 @@
 	}
 </script>
 
+{#if dismissed}
+	<div
+		class={cn('fixed inset-x-0 bottom-2 flex justify-center pointer-events-none', hideClass)}
+		style="z-index: var(--z-bottom-dock, 45); padding-bottom: env(safe-area-inset-bottom);"
+		data-slot="mobile-bottom-dock-restore"
+	>
+		<button
+			type="button"
+			onclick={() => (dismissed = false)}
+			aria-label="Show bottom menu"
+			class="hiai-popover-surface pointer-events-auto inline-flex min-h-[34px] items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+		>
+			<ChevronUp class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+			<span>{restoreLabel}</span>
+		</button>
+	</div>
+{:else}
 <nav
 	bind:this={dockEl}
 	aria-label={ariaLabel}
@@ -291,8 +321,20 @@
 				{/each}
 			</div>
 		{/if}
+		{#if dismissible}
+			<button
+				type="button"
+				onclick={() => (dismissed = true)}
+				aria-label={dismissLabel}
+				data-slot="mobile-dock-close"
+				class="ml-1.5 inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-elevated)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				<X class="h-4 w-4" aria-hidden="true" />
+			</button>
+		{/if}
 	</div>
 </nav>
+{/if}
 
 <style>
 	.hiai-dock-fade {

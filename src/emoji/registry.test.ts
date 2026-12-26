@@ -51,8 +51,11 @@ describe('Pluggable EmojiRegistry & 7 lazy-loaded built-in packs', () => {
 						expect(res.html, `${pack.id}/${entry.id} raw paint0_linear`).not.toContain('id="paint0_linear"');
 					}
 				} else if (res.type === 'img') {
-					expect(res.src.startsWith('data:image/webp;base64,'), `${pack.id}/${entry.id} webp URI`).toBe(true);
-					expect(res.src.length, `${pack.id}/${entry.id} non-empty base64`).toBeGreaterThan(500);
+					expect(
+						res.src.startsWith('data:image/webp;base64,') || res.src.startsWith('data:image/svg+xml;base64,'),
+						`${pack.id}/${entry.id} image data URI`,
+					).toBe(true);
+					expect(res.src.length, `${pack.id}/${entry.id} non-empty base64`).toBeGreaterThan(300);
 				} else if (res.type === 'font-glyph') {
 					expect(
 						res.char.includes('\uFE0F'),

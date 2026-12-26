@@ -1,0 +1,52 @@
+{
+  "name": "HiAi-UI",
+  "version": "1.0.0-alpha.1",
+  "license": "MIT",
+  "homepage": "https://hiai.gg/ui",
+  "docs": {
+    "llmsTxt": "https://hiai.gg/ui/llms.txt",
+    "skillMd": "https://hiai.gg/ui/SKILL.md",
+    "manifest": "https://hiai.gg/ui/hiai-ui-manifest.json",
+    "legalDemo": "https://hiai.gg/ui/legal"
+  },
+  "packages": {
+    "ui": {
+      "name": "@hiai-gg/hiai-ui",
+      "version": "1.0.0-alpha.1",
+      "repository": "https://github.com/HiAi-gg/hiai-ui",
+      "install": "bun add @hiai-gg/hiai-ui"
+    },
+    "sdk": {
+      "name": "@hiai-gg/hiai-sdk",
+      "version": "1.0.0",
+      "repository": "https://github.com/HiAi-gg/hiai-sdk",
+      "install": "bun add @hiai-gg/hiai-sdk"
+    }
+  },
+  "styles": ["hiai", "glass", "material", "minimal", "brutal", "editorial", "cyber", "pop"],
+  "scrollbarPresets": ["thin", "default", "bold", "accent", "hidden"],
+  "languages": ["en", "pt", "ru", "es", "fr", "zh", "hi", "ar", "bn", "id"],
+  "paletteCount": 32,
+  "schemeCount": 64,
+  "emojiPacks": ["sensa", "emojitwo", "lark", "dotto", "fun-emoji", "iconic-drills", "beedii"],
+  "flagShapes": ["round", "square", "rect"],
+  "flagFinishes": ["flat", "glass"],
+  "drawerVariants": ["auto", "compact", "floating", "editorial", "fullscreen"],
+  "subpaths": [
+    "@hiai-gg/hiai-ui",
+    "@hiai-gg/hiai-ui/theme",
+    "@hiai-gg/hiai-ui/styles/tokens.css",
+    "@hiai-gg/hiai-ui/styles/all-styles.css",
+    "@hiai-gg/hiai-ui/styles/palettes/core.css",
+    "@hiai-gg/hiai-ui/styles/palettes/extended.css",
+    "@hiai-gg/hiai-ui/editor",
+    "@hiai-gg/hiai-ui/emoji",
+    "@hiai-gg/hiai-ui/flags",
+    "@hiai-gg/hiai-ui/mobile",
+    "@hiai-gg/hiai-ui/floating",
+    "@hiai-gg/hiai-ui/chrome",
+    "@hiai-gg/hiai-ui/motion",
+    "@hiai-gg/hiai-ui/fx",
+    "@hiai-gg/hiai-ui/vite"
+  ]
+}

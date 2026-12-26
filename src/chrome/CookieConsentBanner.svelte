@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { Cookie, SlidersHorizontal, X } from 'lucide-svelte';
+	import { Cookie, ShieldCheck, SlidersHorizontal, X } from 'lucide-svelte';
 	import { Switch } from '../components/ui/switch/index.js';
 	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
@@ -61,7 +61,20 @@
 	let marketing = $state(DEFAULT_COOKIE_PREFS.marketing);
 
 	let visible = $derived(open !== undefined ? open : autoVisible);
+	let activeCategoryCount = $derived(1 + (preferences ? 1 : 0) + (analytics ? 1 : 0) + (marketing ? 1 : 0));
 	let bannerEl = $state<HTMLDivElement | null>(null);
+
+	$effect(() => {
+		if (!visible || typeof window === 'undefined') return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				closeBanner();
+			}
+		};
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	});
 
 	$effect(() => {
 		if (typeof document === 'undefined') return;
@@ -183,30 +196,34 @@
 	>
 		<div
 			class={cn(
-				'hiai-popover-surface pointer-events-auto bg-popover p-4 text-popover-foreground shadow-2xl',
+				'hiai-popover-surface pointer-events-auto relative p-4 text-popover-foreground shadow-2xl',
 				variant === 'bar' && 'mx-auto max-w-6xl rounded-[var(--radius-panel)]',
 				variant === 'card' && 'rounded-[var(--radius-panel)]',
 				variant === 'floating' && 'rounded-[var(--radius-panel)]',
 			)}
 		>
-			<div class="flex flex-col gap-3 {variant === 'card' ? '' : 'md:flex-row md:items-center md:justify-between'}">
+			<button
+				type="button"
+				onclick={closeBanner}
+				aria-label="Close cookie preferences"
+				data-slot="cookie-banner-close"
+				class="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				<X class="h-4 w-4" aria-hidden="true" />
+			</button>
+
+			<div class="flex flex-col gap-3 pr-8 {variant === 'card' ? '' : 'md:flex-row md:items-center md:justify-between'}">
 				<div class="flex items-start gap-3">
-					<div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-accent text-primary">
-						<Cookie class="h-4.5 w-4.5" aria-hidden="true" />
+					<div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border bg-accent text-primary">
+						<Cookie class="h-5 w-5" aria-hidden="true" />
 					</div>
 					<div class="space-y-1">
-						<div class="flex items-center justify-between gap-2">
-							<h2 class="text-sm font-semibold text-foreground">{title}</h2>
-							{#if open !== undefined}
-								<button
-									type="button"
-									onclick={closeBanner}
-									aria-label="Close cookie preferences"
-									class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
-								>
-									<X class="h-3.5 w-3.5" aria-hidden="true" />
-								</button>
-							{/if}
+						<div class="flex flex-wrap items-center gap-2">
+							<h2 class="text-sm font-bold text-foreground">{title}</h2>
+							<span class="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground tabular-nums">
+								<ShieldCheck class="h-3 w-3" aria-hidden="true" />
+								{activeCategoryCount}/4 active
+							</span>
 						</div>
 						<p class="text-xs leading-relaxed text-muted-foreground">
 							{description}
@@ -230,7 +247,7 @@
 					<button
 						type="button"
 						onclick={essentialOnly}
-						class="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+						class="rounded-[var(--radius-control)] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
 					>{rejectLabel}</button>
 					<button
 						type="button"

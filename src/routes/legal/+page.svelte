@@ -4,11 +4,17 @@
 	import { toast } from 'svelte-sonner';
 	import { ThemeModeToggle, ThemeCustomizer } from '../../theme/index.js';
 	import { HiAiUiLogo } from '../../icons/index.js';
-	import { LegalTabs, CookieConsentBanner, resetCookiePreferences } from '../../chrome/index.js';
+	import { LegalTabs, CookieConsentBanner, SeoHead, resetCookiePreferences } from '../../chrome/index.js';
 	import { Button } from '../../components/ui/button/index.js';
 
 	let bannerOpen = $state(false);
 </script>
+
+<SeoHead
+	title="HiAi-UI Legal Center — Privacy, Terms & Cookies"
+	description="Shared 3-tab legal page template for @hiai-gg/hiai-ui with hash routing (#privacy, #terms, #cookies) and live cookie consent sync."
+	canonical="https://hiai.gg/ui/legal"
+/>
 
 <div class="min-h-screen bg-background text-foreground">
 	<header

@@ -31,9 +31,15 @@
 		Maximize2,
 		RotateCcw,
 		ExternalLink,
+		Download,
+		Terminal,
+		BookOpen,
+		Cpu,
+		Film,
+		Globe,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
-	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
+	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem, type MobileDrawerVariant } from '../mobile/index.js';
 	import {
 		FloatingDock,
 		FloatingContacts,
@@ -57,6 +63,8 @@
 		TOP_WORLD_LANGUAGES,
 		getLanguageDir,
 		type WorldLocaleCode,
+		type FlagShape,
+		type FlagFinish,
 	} from '../flags/index.js';
 	import { HiAiUiLogo } from '../icons/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
@@ -66,11 +74,12 @@
 		LanguageSelector,
 		CookieConsentBanner,
 		LegalTabs,
+		SeoHead,
 		resetCookiePreferences,
 	} from '../chrome/index.js';
 	import FontHead from '../components/theme/FontHead.svelte';
-	import { Reveal } from '../motion/index.js';
-	import { GlowBlobs } from '../fx/index.js';
+	import { Reveal, ParallaxBand, Tilt3dCard, MarqueeStrip } from '../motion/index.js';
+	import { MeshBackdrop, VideoShowcase } from '../fx/index.js';
 	import Alert from '../components/ui/alert/Alert.svelte';
 	import ProgressBar from '../components/ui/feedback/ProgressBar.svelte';
 	import Disclosure from '../components/ui/disclosure/Disclosure.svelte';
@@ -105,10 +114,16 @@
 
 	let activeSection = $state('overview');
 	let drawerOpen = $state(false);
+	let drawerSide = $state<'left' | 'right'>('left');
+	let drawerVariant = $state<MobileDrawerVariant>('auto');
 	let sheetOpen = $state(false);
 	let compareOpen = $state(false);
 	let previewDockOnDesktop = $state(false);
+	let dockDismissed = $state(false);
 	let floatingLayout = $state<'split' | 'right' | 'left'>('split');
+	let flagShape = $state<FlagShape>('round');
+	let flagFinish = $state<FlagFinish>('flat');
+	let integrationTab = $state<'chatgpt' | 'mcp' | 'skill'>('mcp');
 	let locale = $state<WorldLocaleCode>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
@@ -175,7 +190,7 @@
 			return {
 				thinking: 'Mapped question to 4-axis token contract in src/theme/ and src/styles/tokens.css.',
 				content:
-					'## 4-Axis Theme Architecture\n\nHiAi-UI separates theme axes into orthogonal `<html>` attributes:\n\n- **`data-mode`**: `light` | `dark`\n- **`data-style`**: `hiai` | `glass` | `material` | `minimal` | `brutal` | `editorial`\n- **`data-palette`**: 24 WCAG AA dual-mode palettes\n- **`data-font`**: 9 presets covering top 10 world languages\n\n```html\n<html class="dark" data-mode="dark" data-style="glass" data-palette="mint-canon" data-font="modern">\n```',
+					'## 4-Axis + Scrollbar Theme Architecture\n\nHiAi-UI separates theme axes into orthogonal `<html>` attributes:\n\n- **`data-mode`**: `light` | `dark`\n- **`data-style`**: `hiai` | `glass` | `material` | `minimal` | `brutal` | `editorial` | `cyber` | `pop`\n- **`data-palette`**: 32 WCAG AA dual-mode palettes (64 schemes)\n- **`data-font`**: 9 presets covering top 10 world languages\n- **`data-scrollbar`**: `thin` | `default` | `bold` | `accent` | `hidden`\n\n```html\n<html class="dark" data-mode="dark" data-style="glass" data-palette="acid-cyber" data-font="modern" data-scrollbar="accent">\n```',
 				citations: [
 					{ label: 'HiAi-UI Tokens', href: 'https://hiai.gg/ui#overview' },
 					{ label: 'ThemeProvider', href: 'https://hiai.gg/ui#controls' },
@@ -201,7 +216,7 @@
 			return {
 				thinking: 'Verified lazy pack registry in src/emoji/packs/meta.ts and loaders.ts.',
 				content:
-					'All **7 emoji packs** load lazily on demand (zero startup bloat):\n\n1. **Sensa Base** — 102 crisp SVGs (MIT)\n2. **EmojiTwo 3D** — 95 shaded SVGs (CC BY 4.0 / MIT)\n3. **Lark Stickers** — 24 transparent WebP mascot stickers (MIT)\n4. **Dotto Pixel**, **Fun Emoji**, **Iconic Drills**, **Beedii Doodle**\n\n```svelte\n<Emoji name="rocket" set="emojitwo" size={32} />\n```',
+					'All **7 emoji packs** load lazily on demand (zero startup bloat):\n\n1. **Sensa Base** — 102 crisp SVGs (MIT)\n2. **EmojiTwo 3D** — 95 shaded SVGs (CC BY 4.0 / MIT)\n3. **Lark Stickers** — 36 mascot stickers (24 WebP + 12 vector SVG, MIT)\n4. **Dotto Pixel**, **Fun Emoji (30 exact presets)**, **Iconic Drills**, **Beedii Doodle**\n\n```svelte\n<Emoji name="rocket" set="emojitwo" size={32} />\n```',
 				citations: [{ label: 'Emoji Showcase', href: 'https://hiai.gg/ui#emoji-showcase' }],
 				suggestions: ['How do 4-axis themes work?', 'Show DocsMint editor snippet'],
 			};
@@ -893,10 +908,59 @@ const labels = resolveEditorLabels('ru');
 		{ id: 'overview', label: t.navOverview, href: '#overview', icon: Home },
 		{ id: 'controls', label: t.navControls, href: '#controls', icon: Layers },
 		{ id: 'editorial', label: t.navEditorial, href: '#editorial', icon: Newspaper },
+		{ id: 'motion', label: 'Motion', href: '#motion-media', icon: Film },
 		{ id: 'emoji', label: t.navEmoji, href: '#emoji-showcase', icon: Sparkles },
 		{ id: 'flags', label: t.navFlags, href: '#flags-showcase', icon: FlagIcon },
 		{ id: 'commerce', label: t.navCommerce, href: '#commerce', icon: ShoppingBag, badge: compareItems.length || undefined },
+		{ id: 'integrate', label: 'Integrate', href: '#integration', icon: Cpu },
 	]);
+
+	const SEO_JSON_LD = [
+		{
+			'@context': 'https://schema.org',
+			'@type': 'SoftwareApplication',
+			name: 'HiAi-UI',
+			alternateName: '@hiai-gg/hiai-ui',
+			applicationCategory: 'DeveloperApplication',
+			operatingSystem: 'Web',
+			url: 'https://hiai.gg/ui',
+			codeRepository: 'https://github.com/HiAi-gg/hiai-ui',
+			license: 'https://opensource.org/licenses/MIT',
+			description: 'Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 8 surface styles, 32 WCAG AA dual-mode palettes, customizable scrollbars, top 10 world languages (with RTL), 7 lazy emoji packs, shaped/glass SVG flags, motion/parallax/video FX, and extracted DocsMint TipTap editor.',
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'TechArticle',
+			headline: 'HiAi-UI & HiAi-SDK Integration Guide',
+			url: 'https://hiai.gg/ui#integration',
+			description: 'How to integrate @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk in apps, ChatGPT Plugins, MCP servers, and AI coding agents via llms.txt, SKILL.md, and JSON manifests.',
+		},
+	];
+
+	const SUBPATH_API = [
+		{ path: '@hiai-gg/hiai-ui/theme', desc: 'ThemeProvider, ThemeCustomizer, 32 palettes, scrollbars, init script' },
+		{ path: '@hiai-gg/hiai-ui/styles/all-styles.css', desc: '8 styles: hiai, glass, material, minimal, brutal, editorial, cyber, pop' },
+		{ path: '@hiai-gg/hiai-ui/styles/palettes/extended.css', desc: '16 extended & bold Gen-Z dual-mode palettes (WCAG AA)' },
+		{ path: '@hiai-gg/hiai-ui/editor', desc: 'DocsMint TipTap v3.35 rich-text editor (Visual, Markdown, JSON)' },
+		{ path: '@hiai-gg/hiai-ui/emoji', desc: '7 lazy-loaded emoji packs (Sensa, EmojiTwo, Lark 36, Dotto, Fun, Drills, Beedii)' },
+		{ path: '@hiai-gg/hiai-ui/flags', desc: 'Inline SVG flags with round/square/rect shapes & glass finish' },
+		{ path: '@hiai-gg/hiai-ui/mobile', desc: 'Dismissible MobileBottomDock, BottomSheet, multi-variant MobileDrawer' },
+		{ path: '@hiai-gg/hiai-ui/floating', desc: 'FloatingDock, FloatingContacts, Feedback & AI Assistant (3 modes)' },
+		{ path: '@hiai-gg/hiai-ui/chrome', desc: 'CookieConsentBanner, synced 3-tab LegalTabs, LanguageSelector, SeoHead' },
+		{ path: '@hiai-gg/hiai-ui/motion', desc: 'Reveal, ParallaxBand, Tilt3dCard, MarqueeStrip' },
+		{ path: '@hiai-gg/hiai-ui/fx', desc: 'GlowBlobs, MeshBackdrop, VideoShowcase (Canvas 2D fallback)' },
+		{ path: '@hiai-gg/hiai-ui/vite', desc: 'hiaiUi() Lucide deep-import optimizer for fast dev startup' },
+	] as const;
+
+	async function copyText(text: string, label = 'Copied!') {
+		try {
+			await navigator.clipboard.writeText(text);
+			toast.success(label);
+		} catch {
+			toast.error('Clipboard unavailable');
+		}
+	}
 
 	const currentEmojiSummary = $derived(
 		BUILTIN_EMOJI_PACK_META.find((p) => p.id === activeEmojiPack) ?? BUILTIN_EMOJI_PACK_META[0],
@@ -953,6 +1017,14 @@ const labels = resolveEditorLabels('ru');
 		}
 	}
 </script>
+
+<SeoHead
+	title="HiAi-UI — Svelte 5 Design System, 8 Bold Styles, 32 Palettes & DocsMint Editor"
+	description="Interactive playground for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk: Liquid Glass, Cyber Neon, Pop 3D, Brutal & Editorial styles, 32 WCAG AA palettes, customizable scrollbars, top 10 world languages, 7 complete emoji packs, shaped & glass SVG flags, parallax/video FX, DocsMint editor, and AI/MCP integration."
+	canonical="https://hiai.gg/ui"
+	{locale}
+	jsonLd={SEO_JSON_LD}
+/>
 
 {#if needsScriptFont}
 	<FontHead preset={theme?.font ?? 'hiai'} {locale} preconnect={false} />
@@ -1012,21 +1084,21 @@ const labels = resolveEditorLabels('ru');
 	<TickerStrip
 		label={t.tickerLive}
 		items={[
-			'Fast deep-imported Lucide icons & lazy emoji packs',
-			'24 WCAG AA dual-mode palettes (48 schemes)',
+			'8 bold styles: HiAi Canon, Liquid Glass, Cyber Neon, Pop 3D, Brutal, Editorial, Material, Minimal',
+			'32 WCAG AA dual-mode palettes (64 schemes) + customizable Scrollbar presets',
 			'Top 10 world languages (EN, PT, RU, ES, FR, ZH, HI, AR RTL, BN, ID)',
-			'7 complete emoji packs (all items rendered, zero blank SVGs)',
-			'Live DocsMint TipTap v3.35 rich-text editor',
-			'Split / Left / Right FloatingContacts & ScrollToTop',
+			'7 complete emoji packs (Lark 36, Fun Emoji 30 exact presets, Dotto named)',
+			'Live DocsMint TipTap v3.35 rich-text editor + Parallax & Video Showcase',
+			'AI/MCP/ChatGPT integration via /ui/llms.txt, /ui/SKILL.md & JSON manifest',
 		]}
 	/>
 
 	<main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:space-y-12 sm:py-10">
 		<section
 			id="overview"
-			class="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-6 sm:p-8"
+			class="scroll-mt-20 relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-6 sm:p-8"
 		>
-			<GlowBlobs />
+			<MeshBackdrop intensity="subtle" />
 			<div class="relative space-y-4">
 				<Breadcrumbs items={[{ label: 'hiai.gg', href: 'https://hiai.gg' }, { label: 'HiAi-UI' }]} />
 				<div class="flex items-center gap-3.5">
@@ -1062,9 +1134,31 @@ const labels = resolveEditorLabels('ru');
 							>{opt.label}</button>
 						{/each}
 					</div>
+					<div class="inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card p-1 text-xs" role="group" aria-label="Mobile drawer placement and variant">
+						<span class="px-2 font-medium text-muted-foreground">Drawer:</span>
+						{#each ['left', 'right'] as s (s)}
+							<button
+								type="button"
+								aria-pressed={drawerSide === s}
+								onclick={() => (drawerSide = s as 'left' | 'right')}
+								class="rounded-[var(--radius-control)] px-2 py-1 font-medium capitalize transition-colors {drawerSide === s ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>{s}</button>
+						{/each}
+						<select
+							aria-label="Mobile drawer style variant"
+							bind:value={drawerVariant}
+							class="h-7 rounded-[var(--radius-control)] border border-border bg-background px-2 text-xs font-medium text-foreground"
+						>
+							<option value="auto">Auto (by theme)</option>
+							<option value="compact">Compact</option>
+							<option value="floating">Floating Card</option>
+							<option value="editorial">Editorial</option>
+							<option value="fullscreen">Fullscreen Bold</option>
+						</select>
+					</div>
 					{#if theme}
 						<span class="rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground">
-							{theme.resolvedMode} · {theme.style} · {theme.palette} · {theme.font} · {theme.emojiSet} · {locale.toUpperCase()}
+							{theme.resolvedMode} · {theme.style} · {theme.palette} · sb:{theme.scrollbar} · {theme.emojiSet} · {locale.toUpperCase()}
 						</span>
 					{/if}
 				</div>
@@ -1072,7 +1166,7 @@ const labels = resolveEditorLabels('ru');
 		</section>
 
 		<Reveal>
-			<section id="controls" class="grid gap-4 lg:grid-cols-2">
+			<section id="controls" class="scroll-mt-20 grid gap-4 lg:grid-cols-2">
 				<!-- Card 1: Validated Form & Inputs -->
 				<form class="hiai-surface space-y-4 p-5" data-slot="card" onsubmit={handleFormSubmit} novalidate>
 					<div class="flex items-center justify-between gap-2">
@@ -1301,9 +1395,9 @@ const labels = resolveEditorLabels('ru');
 			</section>
 		</Reveal>
 
-		<!-- Editorial & LIVE DocsMint Rich-Text Editor -->
-		<Reveal delayMs={30}>
-			<section id="editorial" class="space-y-4">
+		<!-- Editorial & LIVE DocsMint Rich-Text Editor (always visible, never trapped at opacity: 0) -->
+		<Reveal immediate={true}>
+			<section id="editorial" class="scroll-mt-20 space-y-4">
 				<div class="hiai-surface overflow-hidden" data-slot="card">
 					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
 						<div class="space-y-0.5">
@@ -1401,9 +1495,82 @@ const labels = resolveEditorLabels('ru');
 			</section>
 		</Reveal>
 
+		<!-- Motion, Parallax & Video Showcase -->
+		<section id="motion-media" class="scroll-mt-20 space-y-5">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<div class="space-y-0.5">
+					<h2 class="text-xl font-bold text-foreground">Motion, Parallax & Video</h2>
+					<p class="text-xs text-muted-foreground">
+						Scroll-driven parallax, pointer 3D tilt cards, infinite marquee, ambient mesh backdrop, and interactive theme-reactive video showcase (all <code>prefers-reduced-motion</code> safe).
+					</p>
+				</div>
+				<span class="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-accent-foreground">FX + Motion</span>
+			</div>
+
+			<MarqueeStrip
+				items={[
+					'Liquid Glass',
+					'Cyber Neon',
+					'Pop 3D',
+					'Brutal Ink',
+					'Acid Cyber',
+					'Hyper Bubblegum',
+					'Y2K Chrome',
+					'Synthwave Sunset',
+					'DocsMint Editor',
+					'7 Emoji Packs',
+				]}
+				speed={22}
+			/>
+
+			<ParallaxBand speed={44} class="p-6 sm:p-10">
+				<div class="mx-auto max-w-2xl space-y-3 text-center">
+					<span class="inline-flex rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary backdrop-blur-md">
+						Scroll-linked ParallaxBand
+					</span>
+					<h3 class="text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+						Depth that reacts to your scroll & active palette
+					</h3>
+					<p class="text-sm text-muted-foreground">
+						GPU-composited <code>translate3d</code> layers blend seamlessly with Liquid Glass, Cyber Neon, and all 32 dual-mode color schemes.
+					</p>
+				</div>
+			</ParallaxBand>
+
+			<div class="grid gap-4 md:grid-cols-3">
+				<Tilt3dCard>
+					<div class="space-y-2">
+						<div class="text-xs font-bold uppercase tracking-wider text-primary">Tilt3dCard · 01</div>
+						<h3 class="text-lg font-extrabold text-foreground">Interactive Glare</h3>
+						<p class="text-xs leading-relaxed text-muted-foreground">Move your cursor across this card for smooth perspective tilt and dynamic specular light reflection.</p>
+					</div>
+				</Tilt3dCard>
+				<Tilt3dCard>
+					<div class="space-y-2">
+						<div class="text-xs font-bold uppercase tracking-wider text-primary">Tilt3dCard · 02</div>
+						<h3 class="text-lg font-extrabold text-foreground">Theme-Reactive</h3>
+						<p class="text-xs leading-relaxed text-muted-foreground">Automatically inherits <code>--surface-bg</code>, <code>--surface-border</code>, and <code>--surface-shadow</code> from all 8 styles.</p>
+					</div>
+				</Tilt3dCard>
+				<Tilt3dCard>
+					<div class="space-y-2">
+						<div class="text-xs font-bold uppercase tracking-wider text-primary">Tilt3dCard · 03</div>
+						<h3 class="text-lg font-extrabold text-foreground">Accessible FX</h3>
+						<p class="text-xs leading-relaxed text-muted-foreground">Instantly flattens transforms and halts marquee/orb animations when <code>prefers-reduced-motion</code> is enabled.</p>
+					</div>
+				</Tilt3dCard>
+			</div>
+
+			<VideoShowcase
+				title="HiAi-UI Theme-Reactive Reel"
+				subtitle="Live Canvas 2D wave & aurora preview reacting to your active palette — pass src='...' for any MP4/WebM video."
+				badge="LIVE FX"
+			/>
+		</section>
+
 		<!-- Emoji Collections (ALL items rendered, lazy loaded per pack!) -->
 		<Reveal delayMs={40}>
-			<section id="emoji-showcase" class="hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
+			<section id="emoji-showcase" class="scroll-mt-20 hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div class="space-y-1">
 						<h2 class="text-xl font-bold text-foreground">{t.emojiTitle} ({BUILTIN_EMOJI_PACK_META.length})</h2>
@@ -1484,8 +1651,8 @@ const labels = resolveEditorLabels('ru');
 								class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 text-foreground transition-colors hover:border-primary hover:bg-accent"
 							>
 								<Emoji name={item.id} set={currentEmojiSummary.id} size={emojiSize} />
-								<span class="w-full truncate text-center text-[10px] text-muted-foreground">
-									{copiedEmoji === item.id ? t.copied : item.id}
+								<span class="w-full truncate text-center text-[10px] font-medium text-foreground">
+									{copiedEmoji === item.id ? t.copied : item.label}
 								</span>
 							</button>
 						{/each}
@@ -1499,15 +1666,46 @@ const labels = resolveEditorLabels('ru');
 		</Reveal>
 
 		<Reveal delayMs={60}>
-			<section id="flags-showcase" class="hiai-surface space-y-4 p-5 sm:p-6" data-slot="card">
-				<div class="space-y-1">
-					<h2 class="text-xl font-bold text-foreground">{t.flagsTitle}</h2>
-					<p class="text-xs text-muted-foreground">{t.flagsHint}</p>
+			<section id="flags-showcase" class="scroll-mt-20 hiai-surface space-y-4 p-5 sm:p-6" data-slot="card">
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div class="space-y-1">
+						<h2 class="text-xl font-bold text-foreground">SVG Flags (24 languages)</h2>
+						<p class="text-xs text-muted-foreground">{t.flagsHint}</p>
+					</div>
+					<div class="flex flex-wrap items-center gap-2 text-xs">
+						<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/40 p-1" role="group" aria-label="Flag shape">
+							{#each [
+								{ id: 'round', label: 'Round' },
+								{ id: 'square', label: 'Square' },
+								{ id: 'rect', label: 'Rect' },
+							] as sh (sh.id)}
+								<button
+									type="button"
+									aria-pressed={flagShape === sh.id}
+									onclick={() => (flagShape = sh.id as FlagShape)}
+									class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {flagShape === sh.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+								>{sh.label}</button>
+							{/each}
+						</div>
+						<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/40 p-1" role="group" aria-label="Flag finish">
+							{#each [
+								{ id: 'flat', label: 'Flat' },
+								{ id: 'glass', label: 'Glass' },
+							] as fn (fn.id)}
+								<button
+									type="button"
+									aria-pressed={flagFinish === fn.id}
+									onclick={() => (flagFinish = fn.id as FlagFinish)}
+									class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {flagFinish === fn.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+								>{fn.label}</button>
+							{/each}
+						</div>
+					</div>
 				</div>
 				<div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
 					{#each CANON_LANGUAGES as lang (lang.code)}
 						<div class="flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-2.5 py-2 text-xs">
-							<Flag code={lang.code} size={20} label={lang.name} />
+							<Flag code={lang.code} size={22} shape={flagShape} finish={flagFinish} label={lang.name} />
 							<div class="min-w-0">
 								<div class="font-semibold uppercase text-foreground">{lang.code}</div>
 								<div class="truncate text-[10px] text-muted-foreground">{lang.name}</div>
@@ -1519,7 +1717,7 @@ const labels = resolveEditorLabels('ru');
 		</Reveal>
 
 		<Reveal delayMs={80}>
-			<section id="commerce" class="space-y-4">
+			<section id="commerce" class="scroll-mt-20 space-y-4">
 				<div class="flex items-center justify-between">
 					<h2 class="text-xl font-bold text-foreground">{t.commerceTitle}</h2>
 					<BookmarkButton {saved} onToggle={() => (saved = !saved)} />
@@ -1563,7 +1761,7 @@ const labels = resolveEditorLabels('ru');
 			</section>
 		</Reveal>
 		<Reveal delayMs={80}>
-			<section id="contacts-ai" class="grid gap-4 lg:grid-cols-2">
+			<section id="contacts-ai" class="scroll-mt-20 grid gap-4 lg:grid-cols-2">
 				<!-- Feedback & Contact Windows -->
 				<div class="hiai-surface flex flex-col justify-between gap-4 p-5" data-slot="card">
 					<div class="space-y-3">
@@ -1653,7 +1851,7 @@ const labels = resolveEditorLabels('ru');
 		</Reveal>
 
 		<Reveal delayMs={90}>
-			<section id="legal-cookies" class="space-y-4">
+			<section id="legal-cookies" class="scroll-mt-20 space-y-4">
 				<div class="hiai-surface flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between" data-slot="card">
 					<div class="space-y-1">
 						<div class="flex items-center gap-2">
@@ -1711,6 +1909,167 @@ const labels = resolveEditorLabels('ru');
 				/>
 			</section>
 		</Reveal>
+		<!-- Developer Integration, API Subpaths, Downloads & AI / MCP / ChatGPT Skills Hub -->
+		<section id="integration" class="scroll-mt-20 space-y-5">
+			<div class="hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div class="space-y-1">
+						<div class="flex items-center gap-2">
+							<Terminal class="h-5 w-5 text-primary" aria-hidden="true" />
+							<h2 class="text-xl font-bold text-foreground">Integration, API, MCP & AI Skills</h2>
+						</div>
+						<p class="text-xs text-muted-foreground">
+							MIT open-source packages ready for Svelte 5 apps, ChatGPT Custom GPT Actions, MCP servers, and AI coding agents.
+						</p>
+					</div>
+					<div class="flex flex-wrap gap-2">
+						<a
+							href="https://github.com/HiAi-gg/hiai-ui"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-semibold text-foreground hover:border-primary"
+						>
+							<Globe class="h-3.5 w-3.5" aria-hidden="true" />
+							GitHub UI ↗
+						</a>
+						<a
+							href="https://github.com/HiAi-gg/hiai-sdk"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-semibold text-foreground hover:border-primary"
+						>
+							<Globe class="h-3.5 w-3.5" aria-hidden="true" />
+							GitHub SDK ↗
+						</a>
+					</div>
+				</div>
+
+				<!-- Install commands + machine-readable downloads -->
+				<div class="grid gap-3 md:grid-cols-2">
+					<div class="space-y-2 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3.5">
+						<div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Install Packages</div>
+						{#each [
+							{ label: 'Bun', cmd: 'bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk' },
+							{ label: 'npm', cmd: 'npm install @hiai-gg/hiai-ui @hiai-gg/hiai-sdk' },
+						] as inst (inst.label)}
+							<div class="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 font-mono text-xs text-foreground">
+								<span class="truncate"><span class="mr-2 text-muted-foreground">{inst.label}</span>{inst.cmd}</span>
+								<button
+									type="button"
+									onclick={() => copyText(inst.cmd, `Copied ${inst.label} command`)}
+									aria-label="Copy {inst.label} install command"
+									class="shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+								>
+									<Copy class="h-3.5 w-3.5" aria-hidden="true" />
+								</button>
+							</div>
+						{/each}
+					</div>
+
+					<div class="space-y-2 rounded-[var(--radius-control)] border border-border bg-muted/40 p-3.5">
+						<div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Machine-Readable Specs (SEO / GEO / AI)</div>
+						<div class="flex flex-wrap gap-2 pt-1">
+							<a
+								href="{base}/llms.txt"
+								target="_blank"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<BookOpen class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								llms.txt
+							</a>
+							<a
+								href="{base}/SKILL.md"
+								download="SKILL.md"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Download class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								SKILL.md
+							</a>
+							<a
+								href="{base}/hiai-ui-manifest.json"
+								target="_blank"
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+							>
+								<Code class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+								hiai-ui-manifest.json
+							</a>
+						</div>
+						<p class="text-[11px] text-muted-foreground">
+							Drop <code>llms.txt</code> or <code>SKILL.md</code> into ChatGPT Custom GPT knowledge, Antigravity, Cursor, or Claude Code rules.
+						</p>
+					</div>
+				</div>
+
+				<!-- Subpath API Table -->
+				<div class="overflow-x-auto rounded-[var(--radius-control)] border border-border">
+					<table class="w-full text-left text-xs">
+						<thead class="border-b border-border bg-muted/60 text-[11px] uppercase tracking-wider text-muted-foreground">
+							<tr>
+								<th class="px-3 py-2 font-semibold">Subpath Export</th>
+								<th class="px-3 py-2 font-semibold">What's Included</th>
+								<th class="px-3 py-2 text-right font-semibold">Copy</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-border bg-card">
+							{#each SUBPATH_API as row (row.path)}
+								<tr class="hover:bg-muted/30">
+									<td class="whitespace-nowrap px-3 py-2 font-mono font-medium text-primary">{row.path}</td>
+									<td class="px-3 py-2 text-muted-foreground">{row.desc}</td>
+									<td class="px-3 py-2 text-right">
+										<button
+											type="button"
+											onclick={() => copyText(row.path, `Copied ${row.path}`)}
+											aria-label="Copy {row.path}"
+											class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+										>
+											<Copy class="h-3 w-3" aria-hidden="true" />
+										</button>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				<!-- AI / MCP / ChatGPT Setup Tabs -->
+				<div class="space-y-3 rounded-[var(--radius-control)] border border-border bg-muted/30 p-4">
+					<div class="flex flex-wrap items-center justify-between gap-2">
+						<div class="text-xs font-bold text-foreground">Connect AI Agents & Plugins</div>
+						<div class="inline-flex gap-1 rounded-[var(--radius-control)] border border-border bg-card p-1 text-xs" role="tablist">
+							{#each [
+								{ id: 'mcp', label: 'MCP Server' },
+								{ id: 'chatgpt', label: 'ChatGPT Plugin / GPT' },
+								{ id: 'skill', label: 'Agent SKILL.md' },
+							] as tab (tab.id)}
+								<button
+									type="button"
+									role="tab"
+									aria-selected={integrationTab === tab.id}
+									onclick={() => (integrationTab = tab.id as 'chatgpt' | 'mcp' | 'skill')}
+									class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {integrationTab === tab.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+								>{tab.label}</button>
+							{/each}
+						</div>
+					</div>
+
+					{#if integrationTab === 'mcp'}
+						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`// Fetch live HiAi-UI catalog in any MCP tool or resource handler
+const manifest = await fetch('https://hiai.gg/ui/hiai-ui-manifest.json').then(r => r.json());
+const rules = await fetch('https://hiai.gg/ui/SKILL.md').then(r => r.text());
+// Expose as MCP resources: ui://hiai/manifest and ui://hiai/skill`}</pre>
+					{:else if integrationTab === 'chatgpt'}
+						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`# ChatGPT Custom GPT / Plugin Instructions
+1. Upload https://hiai.gg/ui/SKILL.md to Knowledge.
+2. Point Actions / Reader to https://hiai.gg/ui/hiai-ui-manifest.json.
+3. Require "HiAi" / "HiAi-UI" spelling, 4-axis tokens, and DocsMint editor subpath.`}</pre>
+					{:else}
+						<pre class="overflow-x-auto rounded-[var(--radius-control)] border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground">{`# Download into your project's agent skills folder
+mkdir -p .agents/skills/hiai-ui
+curl -sSL https://hiai.gg/ui/SKILL.md -o .agents/skills/hiai-ui/SKILL.md`}</pre>
+					{/if}
+				</div>
+			</div>
+		</section>
 	</main>
 </div>
 
@@ -1788,11 +2147,13 @@ const labels = resolveEditorLabels('ru');
 	variant="scrollable"
 	mobileOnly={previewDockOnDesktop ? false : 'lg'}
 	showMenuTrigger={true}
+	dismissible={true}
+	bind:dismissed={dockDismissed}
 	onMenuTrigger={() => (drawerOpen = true)}
 	onSelect={(item) => (activeSection = item.id)}
 />
 
-<MobileDrawer bind:open={drawerOpen} title={t.navLabel}>
+<MobileDrawer bind:open={drawerOpen} side={drawerSide} variant={drawerVariant} title={t.navLabel}>
 	<div class="space-y-4">
 		<a
 			href="https://hiai.gg"

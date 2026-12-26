@@ -10,7 +10,7 @@ import {
 	resolveSystemMode,
 	type ThemePreferences,
 } from './init-script.js';
-import type { EditorialDensity, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
+import type { EditorialDensity, ScrollbarStyle, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
 import type { FontPresetId } from '../lib/fonts.js';
 import { runColorModeTransition, type ColorModeOrigin } from './color-mode-transition.js';
 
@@ -24,6 +24,7 @@ export interface ThemeController {
 	readonly font: FontPresetId;
 	readonly density: EditorialDensity;
 	readonly emojiSet: string;
+	readonly scrollbar: ScrollbarStyle;
 	setMode(next: ThemeModePreference, origin?: ColorModeOrigin | MouseEvent | null): void;
 	toggleMode(origin?: ColorModeOrigin | MouseEvent | null): void;
 	setStyle(next: ThemeStyleId): void;
@@ -31,6 +32,7 @@ export interface ThemeController {
 	setFont(next: FontPresetId): void;
 	setDensity(next: EditorialDensity): void;
 	setEmojiSet(next: string): void;
+	setScrollbar(next: ScrollbarStyle): void;
 	applyToElement(target: HTMLElement): void;
 	dispose(): void;
 }
@@ -88,11 +90,12 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 	let font = $state<FontPresetId>(initial.font);
 	let density = $state<EditorialDensity>(initial.density ?? 'default');
 	let emojiSet = $state<string>(initial.emojiSet ?? 'native');
+	let scrollbar = $state<ScrollbarStyle>(initial.scrollbar ?? 'default');
 
 	const resolvedMode = $derived<ThemeMode>(mode === 'system' ? systemMode : mode);
 
 	function snapshot(): ThemePreferences {
-		return { mode, style, palette, font, density, emojiSet };
+		return { mode, style, palette, font, density, emojiSet, scrollbar };
 	}
 
 	function applyToElement(target: HTMLElement): void {
@@ -106,6 +109,11 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 			target.setAttribute('data-style-density', density);
 		} else {
 			target.removeAttribute('data-style-density');
+		}
+		if (scrollbar && scrollbar !== 'default') {
+			target.setAttribute('data-scrollbar', scrollbar);
+		} else {
+			target.removeAttribute('data-scrollbar');
 		}
 	}
 
@@ -130,6 +138,7 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 			if (next.font) font = next.font;
 			if (next.density) density = next.density;
 			if (next.emojiSet) emojiSet = next.emojiSet;
+			if (next.scrollbar) scrollbar = next.scrollbar;
 			if (applyToDocument && typeof document !== 'undefined') {
 				applyToElement(document.documentElement);
 			}
@@ -154,6 +163,7 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 		get font() { return font; },
 		get density() { return density; },
 		get emojiSet() { return emojiSet; },
+		get scrollbar() { return scrollbar; },
 		setMode(next, origin) {
 			runColorModeTransition(() => {
 				mode = next;
@@ -185,6 +195,10 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 		},
 		setEmojiSet(next) {
 			emojiSet = next;
+			syncDoc();
+		},
+		setScrollbar(next) {
+			scrollbar = next;
 			syncDoc();
 		},
 		applyToElement,

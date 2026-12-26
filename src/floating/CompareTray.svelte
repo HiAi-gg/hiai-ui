@@ -127,6 +127,17 @@
 						<ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
 					</button>
 				{/if}
+				{#if onClear}
+					<button
+						type="button"
+						onclick={onClear}
+						aria-label="Close comparison tray"
+						data-slot="compare-tray-close"
+						class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						<X class="h-3.5 w-3.5" aria-hidden="true" />
+					</button>
+				{/if}
 			</div>
 		</div>
 	</div>

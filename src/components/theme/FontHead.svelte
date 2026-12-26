@@ -1,7 +1,8 @@
 <!--
   @hiai-gg/hiai-ui — FontHead
   Injects Google Fonts preconnect + stylesheet links for an EN/PT/RU font preset.
-  For self-hosted zero-CDN setups, import `@fontsource-variable/*` instead.
+  Updates href via client effect only when hydrated so SSR/client font preferences
+  from localStorage never emit Svelte 5 hydration_attribute_changed warnings.
 -->
 <script lang="ts">
 	import { buildGoogleFontsUrl, type FontPresetId } from '../../lib/fonts.js';
@@ -21,7 +22,27 @@
 		preconnect = true,
 	}: Props = $props();
 
+	let mounted = $state(false);
+	$effect(() => {
+		mounted = true;
+	});
+
 	const href = $derived(buildGoogleFontsUrl(preset, { includeCyrillic, locale }));
+
+	$effect(() => {
+		if (!mounted || typeof document === 'undefined') return;
+		const id = `hiai-gf-${locale ? `loc-${locale}` : 'main'}`;
+		let link = document.getElementById(id) as HTMLLinkElement | null;
+		if (!link) {
+			link = document.createElement('link');
+			link.id = id;
+			link.rel = 'stylesheet';
+			document.head.appendChild(link);
+		}
+		if (link.href !== href) {
+			link.href = href;
+		}
+	});
 </script>
 
 <svelte:head>
@@ -29,5 +50,4 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	{/if}
-	<link rel="stylesheet" {href} />
 </svelte:head>

@@ -1,23 +1,32 @@
-/* @hiai-gg/hiai-ui — Style: minimal (Swiss / Linear hairline precision) */
+/* @hiai-gg/hiai-ui — Style: minimal (Ultra-Crisp Swiss Hairline) */
 [data-style="minimal"] {
-	--radius: 0.25rem;
+	--radius: 0.2rem;
 	--radius-control: 0.1875rem;
-	--radius-card: 0.25rem;
-	--radius-panel: 0.375rem;
+	--radius-card: 0.1875rem;
+	--radius-panel: 0.25rem;
 	--border-width: 1px;
 	--surface-bg: var(--background);
 	--surface-elevated: var(--popover);
 	--surface-blur: 0px;
 	--surface-saturate: 100%;
-	--surface-border: var(--border);
+	--surface-border: color-mix(in oklch, var(--foreground) 14%, transparent);
 	--surface-shadow: none;
-	--surface-shadow-lg: 0 4px 16px -4px rgb(0 0 0 / 0.1);
+	--surface-shadow-lg: 0 4px 16px -6px rgb(0 0 0 / 0.1);
 	--surface-highlight: 0 0 #0000;
 	--dock-radius: 0px;
 	--dock-margin: 0px;
+	--scrollbar-size: 4px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 22%, transparent);
 }
 
 [data-style="minimal"] [data-slot="card"] {
 	box-shadow: none;
 	border-radius: var(--radius-card);
+	transition: border-color 0.15s ease;
+}
+
+[data-style="minimal"] [data-slot="card"]:hover {
+	border-color: color-mix(in srgb, var(--primary) 50%, var(--foreground));
 }

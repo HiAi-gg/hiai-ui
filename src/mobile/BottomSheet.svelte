@@ -95,6 +95,19 @@
 						type="button"
 						onclick={close}
 						aria-label="Close"
+						data-slot="bottom-sheet-close"
+						class="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						<X class="h-4 w-4" aria-hidden="true" />
+					</button>
+				</div>
+			{:else}
+				<div class="flex items-center justify-end px-3 pt-1.5">
+					<button
+						type="button"
+						onclick={close}
+						aria-label="Close"
+						data-slot="bottom-sheet-close"
 						class="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
 						<X class="h-4 w-4" aria-hidden="true" />

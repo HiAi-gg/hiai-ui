@@ -7,6 +7,7 @@ export {
 	type ThemeMode,
 	type ThemeModePreference,
 	type ThemeStyleId,
+	type ScrollbarStyle,
 	type EditorialDensity,
 	type ThemeStyleDef,
 	type PaletteTokens,

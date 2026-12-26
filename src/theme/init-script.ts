@@ -1,7 +1,7 @@
 /**
  * @hiai-gg/hiai-ui — Zero-FOUC inline bootstrap script & SSR cookie parser
  */
-import type { EditorialDensity, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
+import type { EditorialDensity, ScrollbarStyle, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
 import type { FontPresetId } from '../lib/fonts.js';
 
 export interface ThemePreferences {
@@ -11,6 +11,7 @@ export interface ThemePreferences {
 	font: FontPresetId;
 	density?: EditorialDensity;
 	emojiSet?: string;
+	scrollbar?: ScrollbarStyle;
 }
 
 export const DEFAULT_THEME_PREFS: ThemePreferences = {
@@ -20,6 +21,7 @@ export const DEFAULT_THEME_PREFS: ThemePreferences = {
 	font: 'hiai',
 	density: 'default',
 	emojiSet: 'native',
+	scrollbar: 'default',
 };
 
 export interface ThemeInitScriptOptions {
@@ -34,7 +36,7 @@ export interface ThemeInitScriptOptions {
 export function buildThemeInitScript(options: ThemeInitScriptOptions = {}): string {
 	const key = options.storageKey ?? 'hiai-theme';
 	const d = { ...DEFAULT_THEME_PREFS, ...options.defaults };
-	return `(function(){try{var r=document.documentElement,k=${JSON.stringify(key)},raw=localStorage.getItem(k),p=raw?JSON.parse(raw):{},m=p.mode||${JSON.stringify(d.mode)},res=m==='system'?(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m,s=p.style||${JSON.stringify(d.style)},pal=p.palette||${JSON.stringify(d.palette)},f=p.font||${JSON.stringify(d.font)},den=p.density||${JSON.stringify(d.density ?? 'default')};r.classList.toggle('dark',res==='dark');r.setAttribute('data-mode',res);r.setAttribute('data-style',s);r.setAttribute('data-palette',pal);r.setAttribute('data-font',f);if(den&&den!=='default'){r.setAttribute('data-style-density',den);}else{r.removeAttribute('data-style-density');}}catch(e){}})();`;
+	return `(function(){try{var r=document.documentElement,k=${JSON.stringify(key)},raw=localStorage.getItem(k),p=raw?JSON.parse(raw):{},m=p.mode||${JSON.stringify(d.mode)},res=m==='system'?(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m,s=p.style||${JSON.stringify(d.style)},pal=p.palette||${JSON.stringify(d.palette)},f=p.font||${JSON.stringify(d.font)},den=p.density||${JSON.stringify(d.density ?? 'default')},sb=p.scrollbar||${JSON.stringify(d.scrollbar ?? 'default')};r.classList.toggle('dark',res==='dark');r.setAttribute('data-mode',res);r.setAttribute('data-style',s);r.setAttribute('data-palette',pal);r.setAttribute('data-font',f);if(den&&den!=='default'){r.setAttribute('data-style-density',den);}else{r.removeAttribute('data-style-density');}if(sb&&sb!=='default'){r.setAttribute('data-scrollbar',sb);}else{r.removeAttribute('data-scrollbar');}}catch(e){}})();`;
 }
 
 export function parseThemeCookie(
@@ -62,6 +64,9 @@ export function parseThemeCookie(
 				out.density = parsed.density;
 			}
 			if (typeof parsed.emojiSet === 'string') out.emojiSet = parsed.emojiSet;
+			if (parsed.scrollbar === 'default' || parsed.scrollbar === 'thin' || parsed.scrollbar === 'bold' || parsed.scrollbar === 'accent' || parsed.scrollbar === 'hidden') {
+				out.scrollbar = parsed.scrollbar;
+			}
 			return out;
 		} catch {
 			return {};

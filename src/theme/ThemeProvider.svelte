@@ -6,7 +6,7 @@
 	import { onDestroy, untrack, type Snippet } from 'svelte';
 	import { Tooltip } from 'bits-ui';
 	import { createThemeState, setThemeContext } from './theme.svelte.js';
-	import type { EditorialDensity, ThemeModePreference, ThemeStyleId } from './palettes.js';
+	import type { EditorialDensity, ScrollbarStyle, ThemeModePreference, ThemeStyleId } from './palettes.js';
 	import type { FontPresetId } from '../lib/fonts.js';
 	import FontHead from '../components/theme/FontHead.svelte';
 
@@ -19,6 +19,7 @@
 		defaultFont?: FontPresetId;
 		defaultDensity?: EditorialDensity;
 		defaultEmojiSet?: string;
+		defaultScrollbar?: ScrollbarStyle;
 		applyToDocument?: boolean;
 		writeCookie?: boolean;
 		/** Automatically emit Google Fonts <link> via FontHead */
@@ -37,6 +38,7 @@
 		defaultFont = 'hiai',
 		defaultDensity = 'default',
 		defaultEmojiSet = 'native',
+		defaultScrollbar = 'default',
 		applyToDocument = true,
 		writeCookie = true,
 		loadGoogleFonts = false,
@@ -56,6 +58,7 @@
 				font: defaultFont,
 				density: defaultDensity,
 				emojiSet: defaultEmojiSet,
+				scrollbar: defaultScrollbar,
 			},
 		}),
 	);

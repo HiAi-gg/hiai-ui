@@ -1,4 +1,4 @@
-export { default as Flag } from './Flag.svelte';
+export { default as Flag, type FlagShape, type FlagFinish } from './Flag.svelte';
 export {
 	flagCountry,
 	flagEmoji,

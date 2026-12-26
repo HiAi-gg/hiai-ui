@@ -1,46 +1,61 @@
-/* @hiai-gg/hiai-ui — Style: brutal (Neo-Brutalism / high-contrast offset shadow) */
+/* @hiai-gg/hiai-ui — Style: brutal (Neo-Brutalism / heavy ink borders & hard offset shadows) */
 [data-style="brutal"] {
 	--radius: 0px;
 	--radius-control: 0px;
 	--radius-card: 0px;
 	--radius-panel: 0px;
-	--border-width: 2px;
+	--border-width: 2.5px;
 	--surface-bg: var(--card);
 	--surface-elevated: var(--popover);
 	--surface-blur: 0px;
 	--surface-saturate: 100%;
 	--surface-border: var(--foreground);
-	--surface-shadow: 4px 4px 0 0 var(--foreground);
-	--surface-shadow-lg: 6px 6px 0 0 var(--foreground);
+	--surface-shadow: 5px 5px 0 0 var(--foreground);
+	--surface-shadow-lg: 8px 8px 0 0 var(--foreground);
 	--surface-highlight: 0 0 #0000;
 	--dock-radius: 0px;
 	--dock-margin: 0px;
+	--scrollbar-size: 12px;
+	--scrollbar-radius: 0px;
+	--scrollbar-border: 2px solid var(--foreground);
+	--scrollbar-thumb: var(--primary);
+	--scrollbar-track: var(--muted);
 }
 
 [data-style="brutal"] [data-slot="card"],
 [data-style="brutal"] [data-slot="popover-content"],
 [data-style="brutal"] [data-slot="dialog-content"],
-[data-style="brutal"] [data-slot="dropdown-menu-content"] {
-	border-width: 2px;
+[data-style="brutal"] [data-slot="dropdown-menu-content"],
+[data-style="brutal"] [data-slot="select-content"] {
+	border-width: 2.5px;
 	border-color: var(--foreground);
 	border-radius: 0px;
 	box-shadow: var(--surface-shadow);
 }
 
 [data-style="brutal"] [data-slot="button"] {
-	border-width: 2px;
+	border-width: 2.5px;
 	border-color: var(--foreground);
 	border-radius: 0px;
-	box-shadow: 3px 3px 0 0 var(--foreground);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	box-shadow: 4px 4px 0 0 var(--foreground);
 	transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 [data-style="brutal"] [data-slot="button"]:hover {
-	transform: translate(-1px, -1px);
-	box-shadow: 4px 4px 0 0 var(--foreground);
+	transform: translate(-1.5px, -1.5px);
+	box-shadow: 5.5px 5.5px 0 0 var(--foreground);
 }
 
 [data-style="brutal"] [data-slot="button"]:active {
-	transform: translate(2px, 2px);
+	transform: translate(3px, 3px);
 	box-shadow: 1px 1px 0 0 var(--foreground);
+}
+
+[data-style="brutal"] h1,
+[data-style="brutal"] h2 {
+	letter-spacing: -0.03em;
+	font-weight: 900;
 }

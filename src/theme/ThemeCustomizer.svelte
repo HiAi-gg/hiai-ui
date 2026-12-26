@@ -15,6 +15,7 @@
 		EXTENDED_PALETTES,
 		type ThemeStyleId,
 		type EditorialDensity,
+		type ScrollbarStyle,
 	} from './palettes.js';
 	import { FONT_PRESETS, type FontPresetId } from '../lib/fonts.js';
 	import { BUILTIN_EMOJI_PACK_META } from '../emoji/packs/meta.js';
@@ -221,6 +222,34 @@
 					</div>
 				</div>
 			{/if}
+
+			<!-- Scrollbar -->
+			<div>
+				<div class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+					Scrollbar Style
+				</div>
+				<div class="grid grid-cols-5 gap-1">
+					{#each [
+						{ id: 'thin', label: 'Thin' },
+						{ id: 'default', label: 'Auto' },
+						{ id: 'bold', label: 'Bold' },
+						{ id: 'accent', label: 'Neon' },
+						{ id: 'hidden', label: 'Hide' },
+					] as sb (sb.id)}
+						<button
+							type="button"
+							aria-pressed={ctx.scrollbar === sb.id}
+							onclick={() => ctx.setScrollbar(sb.id as ScrollbarStyle)}
+							class={cn(
+								'rounded-[var(--radius-control)] border px-1.5 py-1.5 text-[11px] font-medium transition-colors',
+								ctx.scrollbar === sb.id
+									? 'border-primary bg-primary text-primary-foreground'
+									: 'border-border bg-card text-foreground hover:bg-muted',
+							)}
+						>{sb.label}</button>
+					{/each}
+				</div>
+			</div>
 
 			<!-- Emoji Pack -->
 			<div>
