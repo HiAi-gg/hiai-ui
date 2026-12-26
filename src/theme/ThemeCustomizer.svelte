@@ -315,10 +315,10 @@
 			role="dialog"
 			aria-label={triggerLabel}
 			data-slot="popover-content"
-			class="hiai-popover-surface fixed right-4 top-16 w-[400px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-4 text-popover-foreground"
+			class="hiai-popover-surface fixed right-4 top-16 flex w-[400px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5.5rem)] flex-col overflow-hidden text-popover-foreground"
 			style="z-index: var(--z-popover, 80);"
 		>
-			<div class="mb-3 flex items-center justify-between border-b border-border pb-2.5">
+			<div class="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
 				<span class="text-sm font-semibold text-foreground">Customize Theme</span>
 				<button
 					type="button"
@@ -329,7 +329,9 @@
 					<X class="h-4 w-4" aria-hidden="true" />
 				</button>
 			</div>
-			{@render controlsBody()}
+			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3.5">
+				{@render controlsBody()}
+			</div>
 		</div>
 	{/if}
 </div>

@@ -1,4 +1,4 @@
-/* @hiai-gg/hiai-ui — All 8 orthogonal surface styles bundle */
+/* @hiai-gg/hiai-ui — All 11 orthogonal surface styles bundle */
 @import "./styles/hiai.css";
 @import "./styles/glass.css";
 @import "./styles/material.css";
@@ -7,3 +7,6 @@
 @import "./styles/editorial.css";
 @import "./styles/cyber.css";
 @import "./styles/pop.css";
+@import "./styles/chamfer.css";
+@import "./styles/clay.css";
+@import "./styles/wire.css";

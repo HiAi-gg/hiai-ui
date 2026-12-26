@@ -39,7 +39,11 @@ export function runColorModeTransition(
 		apply();
 	});
 
-	transition.finished.finally(() => {
-		root.classList.remove('theme-transitioning');
-	});
+	void transition.finished
+		.catch(() => {
+			// Ignore aborted/timed-out view transitions in slow headless/mobile frames.
+		})
+		.finally(() => {
+			root.classList.remove('theme-transitioning');
+		});
 }

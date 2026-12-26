@@ -887,11 +887,7 @@
 				data-emoji-pack={activePackId}
 				type="button"
 			>
-				{#if activePackMeta?.previewThumb}
-					<img src={activePackMeta.previewThumb} alt="" class="h-4 w-4 object-contain" aria-hidden="true" />
-				{:else}
-					<Smile size={16} />
-				{/if}
+				<Smile size={16} />
 			</button>
 
 			{#if emojiPickerOpen}

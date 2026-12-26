@@ -101,7 +101,7 @@
 				onSwipeDown: () => close(),
 			}}
 			class={cn(
-				'hiai-popover-surface relative z-10 flex max-h-[88dvh] w-full max-w-lg flex-col rounded-b-none rounded-t-[var(--radius-panel)] outline-none',
+				'hiai-popover-surface relative z-10 flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-b-none rounded-t-[var(--radius-panel)] outline-none',
 				!dragging && 'transition-transform duration-200 ease-out',
 				className,
 			)}

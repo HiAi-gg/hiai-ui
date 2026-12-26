@@ -26,6 +26,8 @@
 		ChevronRight,
 		ExternalLink,
 		Loader2,
+		Trash2,
+		ShieldAlert,
 	} from 'lucide-svelte';
 	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
@@ -42,6 +44,8 @@
 		starterPrompts?: ReadonlyArray<string>;
 		messages?: AiMessage[];
 		onSend?: (history: ReadonlyArray<AiMessage>, userText: string) => Promise<AiAssistantReply>;
+		onClearData?: (scope: 'messages' | 'all') => Promise<void> | void;
+		dataRetentionNote?: string;
 		apiEndpoint?: string;
 		placeholder?: string;
 		class?: string;
@@ -64,6 +68,8 @@
 		starterPrompts = DEFAULT_PROMPTS,
 		messages = $bindable<AiMessage[]>([]),
 		onSend,
+		onClearData,
+		dataRetentionNote = 'Messages stay in your current session unless you choose to clear or delete saved history.',
 		apiEndpoint = '/api/chat',
 		placeholder = 'Ask anything about HiAi-UI or HiAi SDK…',
 		class: className = '',
@@ -73,6 +79,11 @@
 	let loading = $state(false);
 	let copiedKey = $state<string | null>(null);
 	let expandedThinking = $state<Record<string, boolean>>({});
+	let clearOpen = $state(false);
+	let clearScope = $state<'messages' | 'all'>('messages');
+	let clearConfirm = $state(false);
+	let clearing = $state(false);
+	let clearNotice = $state('');
 	let panelEl = $state<HTMLDivElement | null>(null);
 	let scrollEl = $state<HTMLDivElement | null>(null);
 
@@ -151,6 +162,21 @@
 		input = '';
 		loading = false;
 		expandedThinking = {};
+	}
+
+	async function executeClearData() {
+		if (!clearConfirm || clearing) return;
+		clearing = true;
+		clearNotice = '';
+		try {
+			await onClearData?.(clearScope);
+			resetChat();
+			clearOpen = false;
+			clearConfirm = false;
+			clearNotice = clearScope === 'all' ? 'All assistant history & preferences deleted.' : 'Conversation messages cleared.';
+		} finally {
+			clearing = false;
+		}
 	}
 
 	async function copyText(key: string, text: string) {
@@ -492,6 +518,59 @@
 	</div>
 {/snippet}
 
+{#snippet clearDataPanel()}
+	{#if clearOpen}
+		<div class="shrink-0 border-b border-destructive/35 bg-destructive/5 px-4 py-3 text-xs" data-slot="ai-clear-data-panel">
+			<div class="flex items-start justify-between gap-2">
+				<div class="flex items-center gap-1.5 font-bold text-destructive">
+					<ShieldAlert class="h-4 w-4 shrink-0" aria-hidden="true" />
+					<span>Clear &amp; Delete Assistant Data</span>
+				</div>
+				<button type="button" onclick={() => { clearOpen = false; clearConfirm = false; }} aria-label="Cancel data deletion" class="text-muted-foreground hover:text-foreground">
+					<X class="h-3.5 w-3.5" aria-hidden="true" />
+				</button>
+			</div>
+			<p class="mt-1 text-[11px] text-muted-foreground">{dataRetentionNote}</p>
+			<div class="mt-2.5 space-y-1.5">
+				<label class="flex items-center gap-2 cursor-pointer">
+					<input type="radio" name="ai-clear-scope" value="messages" bind:group={clearScope} class="accent-destructive" />
+					<span>Clear current chat messages only</span>
+				</label>
+				<label class="flex items-center gap-2 cursor-pointer">
+					<input type="radio" name="ai-clear-scope" value="all" bind:group={clearScope} class="accent-destructive" />
+					<span>Delete saved assistant history &amp; local preferences</span>
+				</label>
+			</div>
+			<label class="mt-2.5 flex items-start gap-2 text-[11px] cursor-pointer">
+				<input type="checkbox" bind:checked={clearConfirm} class="mt-0.5 accent-destructive" />
+				<span>I understand this action cannot be undone.</span>
+			</label>
+			<div class="mt-2.5 flex items-center justify-end gap-2">
+				<button type="button" onclick={() => { clearOpen = false; clearConfirm = false; }} class="rounded-[var(--radius-control)] border border-border bg-card px-2.5 py-1 text-[11px] font-medium hover:bg-muted">
+					Cancel
+				</button>
+				<button
+					type="button"
+					disabled={!clearConfirm || clearing}
+					onclick={() => void executeClearData()}
+					data-slot="ai-clear-data-confirm"
+					class="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-destructive px-2.5 py-1 text-[11px] font-semibold text-destructive-foreground disabled:opacity-45"
+				>
+					<Trash2 class="h-3 w-3" aria-hidden="true" />
+					<span>{clearScope === 'all' ? 'Delete all data' : 'Clear chat'}</span>
+				</button>
+			</div>
+		</div>
+	{:else if clearNotice}
+		<div class="shrink-0 flex items-center justify-between border-b border-success/30 bg-success/10 px-4 py-1.5 text-[11px] text-success" role="status">
+			<span>{clearNotice}</span>
+			<button type="button" onclick={() => (clearNotice = '')} aria-label="Dismiss notice">
+				<X class="h-3 w-3" aria-hidden="true" />
+			</button>
+		</div>
+	{/if}
+{/snippet}
+
 {#snippet composer()}
 	<form
 		onsubmit={(e) => {
@@ -554,6 +633,16 @@
 					{@render modeSwitcher()}
 					<button
 						type="button"
+						onclick={() => (clearOpen = !clearOpen)}
+						aria-label="Clear or delete assistant data"
+						title="Clear or delete data"
+						data-slot="ai-clear-data-trigger"
+						class="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+					>
+						<Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
+					</button>
+					<button
+						type="button"
 						onclick={resetChat}
 						aria-label="Reset conversation"
 						title="Reset conversation"
@@ -571,6 +660,7 @@
 					</button>
 				</div>
 			</div>
+			{@render clearDataPanel()}
 			{@render messageList()}
 			{@render composer()}
 		</div>
@@ -610,6 +700,15 @@
 						{@render modeSwitcher()}
 						<button
 							type="button"
+							onclick={() => (clearOpen = !clearOpen)}
+							aria-label="Clear or delete assistant data"
+							title="Clear or delete data"
+							class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-border bg-card text-muted-foreground hover:border-destructive hover:text-destructive"
+						>
+							<Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
+						</button>
+						<button
+							type="button"
 							onclick={resetChat}
 							aria-label="Reset conversation"
 							class="inline-flex h-8 items-center gap-1 rounded-[var(--radius-control)] border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted"
@@ -627,6 +726,7 @@
 						</button>
 					</div>
 				</div>
+				{@render clearDataPanel()}
 				{@render messageList()}
 				{@render composer()}
 			</div>
@@ -696,6 +796,7 @@
 				</aside>
 
 				<div class="flex min-h-0 flex-1 flex-col">
+					{@render clearDataPanel()}
 					{@render messageList()}
 					{@render composer()}
 				</div>

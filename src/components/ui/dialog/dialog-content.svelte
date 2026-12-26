@@ -53,7 +53,7 @@ function handleBackdropClick(e: MouseEvent) {
     <div
       bind:this={contentRef}
       class={cn(
-        "hiai-popover-surface relative z-10 grid max-h-[90dvh] w-full max-w-lg gap-4 overflow-y-auto rounded-[var(--radius-panel)] p-6 text-popover-foreground",
+        "hiai-popover-surface relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-[var(--radius-panel)] text-popover-foreground",
         className
       )}
       role="dialog"
@@ -65,14 +65,16 @@ function handleBackdropClick(e: MouseEvent) {
           type="button"
           onclick={() => ctx.close()}
           aria-label="Close"
-          class="absolute right-3.5 top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="absolute right-3.5 top-3.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X class="h-4 w-4" aria-hidden="true" />
         </button>
       {/if}
-      {#if children}
-        {@render children()}
-      {/if}
+      <div class="grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain p-6">
+        {#if children}
+          {@render children()}
+        {/if}
+      </div>
     </div>
   </div>
 {/if}

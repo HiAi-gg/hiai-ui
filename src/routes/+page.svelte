@@ -24,7 +24,7 @@
 		Scale,
 		Map as MapIcon,
 	} from 'lucide-svelte';
-	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
+	import { ThemeModeToggle, ThemeCustomizer, getThemeContext, type ThemeStyleId } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem, type MobileDrawerVariant } from '../mobile/index.js';
 	import {
 		FloatingDock,
@@ -90,11 +90,13 @@
 	import EmojiFlagsTab from './_playground/EmojiFlagsTab.svelte';
 	import LegalApiTab from './_playground/LegalApiTab.svelte';
 	import MapDataTab from './_playground/MapDataTab.svelte';
+	import StudioKitsTab from './_playground/StudioKitsTab.svelte';
 
 	const theme = getThemeContext();
 
 	type WorkspaceId =
 		| 'overview'
+		| 'studio-kits'
 		| 'carousels'
 		| 'map-data'
 		| 'commerce'
@@ -107,6 +109,7 @@
 
 	const WORKSPACE_ORDER: ReadonlyArray<WorkspaceId> = [
 		'overview',
+		'studio-kits',
 		'carousels',
 		'map-data',
 		'commerce',
@@ -120,6 +123,12 @@
 
 	const HASH_TO_WORKSPACE: Readonly<Record<string, WorkspaceId>> = {
 		overview: 'overview',
+		'studio-kits': 'studio-kits',
+		studio: 'studio-kits',
+		discover: 'studio-kits',
+		hotspot: 'studio-kits',
+		directory: 'studio-kits',
+		travel: 'studio-kits',
 		carousels: 'carousels',
 		map: 'map-data',
 		'map-data': 'map-data',
@@ -277,8 +286,9 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 	const WORKSPACE_ITEMS = $derived<CarouselMenuItem[]>([
 		{ id: 'overview', label: 'Overview', icon: Home },
+		{ id: 'studio-kits', label: 'Studio Kits', icon: LayoutGrid, badge: 'v1.8' },
 		{ id: 'carousels', label: 'Carousels', icon: GalleryHorizontalEnd },
-		{ id: 'map-data', label: 'Map & Data', icon: MapIcon, badge: 'NEW' },
+		{ id: 'map-data', label: 'Map & Data', icon: MapIcon },
 		{ id: 'commerce', label: 'Products & Services', icon: ShoppingBag, badge: compareItems.length || undefined },
 		{ id: 'editor', label: 'Editor', icon: Newspaper },
 		{ id: 'controls', label: 'Forms & Overlays', icon: Layers },
@@ -289,6 +299,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 	]);
 
 	const WORKSPACE_CARDS = [
+		{ id: 'studio-kits' as WorkspaceId, icon: LayoutGrid, title: 'Studio & App Kits', desc: 'ThemeScope isolation, HotspotImage, SortableList, Discover, Directory & Travel Agency kits.' },
 		{ id: 'carousels' as WorkspaceId, icon: GalleryHorizontalEnd, title: 'Carousels & Menus', desc: 'Photo, video, quote & card carousels, lightbox, 5 pagination styles, and 4 scrollable menu bars.' },
 		{ id: 'map-data' as WorkspaceId, icon: MapIcon, title: 'Map, Globe & Charts', desc: 'Equal Earth, 3D Globe, Mercator, geodesic routes, Sparkline/Bar/Donut charts, Calendar, Dropzone & SplitPane.' },
 		{ id: 'commerce' as WorkspaceId, icon: ShoppingBag, title: 'Products & Services', desc: 'ProductCard, ServiceCard, full ProductDetail & ServiceDetail, CartDrawer, Matrix & Style Kits.' },
@@ -303,12 +314,15 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 	const MOOD_PRESETS: ReadonlyArray<{
 		label: string;
 		palette: string;
-		style: 'hiai' | 'glass' | 'material' | 'minimal' | 'brutal' | 'editorial' | 'cyber' | 'pop';
+		style: 'hiai' | 'glass' | 'material' | 'minimal' | 'brutal' | 'editorial' | 'cyber' | 'pop' | 'chamfer' | 'clay' | 'wire';
 		font: 'hiai' | 'travel' | 'storybook' | 'modern';
 		mode: 'light' | 'dark';
 		swatch: string;
 	}> = [
 		{ label: 'HiAi Canon', palette: 'mint-canon', style: 'hiai', font: 'hiai', mode: 'light', swatch: '#127d77' },
+		{ label: 'Mech Chamfer', palette: 'cobalt-pro', style: 'chamfer', font: 'modern', mode: 'dark', swatch: '#38bdf8' },
+		{ label: 'Clay Morph', palette: 'lavender-mist', style: 'clay', font: 'modern', mode: 'light', swatch: '#8b5cf6' },
+		{ label: 'Blueprint Wire', palette: 'monochrome', style: 'wire', font: 'modern', mode: 'light', swatch: '#18181b' },
 		{ label: 'Liquid Glass', palette: 'cobalt-pro', style: 'glass', font: 'modern', mode: 'light', swatch: '#2563eb' },
 		{ label: 'Cyber Neon', palette: 'acid-cyber', style: 'cyber', font: 'modern', mode: 'dark', swatch: '#84cc16' },
 		{ label: 'Pop 3D', palette: 'hyper-bubblegum', style: 'pop', font: 'modern', mode: 'light', swatch: '#ec4899' },
@@ -396,6 +410,21 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 		},
 	];
 
+	function goHome() {
+		activeWorkspace = 'overview';
+		showAllSections = false;
+		drawerOpen = false;
+		searchOpen = false;
+		if (typeof window !== 'undefined') {
+			try {
+				window.history.replaceState(null, '', base ? `${base}/` : '/');
+			} catch {
+				// ignore
+			}
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+	}
+
 	function goToWorkspace(id: WorkspaceId, updateHash = true) {
 		activeWorkspace = id;
 		showAllSections = false;
@@ -419,7 +448,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 	function applyPreset(
 		palette: string,
-		style: 'hiai' | 'glass' | 'material' | 'minimal' | 'brutal' | 'editorial' | 'cyber' | 'pop',
+		style: ThemeStyleId,
 		font: 'hiai' | 'travel' | 'storybook' | 'modern',
 		mode: 'light' | 'dark' = 'light',
 	) {
@@ -630,14 +659,15 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 				</a>
 				<button
 					type="button"
-					onclick={() => goToWorkspace('overview')}
-					class="flex min-w-0 items-center gap-2 text-left"
+					onclick={goHome}
+					aria-label="Return to HiAi-UI overview"
+					class="flex min-w-0 items-center gap-2 rounded-md text-left transition-opacity hover:opacity-80"
 				>
 					<HiAiUiLogo size={26} />
 					<span class="truncate text-sm font-bold tracking-tight text-foreground sm:text-base">{t.title}</span>
 				</button>
 				<span class="hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-foreground sm:inline-flex">
-					v1.7
+					v1.8
 				</span>
 			</div>
 
@@ -685,7 +715,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<Breadcrumbs items={[{ label: 'hiai.gg', href: 'https://hiai.gg' }, { label: 'HiAi-UI' }]} />
 					<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">8 Styles</span>
+						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">11 Styles</span>
 						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">38 Palettes · 76 Schemes</span>
 						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">13 Fonts</span>
 						<span class="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-foreground backdrop-blur-sm">Lark 60 · 7 Packs</span>
@@ -850,6 +880,10 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 					</div>
 				</div>
 			</div>
+		{/if}
+
+		{#if showAllSections || activeWorkspace === 'studio-kits'}
+			<StudioKitsTab />
 		{/if}
 
 		{#if showAllSections || activeWorkspace === 'carousels'}

@@ -20,3 +20,7 @@ export { default as CompareTray, type CompareItem } from '../floating/CompareTra
 export { default as ColorWallTile, type ColorWallTone } from './ColorWallTile.svelte';
 export { default as CartDrawer, type CartDrawerItem } from './CartDrawer.svelte';
 export { default as ComparisonMatrix, type MatrixRow } from './ComparisonMatrix.svelte';
+export { default as StorefrontHeader } from './StorefrontHeader.svelte';
+export { default as StorefrontHero } from './StorefrontHero.svelte';
+export { default as StorefrontCollection } from './StorefrontCollection.svelte';
+export { default as HotspotImage, type HotspotItem } from '../hotspot/HotspotImage.svelte';

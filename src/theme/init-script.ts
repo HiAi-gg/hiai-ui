@@ -1,7 +1,17 @@
 /**
  * @hiai-gg/hiai-ui — Zero-FOUC inline bootstrap script & SSR cookie parser
  */
-import type { EditorialDensity, ScrollbarStyle, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
+import type {
+	ComponentVariantId,
+	CornerRadius,
+	EditorialDensity,
+	LayoutWidth,
+	MotionLevel,
+	ScrollbarStyle,
+	ThemeMode,
+	ThemeModePreference,
+	ThemeStyleId,
+} from './palettes.js';
 import type { FontPresetId } from '../lib/fonts.js';
 
 export interface ThemePreferences {
@@ -12,6 +22,10 @@ export interface ThemePreferences {
 	density?: EditorialDensity;
 	emojiSet?: string;
 	scrollbar?: ScrollbarStyle;
+	width?: LayoutWidth;
+	radius?: CornerRadius;
+	motion?: MotionLevel;
+	componentVariant?: ComponentVariantId;
 }
 
 export const DEFAULT_THEME_PREFS: ThemePreferences = {
@@ -22,6 +36,10 @@ export const DEFAULT_THEME_PREFS: ThemePreferences = {
 	density: 'default',
 	emojiSet: 'native',
 	scrollbar: 'default',
+	width: 'standard',
+	radius: 'balanced',
+	motion: 'full',
+	componentVariant: 'v1',
 };
 
 export interface ThemeInitScriptOptions {
@@ -78,4 +96,41 @@ export function parseThemeCookie(
 export function resolveSystemMode(): ThemeMode {
 	if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'light';
 	return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/**
+ * Generates a minimal synchronous init script suitable for an isolated preview iframe `<head>`.
+ */
+export function buildIframeThemeInitScript(prefs: Partial<ThemePreferences>): string {
+	const d = { ...DEFAULT_THEME_PREFS, ...prefs };
+	return `(function(){try{var r=document.documentElement,m=${JSON.stringify(d.mode)},res=m==='system'?(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m;r.classList.toggle('dark',res==='dark');r.setAttribute('data-mode',res);r.setAttribute('data-style',${JSON.stringify(d.style)});r.setAttribute('data-palette',${JSON.stringify(d.palette)});r.setAttribute('data-font',${JSON.stringify(d.font)});r.setAttribute('data-width',${JSON.stringify(d.width ?? 'standard')});r.setAttribute('data-radius',${JSON.stringify(d.radius ?? 'balanced')});r.setAttribute('data-motion',${JSON.stringify(d.motion ?? 'full')});}catch(e){}})();`;
+}
+
+/**
+ * Applies theme attributes to a same-origin preview iframe document without touching the host page.
+ */
+export function applyThemeToIframe(iframe: HTMLIFrameElement | null | undefined, prefs: Partial<ThemePreferences>): boolean {
+	if (!iframe) return false;
+	try {
+		const doc = iframe.contentDocument;
+		if (!doc?.documentElement) return false;
+		const r = doc.documentElement;
+		const d = { ...DEFAULT_THEME_PREFS, ...prefs };
+		const res = d.mode === 'system' ? resolveSystemMode() : d.mode;
+		r.classList.toggle('dark', res === 'dark');
+		r.setAttribute('data-mode', res);
+		r.setAttribute('data-style', d.style);
+		r.setAttribute('data-palette', d.palette);
+		r.setAttribute('data-font', d.font);
+		r.setAttribute('data-width', d.width ?? 'standard');
+		r.setAttribute('data-radius', d.radius ?? 'balanced');
+		r.setAttribute('data-motion', d.motion ?? 'full');
+		if (d.density && d.density !== 'default') r.setAttribute('data-style-density', d.density);
+		else r.removeAttribute('data-style-density');
+		if (d.scrollbar && d.scrollbar !== 'default') r.setAttribute('data-scrollbar', d.scrollbar);
+		else r.removeAttribute('data-scrollbar');
+		return true;
+	} catch {
+		return false;
+	}
 }

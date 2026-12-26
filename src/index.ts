@@ -35,6 +35,7 @@ export { default as ThemeToggle } from './components/ThemeToggle.svelte';
 export { default as DataTable } from './components/DataTable.svelte';
 export { default as ConfirmDialog } from './components/ui/confirm-dialog/ConfirmDialog.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
+export { default as DateRangePicker } from './components/DateRangePicker.svelte';
 export { default as ScrollToTop } from './components/ScrollToTop.svelte';
 export { default as SearchBar } from './components/SearchBar.svelte';
 export { default as LiveIndicator } from './components/LiveIndicator.svelte';

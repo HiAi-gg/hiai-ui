@@ -10,7 +10,17 @@ import {
 	resolveSystemMode,
 	type ThemePreferences,
 } from './init-script.js';
-import type { EditorialDensity, ScrollbarStyle, ThemeMode, ThemeModePreference, ThemeStyleId } from './palettes.js';
+import type {
+	ComponentVariantId,
+	CornerRadius,
+	EditorialDensity,
+	LayoutWidth,
+	MotionLevel,
+	ScrollbarStyle,
+	ThemeMode,
+	ThemeModePreference,
+	ThemeStyleId,
+} from './palettes.js';
 import type { FontPresetId } from '../lib/fonts.js';
 import { runColorModeTransition, type ColorModeOrigin } from './color-mode-transition.js';
 
@@ -25,6 +35,10 @@ export interface ThemeController {
 	readonly density: EditorialDensity;
 	readonly emojiSet: string;
 	readonly scrollbar: ScrollbarStyle;
+	readonly width: LayoutWidth;
+	readonly radius: CornerRadius;
+	readonly motion: MotionLevel;
+	readonly componentVariant: ComponentVariantId;
 	setMode(next: ThemeModePreference, origin?: ColorModeOrigin | MouseEvent | null): void;
 	toggleMode(origin?: ColorModeOrigin | MouseEvent | null): void;
 	setStyle(next: ThemeStyleId): void;
@@ -33,6 +47,10 @@ export interface ThemeController {
 	setDensity(next: EditorialDensity): void;
 	setEmojiSet(next: string): void;
 	setScrollbar(next: ScrollbarStyle): void;
+	setWidth(next: LayoutWidth): void;
+	setRadius(next: CornerRadius): void;
+	setMotion(next: MotionLevel): void;
+	setComponentVariant(next: ComponentVariantId): void;
 	applyToElement(target: HTMLElement): void;
 	dispose(): void;
 }
@@ -91,11 +109,15 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 	let density = $state<EditorialDensity>(initial.density ?? 'default');
 	let emojiSet = $state<string>(initial.emojiSet ?? 'native');
 	let scrollbar = $state<ScrollbarStyle>(initial.scrollbar ?? 'default');
+	let width = $state<LayoutWidth>(initial.width ?? 'standard');
+	let radius = $state<CornerRadius>(initial.radius ?? 'balanced');
+	let motion = $state<MotionLevel>(initial.motion ?? 'full');
+	let componentVariant = $state<ComponentVariantId>(initial.componentVariant ?? 'v1');
 
 	const resolvedMode = $derived<ThemeMode>(mode === 'system' ? systemMode : mode);
 
 	function snapshot(): ThemePreferences {
-		return { mode, style, palette, font, density, emojiSet, scrollbar };
+		return { mode, style, palette, font, density, emojiSet, scrollbar, width, radius, motion, componentVariant };
 	}
 
 	function applyToElement(target: HTMLElement): void {
@@ -105,6 +127,10 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 		target.setAttribute('data-palette', palette);
 		target.setAttribute('data-font', font);
 		target.setAttribute('data-emoji-set', emojiSet);
+		target.setAttribute('data-width', width);
+		target.setAttribute('data-radius', radius);
+		target.setAttribute('data-motion', motion);
+		target.setAttribute('data-component-variant', componentVariant);
 		if (density && density !== 'default') {
 			target.setAttribute('data-style-density', density);
 		} else {
@@ -164,6 +190,10 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 		get density() { return density; },
 		get emojiSet() { return emojiSet; },
 		get scrollbar() { return scrollbar; },
+		get width() { return width; },
+		get radius() { return radius; },
+		get motion() { return motion; },
+		get componentVariant() { return componentVariant; },
 		setMode(next, origin) {
 			runColorModeTransition(() => {
 				mode = next;
@@ -199,6 +229,22 @@ export function createThemeState(options: CreateThemeStateOptions = {}): ThemeCo
 		},
 		setScrollbar(next) {
 			scrollbar = next;
+			syncDoc();
+		},
+		setWidth(next) {
+			width = next;
+			syncDoc();
+		},
+		setRadius(next) {
+			radius = next;
+			syncDoc();
+		},
+		setMotion(next) {
+			motion = next;
+			syncDoc();
+		},
+		setComponentVariant(next) {
+			componentVariant = next;
 			syncDoc();
 		},
 		applyToElement,

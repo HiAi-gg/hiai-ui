@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { toast } from 'svelte-sonner';
 	import { InteractiveMap, formatCoords, type MapMarker, type MapRoute, type MapProjection } from '../../map/index.js';
-	import { Sparkline, BarChart, DonutChart, TimeRangeSelector } from '../../charts/index.js';
+	import { Sparkline, AreaChart, BarChart, DonutChart, TimeRangeSelector } from '../../charts/index.js';
 	import { FileDropzone, CalendarGrid, CodeBlock, type CalendarEvent } from '../../content/index.js';
 	import { SplitPane, PwaInstallPrompt } from '../../chrome/index.js';
 	import { Button } from '../../components/ui/button/index.js';
@@ -141,15 +141,27 @@ console.log(km, formatCoords(-9.14, 38.72)); // 5416 "38.72° N, 9.14° W"`;
 
 		<div class="grid gap-5 lg:grid-cols-3">
 			<div class="space-y-2 rounded-[var(--radius-card)] border border-border bg-muted/25 p-4">
-				<Sparkline title="Active Sessions" data={activeData.line} labels={activeData.labels} height={130} showDots={true} />
+				<Sparkline title="Active Sessions" data={activeData.line} labels={activeData.labels} height={140} showDots={true} showMinMax={true} />
 			</div>
 			<div class="space-y-2 rounded-[var(--radius-card)] border border-border bg-muted/25 p-4">
 				<div class="text-xs font-semibold text-muted-foreground">Subpath Usage</div>
-				<BarChart items={activeData.bars} height={125} />
+				<BarChart items={activeData.bars} height={130} />
 			</div>
 			<div class="flex items-center rounded-[var(--radius-card)] border border-border bg-muted/25 p-4">
 				<DonutChart segments={activeData.donut} size={128} strokeWidth={18} centerLabel="Share" valueSuffix="%" />
 			</div>
+		</div>
+
+		<div class="rounded-[var(--radius-card)] border border-border bg-muted/25 p-4">
+			<AreaChart
+				title="Traffic vs API Conversions (1:1 SVG — zero dot distortion)"
+				labels={activeData.labels}
+				series={[
+					{ id: 'web', label: 'Web', data: activeData.line },
+					{ id: 'api', label: 'API', data: activeData.line.map((v) => Math.round(v * 0.58)), color: '#6366f1' },
+				]}
+				height={200}
+			/>
 		</div>
 	</div>
 

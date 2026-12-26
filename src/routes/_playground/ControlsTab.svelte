@@ -19,6 +19,8 @@
 	import Disclosure from '../../components/ui/disclosure/Disclosure.svelte';
 	import { Field, FieldError, FormNotification } from '../../components/ui/field/index.js';
 	import { Button } from '../../components/ui/button/index.js';
+	import DatePicker from '../../components/DatePicker.svelte';
+	import DateRangePicker from '../../components/DateRangePicker.svelte';
 	import { Input } from '../../components/ui/input/index.js';
 	import { Textarea } from '../../components/ui/textarea/index.js';
 	import { Checkbox } from '../../components/ui/checkbox/index.js';
@@ -56,6 +58,9 @@
 	let formNotes = $state('');
 	let formPlan = $state('full-platform');
 	let formLang = $state('en');
+	let formDate = $state('');
+	let formRangeStart = $state('');
+	let formRangeEnd = $state('');
 	let comboboxQuery = $state('');
 	let formStylePref = $state('hiai');
 	let formAgree = $state(false);
@@ -178,6 +183,16 @@
 		<Field label="Project notes" forId="pg-notes">
 			<Textarea id="pg-notes" bind:value={formNotes} rows={2} placeholder="EN / PT / RU / العربية / 中文..." />
 		</Field>
+
+		<div class="grid gap-3 sm:grid-cols-2">
+			<Field label="Launch date (portaled DatePicker)" forId="pg-date">
+				<DatePicker id="pg-date" bind:value={formDate} placeholder="Choose date" />
+			</Field>
+			<div class="space-y-1.5">
+				<span class="block text-xs font-medium text-foreground">Campaign range (DateRangePicker)</span>
+				<DateRangePicker bind:start={formRangeStart} bind:end={formRangeEnd} placeholder="Start → End" />
+			</div>
+		</div>
 
 		<div class="space-y-2">
 			<span class="text-xs font-medium text-foreground">Preferred surface style (RadioGroup)</span>

@@ -17,9 +17,16 @@ export type ThemeStyleId =
 	| 'brutal'
 	| 'editorial'
 	| 'cyber'
-	| 'pop';
+	| 'pop'
+	| 'chamfer'
+	| 'clay'
+	| 'wire';
 
 export type ScrollbarStyle = 'default' | 'thin' | 'bold' | 'accent' | 'hidden';
+export type LayoutWidth = 'compact' | 'standard' | 'wide';
+export type CornerRadius = 'sharp' | 'balanced' | 'rounded' | 'pill';
+export type MotionLevel = 'full' | 'reduced' | 'none';
+export type ComponentVariantId = 'v1' | 'v2';
 
 export type EditorialDensity = 'default' | 'pop' | 'broadcast';
 
@@ -39,6 +46,9 @@ export const THEME_STYLES: ReadonlyArray<ThemeStyleDef> = [
 	{ id: 'editorial', label: 'Editorial', description: 'Bold magazine rules with optional pop & broadcast densities' },
 	{ id: 'cyber', label: 'Cyber Neon', description: 'Futuristic neon grid with glowing borders & terminal energy' },
 	{ id: 'pop', label: 'Pop 3D', description: 'Gen-Z tactile chunky candy cards with bouncy 3D press shadows' },
+	{ id: 'chamfer', label: 'Mech Chamfer', description: '45-degree clipped octagonal geometry with tactical HUD lines' },
+	{ id: 'clay', label: 'Clay Morph', description: 'Inflated 3D soft-clay squircles with inner & outer depth' },
+	{ id: 'wire', label: 'Blueprint Wire', description: 'Architectural drafting grid with hairline wireframe frames' },
 ] as const;
 
 export interface PaletteTokens {

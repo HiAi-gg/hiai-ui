@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { MessageCircle, Bot, PanelBottomOpen, Square, Maximize2, Sparkles } from 'lucide-svelte';
 	import { Button } from '../../components/ui/button/index.js';
+	import {
+		SelectRoot,
+		SelectContent,
+		SelectItem,
+		SelectTrigger,
+		SelectValue,
+	} from '../../components/ui/select/index.js';
 	import type { MobileDrawerVariant } from '../../mobile/index.js';
 	import type { WindowPresentationMode } from '../../floating/index.js';
 
@@ -116,18 +123,26 @@
 							class="rounded-[var(--radius-control)] border px-2.5 py-1 font-medium capitalize transition-colors {drawerSide === s ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'}"
 						>{s}</button>
 					{/each}
-					<select
-						aria-label="Mobile drawer style variant"
-						value={drawerVariant}
-						onchange={(e) => onSetDrawerVariant((e.currentTarget as HTMLSelectElement).value as MobileDrawerVariant)}
-						class="h-7 rounded-[var(--radius-control)] border border-border bg-background px-2 text-xs font-medium text-foreground"
-					>
-						<option value="auto">Auto (by theme)</option>
-						<option value="compact">Compact</option>
-						<option value="floating">Floating Card</option>
-						<option value="editorial">Editorial</option>
-						<option value="fullscreen">Fullscreen Bold</option>
-					</select>
+					<div class="min-w-[160px]">
+						<SelectRoot
+							type="single"
+							value={drawerVariant}
+							onValueChange={(v: string) => {
+								if (v) onSetDrawerVariant(v as MobileDrawerVariant);
+							}}
+						>
+							<SelectTrigger aria-label="Mobile drawer style variant" class="h-8 text-xs">
+								<SelectValue placeholder="Drawer style" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="auto" label="Auto (by theme)">Auto (by theme)</SelectItem>
+								<SelectItem value="compact" label="Compact">Compact</SelectItem>
+								<SelectItem value="floating" label="Floating Card">Floating Card</SelectItem>
+								<SelectItem value="editorial" label="Editorial">Editorial</SelectItem>
+								<SelectItem value="fullscreen" label="Fullscreen Bold">Fullscreen Bold</SelectItem>
+							</SelectContent>
+						</SelectRoot>
+					</div>
 				</div>
 			</div>
 		</div>

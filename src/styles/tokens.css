@@ -364,7 +364,80 @@ textarea {
 		box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
 		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
 		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		overflow: hidden;
+		isolation: isolate;
 	}
+}
+
+/* Isolated preview scope defaults — lets a light ThemeScope live inside a dark host page */
+[data-theme-scope] {
+	font-family: var(--font-body);
+	color: var(--foreground);
+	background-color: var(--background);
+}
+[data-theme-scope][data-mode="light"] {
+	color-scheme: light;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0.013 285.82);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0.013 285.82);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0.013 285.82);
+	--muted: oklch(0.96 0.004 264.54);
+	--muted-foreground: oklch(0.42 0.019 270.87);
+	--border: oklch(0.89 0.007 264.54);
+	--input: oklch(0.86 0.007 264.54);
+}
+[data-theme-scope] h1,
+[data-theme-scope] h2,
+[data-theme-scope] h3,
+[data-theme-scope] h4 {
+	font-family: var(--font-heading);
+}
+
+/* Layout width, radius & motion tokens */
+[data-width="compact"] { --layout-max-width: 48rem; }
+[data-width="standard"] { --layout-max-width: 72rem; }
+[data-width="wide"] { --layout-max-width: 90rem; }
+
+[data-radius="sharp"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+}
+[data-radius="balanced"] {
+	--radius: 0.625rem;
+	--radius-control: 0.5rem;
+	--radius-card: 0.75rem;
+	--radius-panel: 1rem;
+}
+[data-radius="rounded"] {
+	--radius: 1rem;
+	--radius-control: 0.875rem;
+	--radius-card: 1.25rem;
+	--radius-panel: 1.5rem;
+}
+[data-radius="pill"] {
+	--radius: 1.5rem;
+	--radius-control: 9999px;
+	--radius-card: 1.75rem;
+	--radius-panel: 2rem;
+}
+
+[data-motion="none"],
+[data-motion="none"] *,
+[data-motion="none"] *::before,
+[data-motion="none"] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
+}
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+	transition-duration: 0.08s !important;
 }
 
 /* Hide scrollbars cleanly (for scrollable MobileBottomDock, rails) */

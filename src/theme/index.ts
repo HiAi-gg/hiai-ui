@@ -9,6 +9,10 @@ export {
 	type ThemeStyleId,
 	type ScrollbarStyle,
 	type EditorialDensity,
+	type LayoutWidth,
+	type CornerRadius,
+	type MotionLevel,
+	type ComponentVariantId,
 	type ThemeStyleDef,
 	type PaletteTokens,
 	type PaletteDef,
@@ -25,6 +29,8 @@ export {
 export {
 	DEFAULT_THEME_PREFS,
 	buildThemeInitScript,
+	buildIframeThemeInitScript,
+	applyThemeToIframe,
 	parseThemeCookie,
 	resolveSystemMode,
 	type ThemePreferences,
@@ -51,6 +57,7 @@ export {
 } from './color-mode-transition.js';
 
 export { default as ThemeProvider } from './ThemeProvider.svelte';
+export { default as ThemeScope } from './ThemeScope.svelte';
 export { default as ThemeModeToggle } from './ThemeModeToggle.svelte';
 export { default as ThemeCustomizer } from './ThemeCustomizer.svelte';
 export { default as FontHead } from '../components/theme/FontHead.svelte';

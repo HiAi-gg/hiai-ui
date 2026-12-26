@@ -43,6 +43,7 @@
 		showControls?: boolean;
 		showHud?: boolean;
 		autoSpin?: boolean;
+		wheelZoom?: boolean;
 		pickMode?: boolean;
 		selectedMarkerId?: string | null;
 		onMarkerSelect?: (marker: MapMarker) => void;
@@ -65,6 +66,7 @@
 		showControls = true,
 		showHud = true,
 		autoSpin = $bindable(false),
+		wheelZoom = true,
 		pickMode = false,
 		selectedMarkerId = $bindable<string | null>(null),
 		onMarkerSelect,
@@ -79,6 +81,7 @@
 	const VIEW_H = 480;
 	const GRATICULE_LINES = generateGraticule(30);
 
+	let mapContainerEl = $state<HTMLDivElement | null>(null);
 	let svgEl = $state<SVGSVGElement | null>(null);
 	let hoveredCountry = $state<{ id: string; name: string } | null>(null);
 	let selectedCountryId = $state<string | null>(null);
@@ -212,6 +215,32 @@
 		zoom = Math.max(0.8, Math.min(6, Number((zoom * factor).toFixed(2))));
 	}
 
+	$effect(() => {
+		if (!wheelZoom || !mapContainerEl || typeof window === 'undefined') return;
+		const el = mapContainerEl;
+		const onWheel = (e: WheelEvent) => {
+			e.preventDefault();
+			const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+			const nextZoom = Math.max(0.8, Math.min(6, Number((zoom * factor).toFixed(2))));
+			if (nextZoom === zoom) return;
+			if (e.deltaY < 0) {
+				const xy = clientToSvg(e.clientX, e.clientY);
+				if (xy) {
+					const target = unprojectPoint(xy[0], xy[1], cfg);
+					if (target) {
+						center = [
+							normLon(center[0] + (target[0] - center[0]) * 0.14),
+							Math.max(-68, Math.min(68, center[1] + (target[1] - center[1]) * 0.14)),
+						];
+					}
+				}
+			}
+			zoom = nextZoom;
+		};
+		el.addEventListener('wheel', onWheel, { passive: false });
+		return () => el.removeEventListener('wheel', onWheel);
+	});
+
 	function resetView() {
 		center = [10, 18];
 		zoom = 1;
@@ -281,6 +310,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
+	bind:this={mapContainerEl}
 	role="region"
 	aria-label={ariaLabel}
 	tabindex="0"
@@ -604,7 +634,7 @@
 				{:else if pickMode}
 					<span class="text-primary">• Click map to pick coordinates</span>
 				{:else}
-					<span class="text-muted-foreground">• Drag to {projection === 'orthographic' ? 'rotate' : 'pan'}</span>
+					<span class="text-muted-foreground">• Drag to {projection === 'orthographic' ? 'rotate' : 'pan'}{wheelZoom ? ' · Scroll to zoom' : ''}</span>
 				{/if}
 			</div>
 			{#if cursorCoords}

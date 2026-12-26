@@ -4,7 +4,7 @@
 	import { toast } from 'svelte-sonner';
 	import { ThemeModeToggle, ThemeCustomizer } from '../../theme/index.js';
 	import { HiAiUiLogo } from '../../icons/index.js';
-	import { LegalTabs, CookieConsentBanner, SeoHead, resetCookiePreferences } from '../../chrome/index.js';
+	import { LegalTabs, PrivacyDataPanel, CookieConsentBanner, SeoHead, resetCookiePreferences } from '../../chrome/index.js';
 	import { Button } from '../../components/ui/button/index.js';
 
 	let bannerOpen = $state(false);
@@ -30,10 +30,10 @@
 					<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
 					<span>HiAi-UI</span>
 				</a>
-				<div class="flex items-center gap-2">
+				<a href="{base}/" class="flex items-center gap-2 rounded-md transition-opacity hover:opacity-80">
 					<HiAiUiLogo size={24} />
 					<span class="text-sm font-bold tracking-tight text-foreground">Legal Center</span>
-				</div>
+				</a>
 			</div>
 
 			<div class="flex items-center gap-2">
@@ -69,6 +69,28 @@
 				toast.info('Cookie consent reset');
 			}}
 		/>
+
+		<section id="data" class="space-y-3 pt-4">
+			<div class="space-y-1">
+				<h2 class="text-2xl font-bold tracking-tight text-foreground">Privacy &amp; Data Controls</h2>
+				<p class="text-xs text-muted-foreground">
+					Reusable export &amp; Danger Zone deletion form modeled after DocsMint’s account deletion pattern.
+				</p>
+			</div>
+			<PrivacyDataPanel
+				appName="HiAi-UI"
+				expectedEmail="demo@example.com"
+				summaryItems={[
+					{ label: 'Workspaces', value: 2 },
+					{ label: 'Saved Items', value: 14 },
+					{ label: 'API Tokens', value: 1 },
+					{ label: 'Chat Sessions', value: 3 },
+					{ label: 'Audit Logs', value: 42 },
+				]}
+				onExport={async () => { toast.success('Demo export request queued'); }}
+				onDelete={async () => { toast.success('Demo deletion confirmation verified (no real data deleted)'); }}
+			/>
+		</section>
 	</main>
 </div>
 

@@ -5,6 +5,11 @@ export { default as EmptyState } from '../components/EmptyState.svelte';
 export { default as LanguageSelector } from '../components/LanguageSelector.svelte';
 export { default as LegalPage } from '../components/LegalPage.svelte';
 export { default as LegalTabs } from '../components/LegalTabs.svelte';
+export {
+	default as PrivacyDataPanel,
+	type PrivacySummaryItem,
+	type PrivacyBlocker,
+} from './PrivacyDataPanel.svelte';
 export { default as ShareButton } from '../components/ShareButton.svelte';
 export { default as SearchBar } from '../components/SearchBar.svelte';
 export { default as ReadingProgress } from './ReadingProgress.svelte';
