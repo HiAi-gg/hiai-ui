@@ -9,9 +9,10 @@
  *   - `iconic-drills` — Iconic Drills Pack (Roman Kuzhel, CC BY 4.0) — 96 hand-drawn neo-brutalist SVGs
  *   - `beedii`        — Beedii (Webkul Design, CC0 1.0 Public Domain) — 52 hand-drawn doodle glyphs & SVGs
  *
- * Ready adapter (upstream currently parked):
- *   - `createAssetPolishEmojiSet()` — AssetPolish Emoji Moments (CC0 1.0)
+ * For fast initial loads, prefer `BUILTIN_EMOJI_PACK_META` + `loadEmojiPack()` from
+ * `@hiai-gg/hiai-ui/emoji` rather than eagerly importing this module.
  */
+import './beedii-font.css';
 import { DEFAULT_EMOJI_UNICODE, registerEmojiSet, type EmojiSetAdapter } from '../registry.js';
 import { SENSA_ALIASES, SENSA_BY_CHAR, SENSA_CATALOG, SENSA_SVGS } from './sensa-data.js';
 import { EMOJITWO_ALIASES, EMOJITWO_BY_CHAR, EMOJITWO_CATALOG, EMOJITWO_SVGS } from './emojitwo-data.js';
@@ -20,9 +21,12 @@ import { DOTTO_BY_CHAR, DOTTO_CATALOG, DOTTO_SVGS } from './dotto-data.js';
 import { ICONIC_DRILLS_BY_CHAR, ICONIC_DRILLS_CATALOG, ICONIC_DRILLS_SVGS, type EmojiCatalogEntry } from './iconic-drills-data.js';
 import { BEEDII_CATALOG, BEEDII_CHARS, BEEDII_CHAR_TO_SLUG, BEEDII_CUSTOM_SVGS, BEEDII_MAP } from './beedii-data.js';
 import { FUN_EMOJI_CATALOG, renderFunEmojiSvg } from './fun-emoji.js';
+import { BUILTIN_EMOJI_PACK_META, type EmojiPackSummary } from './meta.js';
+import type { EmojiPackMeta } from './loaders.js';
 
-export type { EmojiCatalogEntry };
+export type { EmojiCatalogEntry, EmojiPackSummary, EmojiPackMeta };
 export {
+	BUILTIN_EMOJI_PACK_META,
 	SENSA_CATALOG,
 	EMOJITWO_CATALOG,
 	LARK_CATALOG,
@@ -31,91 +35,21 @@ export {
 	BEEDII_CATALOG,
 	FUN_EMOJI_CATALOG,
 };
-export { createAssetPolishEmojiSet, type AssetPolishOptions } from './assetpolish.js';
 
-export interface EmojiPackMeta {
-	id: string;
-	label: string;
-	author: string;
-	license: string;
-	description: string;
-	countLabel: string;
-	sourceUrl: string;
-	catalog: ReadonlyArray<EmojiCatalogEntry>;
-}
+const CATALOG_BY_ID: Readonly<Record<string, ReadonlyArray<EmojiCatalogEntry>>> = {
+	sensa: SENSA_CATALOG,
+	emojitwo: EMOJITWO_CATALOG,
+	lark: LARK_CATALOG,
+	dotto: DOTTO_CATALOG,
+	'fun-emoji': FUN_EMOJI_CATALOG,
+	'iconic-drills': ICONIC_DRILLS_CATALOG,
+	beedii: BEEDII_CATALOG,
+};
 
-export const BUILTIN_EMOJI_PACKS: ReadonlyArray<EmojiPackMeta> = [
-	{
-		id: 'sensa',
-		label: 'Sensa Base',
-		author: 'Sensa Design',
-		license: 'MIT',
-		description: 'Clean modern vector base emoji set (ID-namespaced SVGs)',
-		countLabel: `${SENSA_CATALOG.length} SVGs`,
-		sourceUrl: 'https://github.com/sensadesign/sensaemoji',
-		catalog: SENSA_CATALOG,
-	},
-	{
-		id: 'emojitwo',
-		label: 'EmojiTwo 3D',
-		author: 'EmojiTwo / EmojiOne 2 Contributors',
-		license: 'CC BY 4.0 / MIT',
-		description: 'Rich shaded classic 3D-style vector emoji SVGs (ID-namespaced)',
-		countLabel: `${EMOJITWO_CATALOG.length} SVGs`,
-		sourceUrl: 'https://emojitwo.github.io/',
-		catalog: EMOJITWO_CATALOG,
-	},
-	{
-		id: 'lark',
-		label: 'Lark Stickers',
-		author: 'HiAi',
-		license: 'MIT',
-		description: 'Hand-sliced transparent WebP explorer-bird mascot stickers',
-		countLabel: `${LARK_CATALOG.length} stickers`,
-		sourceUrl: 'https://hiai.gg/ui',
-		catalog: LARK_CATALOG,
-	},
-	{
-		id: 'dotto',
-		label: 'Dotto Pixel',
-		author: 'Henry Chandler & Meritite Union',
-		license: 'CC BY 4.0 / MIT',
-		description: 'Crisp 16×16 Japanese indie-game pixel art SVGs',
-		countLabel: `${DOTTO_CATALOG.length} SVGs`,
-		sourceUrl: 'https://github.com/meritite-union/dotto-emoji',
-		catalog: DOTTO_CATALOG,
-	},
-	{
-		id: 'fun-emoji',
-		label: 'Fun Emoji',
-		author: 'Davis Uche / DiceBear',
-		license: 'CC BY 4.0 / MIT',
-		description: 'Procedural pop-geometric expressive faces (offline DiceBear v9)',
-		countLabel: `${FUN_EMOJI_CATALOG.length}+ procedural`,
-		sourceUrl: 'https://www.dicebear.com/styles/fun-emoji',
-		catalog: FUN_EMOJI_CATALOG,
-	},
-	{
-		id: 'iconic-drills',
-		label: 'Iconic Drills',
-		author: 'Roman Kuzhel',
-		license: 'CC BY 4.0',
-		description: 'Raw hand-drawn zine & neo-brutalist SVG illustrations',
-		countLabel: `${ICONIC_DRILLS_CATALOG.length} SVGs`,
-		sourceUrl: 'https://github.com/roblo3x/iconic-drills-pack',
-		catalog: ICONIC_DRILLS_CATALOG,
-	},
-	{
-		id: 'beedii',
-		label: 'Beedii Doodle',
-		author: 'Webkul Design',
-		license: 'CC0 1.0',
-		description: 'Hand-drawn marker doodle glyphs & custom SVGs (adapts to currentColor)',
-		countLabel: `${BEEDII_CATALOG.length} glyphs`,
-		sourceUrl: 'https://github.com/webkul/beedii',
-		catalog: BEEDII_CATALOG,
-	},
-];
+export const BUILTIN_EMOJI_PACKS: ReadonlyArray<EmojiPackMeta> = BUILTIN_EMOJI_PACK_META.map((m) => ({
+	...m,
+	catalog: CATALOG_BY_ID[m.id] ?? [],
+}));
 
 function normalizeKey(raw: string): string {
 	return raw.replace(/^:+|:+$/g, '').trim().toLowerCase();

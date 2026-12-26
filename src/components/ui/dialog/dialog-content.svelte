@@ -1,14 +1,18 @@
 <script lang="ts">
 import { getContext } from "svelte";
 import type { Snippet } from "svelte";
+import { X } from "lucide-svelte";
+import { portal } from "../../../lib/portal.js";
 import { cn } from "../../../lib/utils.js";
 
 let {
 	class: className,
+	showCloseButton = true,
 	children,
 	...restProps
 }: {
 	class?: string;
+	showCloseButton?: boolean;
 	children?: Snippet;
 	[key: string]: any;
 } = $props();
@@ -21,7 +25,10 @@ if (!ctx) {
 let contentRef = $state<HTMLDivElement | null>(null);
 
 function handleKeydown(e: KeyboardEvent) {
-	if (e.key === "Escape") ctx.close();
+	if (e.key === "Escape" && ctx.open) {
+		e.preventDefault();
+		ctx.close();
+	}
 }
 
 function handleBackdropClick(e: MouseEvent) {
@@ -31,25 +38,38 @@ function handleBackdropClick(e: MouseEvent) {
 }
 </script>
 
+<svelte:window onkeydown={handleKeydown} />
+
 {#if ctx.open}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div
-    class="fixed inset-0 z-50 flex items-center justify-center"
-    onkeydown={handleKeydown}
+    use:portal
+    class="fixed inset-0 flex items-center justify-center p-4"
+    style="z-index: var(--z-modal, 90);"
     onclick={handleBackdropClick}
   >
-    <div class="fixed inset-0 bg-black/80" aria-hidden="true"></div>
+    <div class="fixed inset-0 bg-black/55 backdrop-blur-xs" aria-hidden="true"></div>
     <div
       bind:this={contentRef}
       class={cn(
-        "relative z-50 grid w-full max-w-lg gap-4 border bg-background p-6 shadow-lg sm:rounded-lg",
+        "hiai-popover-surface relative z-10 grid max-h-[90dvh] w-full max-w-lg gap-4 overflow-y-auto rounded-[var(--radius-panel)] p-6 text-popover-foreground",
         className
       )}
       role="dialog"
       aria-modal="true"
       {...restProps}
     >
+      {#if showCloseButton}
+        <button
+          type="button"
+          onclick={() => ctx.close()}
+          aria-label="Close"
+          class="absolute right-3.5 top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <X class="h-4 w-4" aria-hidden="true" />
+        </button>
+      {/if}
       {#if children}
         {@render children()}
       {/if}

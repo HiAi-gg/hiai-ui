@@ -12,7 +12,6 @@
 		Phone,
 		MapPin,
 		Send,
-		Plus,
 		X,
 		FileText,
 		Globe,
@@ -53,6 +52,8 @@
 		standalone?: boolean;
 		/** Optional explicit corner; defaults to parent FloatingDock position or bottom-right */
 		position?: FloatingDockPosition;
+		/** Optional custom trigger icon (defaults to MessageCircle) */
+		triggerIcon?: any;
 		class?: string;
 	}
 
@@ -65,8 +66,11 @@
 		closeLabel = 'Close quick contacts',
 		standalone = false,
 		position,
+		triggerIcon = MessageCircle,
 		class: className = '',
 	}: Props = $props();
+
+	const TriggerIcon = $derived(triggerIcon);
 
 	const dockPos = getFloatingDockPosition();
 	const resolvedPosition = $derived<FloatingDockPosition>(position ?? dockPos?.() ?? 'bottom-right');
@@ -217,7 +221,7 @@
 		{#if open}
 			<X class="h-5 w-5" aria-hidden="true" />
 		{:else}
-			<Plus class="h-5 w-5" aria-hidden="true" />
+			<TriggerIcon class="h-5 w-5" aria-hidden="true" />
 		{/if}
 	</button>
 </div>

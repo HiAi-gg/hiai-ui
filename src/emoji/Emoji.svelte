@@ -1,15 +1,13 @@
 <!--
   @hiai-gg/hiai-ui — <Emoji />
-  Renders via the active EmojiSetAdapter (built-in: dotto, fun-emoji, iconic-drills, beedii, native;
-  or any custom set registered with registerEmojiSet()).
+  Renders via the active EmojiSetAdapter. Built-in packs are lazy-loaded client-side
+  on first use so SSR and initial JS stay lightweight.
 -->
 <script lang="ts">
-	import './packs/beedii-font.css';
-	import { getEmojiSet } from './registry.js';
-	import { registerBuiltInEmojiPacks } from './packs/index.js';
+	import { onDestroy } from 'svelte';
+	import { getEmojiSet, hasEmojiSet, subscribeEmojiRegistry } from './registry.js';
+	import { isBuiltInEmojiPack, loadEmojiPack } from './packs/loaders.js';
 	import { getThemeContext } from '../theme/theme.svelte.js';
-
-	registerBuiltInEmojiPacks();
 
 	interface Props {
 		/** Shortcode (e.g. "rocket", "happy") or literal Unicode emoji */
@@ -32,8 +30,27 @@
 	}: Props = $props();
 
 	const themeCtx = getThemeContext();
+	let registryTick = $state(0);
+
+	const unsub = subscribeEmojiRegistry(() => {
+		registryTick += 1;
+	});
+	onDestroy(unsub);
+
 	const activeSetId = $derived(set ?? themeCtx?.emojiSet ?? 'native');
-	const descriptor = $derived(getEmojiSet(activeSetId).resolve(name));
+
+	$effect(() => {
+		if (typeof window === 'undefined') return;
+		const id = activeSetId;
+		if (id !== 'native' && isBuiltInEmojiPack(id) && !hasEmojiSet(id)) {
+			void loadEmojiPack(id);
+		}
+	});
+
+	const descriptor = $derived.by(() => {
+		void registryTick;
+		return getEmojiSet(activeSetId).resolve(name);
+	});
 </script>
 
 {#if descriptor.type === 'img'}

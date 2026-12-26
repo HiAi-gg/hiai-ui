@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { toast } from 'svelte-sonner';
 	import {
 		Home,
 		Layers,
@@ -8,12 +10,35 @@
 		Flag as FlagIcon,
 		ArrowLeft,
 		Check,
+		Search,
+		MoreHorizontal,
+		Trash2,
+		Copy,
+		Send,
+		SlidersHorizontal,
+		FileText,
+		Code,
+		Eye,
+		ChevronsUpDown,
+		AlertTriangle,
+		Rocket,
 	} from 'lucide-svelte';
 	import { ThemeModeToggle, ThemeCustomizer, getThemeContext } from '../theme/index.js';
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
 	import { FloatingDock, FloatingContacts, ScrollToTop, CompareTray, type CompareItem } from '../floating/index.js';
-	import { Emoji, BUILTIN_EMOJI_PACKS } from '../emoji/index.js';
-	import { Flag, CANON_LANGUAGES, TOP_WORLD_LANGUAGES, getLanguageDir, type WorldLocaleCode } from '../flags/index.js';
+	import {
+		Emoji,
+		BUILTIN_EMOJI_PACK_META,
+		loadEmojiPack,
+		type EmojiPackMeta,
+	} from '../emoji/index.js';
+	import {
+		Flag,
+		CANON_LANGUAGES,
+		TOP_WORLD_LANGUAGES,
+		getLanguageDir,
+		type WorldLocaleCode,
+	} from '../flags/index.js';
 	import { HiAiUiLogo } from '../icons/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
 	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
@@ -24,8 +49,32 @@
 	import Alert from '../components/ui/alert/Alert.svelte';
 	import ProgressBar from '../components/ui/feedback/ProgressBar.svelte';
 	import Disclosure from '../components/ui/disclosure/Disclosure.svelte';
-	import Field from '../components/ui/field/Field.svelte';
+	import { Field, FieldError, FormNotification } from '../components/ui/field/index.js';
 	import Breadcrumbs from '../components/ui/navigation/Breadcrumbs.svelte';
+	import { Button } from '../components/ui/button/index.js';
+	import { Input } from '../components/ui/input/index.js';
+	import { Textarea } from '../components/ui/textarea/index.js';
+	import { Checkbox } from '../components/ui/checkbox/index.js';
+	import { Switch } from '../components/ui/switch/index.js';
+	import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group/index.js';
+	import {
+		SelectRoot,
+		SelectTrigger,
+		SelectContent,
+		SelectItem,
+	} from '../components/ui/select/index.js';
+	import * as Combobox from '../components/ui/combobox/index.js';
+	import * as DropdownMenu from '../components/ui/dropdown-menu/index.js';
+	import * as Popover from '../components/ui/popover/index.js';
+	import {
+		Dialog,
+		DialogContent,
+		DialogHeader,
+		DialogTitle,
+		DialogDescription,
+		DialogFooter,
+	} from '../components/ui/dialog/index.js';
+	import { ConfirmDialog } from '../components/ui/confirm-dialog/index.js';
 
 	const theme = getThemeContext();
 
@@ -38,9 +87,80 @@
 	let locale = $state<WorldLocaleCode>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
+
+	// Emoji showcase (lazy loaded, ALL emojis rendered!)
 	let activeEmojiPack = $state('sensa');
+	let loadedPacks = $state<Record<string, EmojiPackMeta>>({});
+	let emojiLoading = $state(false);
+	let emojiSearch = $state('');
 	let emojiSize = $state(36);
 	let copiedEmoji = $state<string | null>(null);
+
+	// Interactive forms, dropdowns, dialogs & confirmations state
+	let formName = $state('');
+	let formEmail = $state('');
+	let formNotes = $state('');
+	let formPlan = $state('full-platform');
+	let formLang = $state('en');
+	let comboboxQuery = $state('');
+	let formStylePref = $state('hiai');
+	let formAgree = $state(false);
+	let formNewsletter = $state(true);
+	let formErrors = $state<{ name?: string; email?: string; agree?: string }>({});
+	let formBanner = $state<{ kind: 'success' | 'error' | 'info'; message: string } | null>(null);
+
+	let popoverCompact = $state(false);
+	let dialogOpen = $state(false);
+	let confirmPublishOpen = $state(false);
+	let confirmDeleteOpen = $state(false);
+	let confirmBusy = $state(false);
+
+	// Lazy-loaded DocsMint TipTap editor state
+	const INITIAL_DOC_MD = `# HiAi-UI & DocsMint Editor
+
+Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](https://docsmint.com), and structured blocks.
+
+- 4-axis theming across \`hiai\`, \`glass\`, \`material\`, \`minimal\`, \`brutal\`, \`editorial\`
+- 10 world languages with automatic **RTL** for Arabic
+- 7 open-source emoji packs (zero blank SVGs)
+
+> Switch between **Visual**, **Markdown**, and **JSON** views above to inspect live ProseMirror sync.
+
+\`\`\`ts
+import { HiAiEditor, resolveEditorLabels } from '@hiai-gg/hiai-ui/editor';
+const labels = resolveEditorLabels('ru');
+\`\`\`
+`;
+
+	type EditorModule = typeof import('../editor.js');
+	let editorMod = $state<EditorModule | null>(null);
+	let editorError = $state<string | null>(null);
+	let editorMode = $state<'visual' | 'markdown' | 'json'>('visual');
+	let editorMarkdown = $state(INITIAL_DOC_MD);
+	let editorJson = $state<object>({ type: 'doc', content: [] });
+
+	const editorWordCount = $derived(
+		editorMarkdown
+			.trim()
+			.split(/\s+/)
+			.filter(Boolean).length,
+	);
+
+	onMount(() => {
+		void selectEmojiPack(activeEmojiPack);
+		void import('../editor.js')
+			.then((mod) => {
+				editorMod = mod;
+				try {
+					editorJson = mod.markdownToJson(editorMarkdown) as object;
+				} catch {
+					// keep empty doc fallback
+				}
+			})
+			.catch((err) => {
+				editorError = err instanceof Error ? err.message : 'Failed to load editor';
+			});
+	});
 
 	const isRtl = $derived(getLanguageDir(locale) === 'rtl');
 	const needsScriptFont = $derived(['zh', 'hi', 'ar', 'bn'].includes(locale));
@@ -51,6 +171,66 @@
 			document.documentElement.dir = getLanguageDir(locale);
 		}
 	});
+
+	const PLAN_OPTIONS = [
+		{ value: 'design-system', label: 'Design System (UI Tokens)' },
+		{ value: 'docsmint-editor', label: 'DocsMint Editor Pack' },
+		{ value: 'full-platform', label: 'Full Platform (UI + SDK)' },
+	] as const;
+
+	const selectedPlanLabel = $derived(
+		PLAN_OPTIONS.find((o) => o.value === formPlan)?.label ?? 'Choose bundle...',
+	);
+
+	const filteredLanguages = $derived(
+		comboboxQuery.trim()
+			? TOP_WORLD_LANGUAGES.filter((l) => {
+					const q = comboboxQuery.trim().toLowerCase();
+					return (
+						l.name.toLowerCase().includes(q) ||
+						l.englishName.toLowerCase().includes(q) ||
+						l.code.toLowerCase().includes(q)
+					);
+				})
+			: TOP_WORLD_LANGUAGES,
+	);
+
+	function handleFormSubmit(e: SubmitEvent) {
+		e.preventDefault();
+		const nextErrors: { name?: string; email?: string; agree?: string } = {};
+		if (!formName.trim()) nextErrors.name = 'Please enter your name.';
+		if (!formEmail.trim() || !formEmail.includes('@')) nextErrors.email = 'Please enter a valid email address.';
+		if (!formAgree) nextErrors.agree = 'Confirm OSS license terms before submitting.';
+		formErrors = nextErrors;
+		if (Object.keys(nextErrors).length > 0) {
+			formBanner = { kind: 'error', message: 'Please fix the highlighted fields below.' };
+			toast.error('Form validation failed');
+			return;
+		}
+		formBanner = {
+			kind: 'success',
+			message: `Saved preferences for ${formName.trim()} (${selectedPlanLabel}, ${formLang.toUpperCase()}, ${formStylePref}).`,
+		};
+		toast.success(`Submitted for ${formName.trim()}!`);
+	}
+
+	function handlePublishConfirm() {
+		confirmBusy = true;
+		setTimeout(() => {
+			confirmBusy = false;
+			confirmPublishOpen = false;
+			toast.success('Release draft confirmed');
+		}, 350);
+	}
+
+	function handleDeleteConfirm(reason?: string) {
+		confirmBusy = true;
+		setTimeout(() => {
+			confirmBusy = false;
+			confirmDeleteOpen = false;
+			toast.success(`Workspace deletion requested${reason ? `: "${reason}"` : ''}`);
+		}, 350);
+	}
 
 	interface PlaygroundCopy {
 		back: string;
@@ -71,9 +251,12 @@
 		navCommerce: string;
 		navEditorial: string;
 		controlsTitle: string;
+		overlaysTitle: string;
 		editorialTitle: string;
+		editorTitle: string;
 		emojiTitle: string;
 		emojiHint: string;
+		searchEmoji: string;
 		size: string;
 		source: string;
 		author: string;
@@ -90,7 +273,6 @@
 		sheetBody: string;
 		copied: string;
 		showingAll: string;
-		showingFirst: string;
 		of: string;
 		navLabel: string;
 		language: string;
@@ -101,7 +283,7 @@
 		en: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI Design System',
-			subtitle: 'Test 4-axis themes (mode × style × palette × font), top 10 world languages (with RTL), 7 emoji packs (Sensa, EmojiTwo 3D, Lark Stickers), 24 round flags, mobile dock, and split/dual floating stack.',
+			subtitle: 'Test 4-axis themes (mode × style × palette × font), top 10 world languages (with RTL), 7 emoji packs (all items shown), live DocsMint editor, forms, dropdowns, dialogs & confirmations.',
 			openSheet: 'Open BottomSheet',
 			openDrawer: 'Open MobileDrawer',
 			previewDock: 'Preview Bottom Dock',
@@ -116,10 +298,13 @@
 			navFlags: 'Flags',
 			navCommerce: 'Commerce',
 			navEditorial: 'Editorial',
-			controlsTitle: 'Feedback & Controls',
+			controlsTitle: 'Forms & Validation',
+			overlaysTitle: 'Dropdowns, Modals & Confirmations',
 			editorialTitle: 'Editorial & Citation',
+			editorTitle: 'DocsMint Rich-Text Editor',
 			emojiTitle: 'Emoji Collections',
-			emojiHint: 'Click any item to copy its component tag. Switching packs also updates the global ThemeProvider emoji set.',
+			emojiHint: 'Every item in each pack is rendered below. Click any item to copy its component tag.',
+			searchEmoji: 'Filter emojis...',
 			size: 'Size',
 			source: 'Source',
 			author: 'Author',
@@ -136,7 +321,6 @@
 			sheetBody: 'Press Esc or tap outside to dismiss. Respects safe-area-inset-bottom and dvh.',
 			copied: 'Copied!',
 			showingAll: 'Showing all',
-			showingFirst: 'Showing first',
 			of: 'of',
 			navLabel: 'Navigation',
 			language: 'Language',
@@ -145,7 +329,7 @@
 		pt: {
 			back: 'hiai.gg',
 			title: 'Sistema de Design HiAi-UI',
-			subtitle: 'Teste temas em 4 eixos, os 10 principais idiomas do mundo (com RTL), 7 pacotes de emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 bandeiras redondas e dock flutuante.',
+			subtitle: 'Teste temas em 4 eixos, os 10 principais idiomas (com RTL), 7 pacotes de emoji completos, editor DocsMint ao vivo, formulários, menus e confirmações.',
 			openSheet: 'Abrir BottomSheet',
 			openDrawer: 'Abrir Menu Lateral',
 			previewDock: 'Visualizar Dock',
@@ -160,10 +344,13 @@
 			navFlags: 'Bandeiras',
 			navCommerce: 'Comércio',
 			navEditorial: 'Editorial',
-			controlsTitle: 'Feedback e Controles',
+			controlsTitle: 'Formulários e Validação',
+			overlaysTitle: 'Menus, Modais e Confirmações',
 			editorialTitle: 'Editorial e Citação',
+			editorTitle: 'Editor DocsMint',
 			emojiTitle: 'Coleções de Emoji',
-			emojiHint: 'Clique em qualquer item para copiar a tag do componente. Trocar a aba também atualiza o ThemeProvider.',
+			emojiHint: 'Todos os itens de cada pacote são exibidos abaixo. Clique para copiar a tag.',
+			searchEmoji: 'Filtrar emojis...',
 			size: 'Tamanho',
 			source: 'Fonte',
 			author: 'Autor',
@@ -180,7 +367,6 @@
 			sheetBody: 'Pressione Esc ou toque fora para fechar. Respeita safe-area-inset-bottom e dvh.',
 			copied: 'Copiado!',
 			showingAll: 'Exibindo todos os',
-			showingFirst: 'Exibindo os primeiros',
 			of: 'de',
 			navLabel: 'Navegação',
 			language: 'Idioma',
@@ -189,7 +375,7 @@
 		ru: {
 			back: 'hiai.gg',
 			title: 'Дизайн-система HiAi-UI',
-			subtitle: 'Проверьте 4 оси темизации, топ-10 языков мира (с RTL), 7 паков эмоджи (Sensa, EmojiTwo 3D, Lark Stickers), 24 круглых флага, нижний док и плавающий стек.',
+			subtitle: 'Проверьте 4 оси темизации, топ-10 языков мира (с RTL), 7 полных паков эмоджи, живой редактор DocsMint, формы, выпадающие списки, модалки и подтверждения.',
 			openSheet: 'Открыть BottomSheet',
 			openDrawer: 'Открыть меню',
 			previewDock: 'Показать док',
@@ -204,10 +390,13 @@
 			navFlags: 'Флаги',
 			navCommerce: 'Коммерция',
 			navEditorial: 'Медиа',
-			controlsTitle: 'Обратная связь и формы',
+			controlsTitle: 'Формы и валидация',
+			overlaysTitle: 'Выпадающие списки, модалки и подтверждения',
 			editorialTitle: 'Редакционный блок',
+			editorTitle: 'Текстовый редактор DocsMint',
 			emojiTitle: 'Коллекции эмоджи',
-			emojiHint: 'Клик по элементу копирует тег компонента. Переключение вкладок меняет глобальный набор в ThemeProvider.',
+			emojiHint: 'Показаны ВСЕ эмоджи из каждого пака. Клик копирует тег компонента.',
+			searchEmoji: 'Поиск эмоджи...',
 			size: 'Размер',
 			source: 'Источник',
 			author: 'Автор',
@@ -224,7 +413,6 @@
 			sheetBody: 'Нажмите Esc или тапните снаружи, чтобы закрыть. Учитывает safe-area-inset-bottom и dvh.',
 			copied: 'Скопировано!',
 			showingAll: 'Показаны все',
-			showingFirst: 'Показаны первые',
 			of: 'из',
 			navLabel: 'Навигация',
 			language: 'Язык',
@@ -233,7 +421,7 @@
 		es: {
 			back: 'hiai.gg',
 			title: 'Sistema de Diseño HiAi-UI',
-			subtitle: 'Prueba temas de 4 ejes, los 10 idiomas más hablados (con RTL), 7 paquetes de emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 banderas redondas y barra móvil.',
+			subtitle: 'Prueba temas de 4 ejes, 10 idiomas (con RTL), 7 paquetes de emoji completos, editor DocsMint en vivo, formularios, desplegables y confirmaciones.',
 			openSheet: 'Abrir BottomSheet',
 			openDrawer: 'Abrir Menú',
 			previewDock: 'Ver Dock',
@@ -248,10 +436,13 @@
 			navFlags: 'Banderas',
 			navCommerce: 'Comercio',
 			navEditorial: 'Editorial',
-			controlsTitle: 'Comentarios y Controles',
+			controlsTitle: 'Formularios y Validación',
+			overlaysTitle: 'Desplegables, Modales y Confirmaciones',
 			editorialTitle: 'Editorial y Cita',
+			editorTitle: 'Editor DocsMint',
 			emojiTitle: 'Colecciones de Emoji',
-			emojiHint: 'Haz clic en cualquier elemento para copiar la etiqueta del componente.',
+			emojiHint: 'Todos los elementos se muestran abajo. Haz clic para copiar la etiqueta.',
+			searchEmoji: 'Filtrar emojis...',
 			size: 'Tamaño',
 			source: 'Fuente',
 			author: 'Autor',
@@ -268,7 +459,6 @@
 			sheetBody: 'Pulsa Esc o toca fuera para cerrar.',
 			copied: '¡Copiado!',
 			showingAll: 'Mostrando todos',
-			showingFirst: 'Mostrando los primeros',
 			of: 'de',
 			navLabel: 'Navegación',
 			language: 'Idioma',
@@ -277,7 +467,7 @@
 		fr: {
 			back: 'hiai.gg',
 			title: 'Système de Design HiAi-UI',
-			subtitle: 'Testez les thèmes à 4 axes, les 10 langues principales (avec RTL), 7 packs d’emojis (Sensa, EmojiTwo 3D, Lark Stickers), 24 drapeaux ronds et le dock mobile.',
+			subtitle: 'Testez les thèmes à 4 axes, 10 langues (avec RTL), 7 packs d’emojis complets, éditeur DocsMint en direct, formulaires, menus et confirmations.',
 			openSheet: 'Ouvrir BottomSheet',
 			openDrawer: 'Ouvrir le menu',
 			previewDock: 'Aperçu du dock',
@@ -292,10 +482,13 @@
 			navFlags: 'Drapeaux',
 			navCommerce: 'Boutique',
 			navEditorial: 'Éditorial',
-			controlsTitle: 'Retours et Contrôles',
+			controlsTitle: 'Formulaires et Validation',
+			overlaysTitle: 'Menus, Modales et Confirmations',
 			editorialTitle: 'Éditorial et Citation',
+			editorTitle: 'Éditeur DocsMint',
 			emojiTitle: 'Collections d’Emojis',
-			emojiHint: 'Cliquez sur un élément pour copier sa balise de composant.',
+			emojiHint: 'Tous les éléments sont affichés ci-dessous. Cliquez pour copier la balise.',
+			searchEmoji: 'Filtrer...',
 			size: 'Taille',
 			source: 'Source',
 			author: 'Auteur',
@@ -312,7 +505,6 @@
 			sheetBody: 'Appuyez sur Échap ou touchez à l’extérieur pour fermer.',
 			copied: 'Copié !',
 			showingAll: 'Affichage de tous les',
-			showingFirst: 'Affichage des premiers',
 			of: 'sur',
 			navLabel: 'Navigation',
 			language: 'Langue',
@@ -321,7 +513,7 @@
 		zh: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI 设计系统',
-			subtitle: '体验四轴主题、全球十大语言（支持 RTL）、7 套表情包（Sensa、EmojiTwo 3D、Lark 贴纸）、24 枚圆形国旗以及移动端底部坞和浮动按钮组。',
+			subtitle: '体验四轴主题、全球十大语言（支持 RTL）、7 套完整表情包、实时 DocsMint 编辑器、表单、下拉菜单、弹窗与确认框。',
 			openSheet: '打开底部面板',
 			openDrawer: '打开侧边菜单',
 			previewDock: '预览底部坞',
@@ -336,10 +528,13 @@
 			navFlags: '国旗',
 			navCommerce: '商品',
 			navEditorial: '内容',
-			controlsTitle: '反馈与表单控件',
+			controlsTitle: '表单与验证',
+			overlaysTitle: '下拉菜单、弹窗与确认框',
 			editorialTitle: '编辑与引用',
+			editorTitle: 'DocsMint 富文本编辑器',
 			emojiTitle: '表情集合',
-			emojiHint: '点击任意表情即可复制组件标签，切换标签页会同步更新全局主题。',
+			emojiHint: '下方展示全部表情，点击即可复制组件标签。',
+			searchEmoji: '搜索表情...',
 			size: '大小',
 			source: '来源',
 			author: '作者',
@@ -356,7 +551,6 @@
 			sheetBody: '按 Esc 或点击外部即可关闭，兼容安全区域与 dvh。',
 			copied: '已复制！',
 			showingAll: '显示全部',
-			showingFirst: '显示前',
 			of: '/',
 			navLabel: '导航',
 			language: '语言',
@@ -365,7 +559,7 @@
 		hi: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI डिज़ाइन सिस्टम',
-			subtitle: '4-एक्सिस थीम, दुनिया की 10 प्रमुख भाषाएँ (RTL सहित), 7 इमोजी पैक (Sensa, EmojiTwo 3D, Lark Stickers), 24 गोल झंडे और मोबाइल डॉक का परीक्षण करें।',
+			subtitle: '4-एक्सिस थीम, 10 प्रमुख भाषाएँ (RTL सहित), 7 पूर्ण इमोजी पैक, लाइव DocsMint एडिटर, फ़ॉर्म, ड्रॉपडाउन, डायलॉग व कन्फ़र्मेशन आज़माएँ।',
 			openSheet: 'BottomSheet खोलें',
 			openDrawer: 'मेनू खोलें',
 			previewDock: 'डॉक देखें',
@@ -380,10 +574,13 @@
 			navFlags: 'झंडे',
 			navCommerce: 'कॉमर्स',
 			navEditorial: 'संपादकीय',
-			controlsTitle: 'फ़ीडबैक और फ़ॉर्म',
+			controlsTitle: 'फ़ॉर्म और सत्यापन',
+			overlaysTitle: 'ड्रॉपडाउन, मॉडल और पुष्टि',
 			editorialTitle: 'संपादकीय ब्लॉक',
+			editorTitle: 'DocsMint एडिटर',
 			emojiTitle: 'इमोजी संग्रह',
-			emojiHint: 'कंपोनेंट टैग कॉपी करने के लिए किसी भी आइटम पर क्लिक करें।',
+			emojiHint: 'नीचे हर पैक के सभी इमोजी दिखाए गए हैं। टैग कॉपी करने के लिए क्लिक करें।',
+			searchEmoji: 'इमोजी खोजें...',
 			size: 'आकार',
 			source: 'स्रोत',
 			author: 'लेखक',
@@ -400,7 +597,6 @@
 			sheetBody: 'बंद करने के लिए Esc दबाएँ या बाहर टैप करें।',
 			copied: 'कॉपी हुआ!',
 			showingAll: 'सभी दिखा रहे हैं',
-			showingFirst: 'पहले दिखा रहे हैं',
 			of: 'में से',
 			navLabel: 'नेविगेशन',
 			language: 'भाषा',
@@ -409,7 +605,7 @@
 		ar: {
 			back: 'hiai.gg',
 			title: 'نظام التصميم HiAi-UI',
-			subtitle: 'اختبر السمات رباعية المحاور، وأكثر 10 لغات انتشاراً في العالم (مع دعم RTL)، و7 حزم إيموجي (Sensa وEmojiTwo 3D وملصقات Lark)، و24 علماً دائرياً وشريط الجوال السفلي.',
+			subtitle: 'اختبر السمات رباعية المحاور و10 لغات عالمية (مع RTL) و7 حزم إيموجي كاملة ومحرر DocsMint المباشر والنماذج والقوائم والنوافذ والتأكيدات.',
 			openSheet: 'فتح BottomSheet',
 			openDrawer: 'فتح القائمة',
 			previewDock: 'معاينة الشريط السفلي',
@@ -424,10 +620,13 @@
 			navFlags: 'الأعلام',
 			navCommerce: 'المتجر',
 			navEditorial: 'التحرير',
-			controlsTitle: 'التفاعل والنماذج',
+			controlsTitle: 'النماذج والتحقق',
+			overlaysTitle: 'القوائم والنوافذ والتأكيدات',
 			editorialTitle: 'التحرير والاقتباس',
+			editorTitle: 'محرر DocsMint',
 			emojiTitle: 'مجموعات الإيموجي',
-			emojiHint: 'انقر فوق أي عنصر لنسخ وسم المكوّن وتحديث المجموعة العالمية.',
+			emojiHint: 'تظهر جميع العناصر أدناه. انقر فوق أي عنصر لنسخ الوسم.',
+			searchEmoji: 'بحث في الإيموجي...',
 			size: 'الحجم',
 			source: 'المصدر',
 			author: 'المؤلف',
@@ -444,7 +643,6 @@
 			sheetBody: 'اضغط Esc أو انقر في الخارج للإغلاق.',
 			copied: 'تم النسخ!',
 			showingAll: 'عرض الكل',
-			showingFirst: 'عرض أول',
 			of: 'من',
 			navLabel: 'التنقل',
 			language: 'اللغة',
@@ -453,7 +651,7 @@
 		bn: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI ডিজাইন সিস্টেম',
-			subtitle: '৪-অক্ষের থিম, বিশ্বের শীর্ষ ১০টি ভাষা (RTL সহ), ৭টি ইমোজি প্যাক (Sensa, EmojiTwo 3D, Lark Stickers), ২৪টি গোল পতাকা ও মোবাইল ডক পরীক্ষা করুন।',
+			subtitle: '৪-অক্ষের থিম, ১০টি ভাষা (RTL সহ), ৭টি সম্পূর্ণ ইমোজি প্যাক, লাইভ DocsMint এডিটর, ফর্ম, ড্রপডাউন, ডায়ালগ ও কনফার্মেশন পরীক্ষা করুন।',
 			openSheet: 'BottomSheet খুলুন',
 			openDrawer: 'মেনু খুলুন',
 			previewDock: 'ডক দেখুন',
@@ -468,10 +666,13 @@
 			navFlags: 'পতাকা',
 			navCommerce: 'কমার্স',
 			navEditorial: 'সম্পাদকীয়',
-			controlsTitle: 'ফিডব্যাক ও ফর্ম',
+			controlsTitle: 'ফর্ম ও যাচাইকরণ',
+			overlaysTitle: 'ড্রপডাউন, মডাল ও নিশ্চিতকরণ',
 			editorialTitle: 'সম্পাদকীয় ব্লক',
+			editorTitle: 'DocsMint এডিটর',
 			emojiTitle: 'ইমোজি সংগ্রহ',
-			emojiHint: 'কম্পোনেন্ট ট্যাগ কপি করতে যেকোনো আইটেমে ক্লিক করুন।',
+			emojiHint: 'নিচে প্রতিটি প্যাকের সব ইমোজি দেখানো হচ্ছে। ক্লিক করে ট্যাগ কপি করুন।',
+			searchEmoji: 'ইমোজি খুঁজুন...',
 			size: 'আকার',
 			source: 'উৎস',
 			author: 'নির্মাতা',
@@ -488,7 +689,6 @@
 			sheetBody: 'বন্ধ করতে Esc চাপুন অথবা বাইরে ট্যাপ করুন।',
 			copied: 'কপি হয়েছে!',
 			showingAll: 'সবগুলো দেখানো হচ্ছে',
-			showingFirst: 'প্রথমটি দেখানো হচ্ছে',
 			of: 'এর মধ্যে',
 			navLabel: 'নেভিগেশন',
 			language: 'ভাষা',
@@ -497,7 +697,7 @@
 		id: {
 			back: 'hiai.gg',
 			title: 'Sistem Desain HiAi-UI',
-			subtitle: 'Uji tema 4 sumbu, 10 bahasa utama dunia (termasuk RTL), 7 paket emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 bendera bulat, dan dok seluler.',
+			subtitle: 'Uji tema 4 sumbu, 10 bahasa (termasuk RTL), 7 paket emoji lengkap, editor DocsMint langsung, formulir, dropdown, dialog & konfirmasi.',
 			openSheet: 'Buka BottomSheet',
 			openDrawer: 'Buka Menu',
 			previewDock: 'Pratinjau Dok',
@@ -512,10 +712,13 @@
 			navFlags: 'Bendera',
 			navCommerce: 'Komersial',
 			navEditorial: 'Editorial',
-			controlsTitle: 'Umpan Balik & Kontrol',
+			controlsTitle: 'Formulir & Validasi',
+			overlaysTitle: 'Dropdown, Modal & Konfirmasi',
 			editorialTitle: 'Editorial & Sitasi',
+			editorTitle: 'Editor DocsMint',
 			emojiTitle: 'Koleksi Emoji',
-			emojiHint: 'Klik item mana saja untuk menyalin tag komponen.',
+			emojiHint: 'Semua emoji ditampilkan di bawah. Klik item untuk menyalin tag komponen.',
+			searchEmoji: 'Cari emoji...',
 			size: 'Ukuran',
 			source: 'Sumber',
 			author: 'Pembuat',
@@ -532,7 +735,6 @@
 			sheetBody: 'Tekan Esc atau ketuk di luar untuk menutup.',
 			copied: 'Disalin!',
 			showingAll: 'Menampilkan semua',
-			showingFirst: 'Menampilkan pertama',
 			of: 'dari',
 			navLabel: 'Navigasi',
 			language: 'Bahasa',
@@ -575,29 +777,51 @@
 	const dockItems = $derived<MobileDockItem[]>([
 		{ id: 'overview', label: t.navOverview, href: '#overview', icon: Home },
 		{ id: 'controls', label: t.navControls, href: '#controls', icon: Layers },
+		{ id: 'editorial', label: t.navEditorial, href: '#editorial', icon: Newspaper },
 		{ id: 'emoji', label: t.navEmoji, href: '#emoji-showcase', icon: Sparkles },
 		{ id: 'flags', label: t.navFlags, href: '#flags-showcase', icon: FlagIcon },
 		{ id: 'commerce', label: t.navCommerce, href: '#commerce', icon: ShoppingBag, badge: compareItems.length || undefined },
-		{ id: 'editorial', label: t.navEditorial, href: '#editorial', icon: Newspaper },
 	]);
 
-	const currentEmojiMeta = $derived(
-		BUILTIN_EMOJI_PACKS.find((p) => p.id === activeEmojiPack) ?? BUILTIN_EMOJI_PACKS[0],
+	const currentEmojiSummary = $derived(
+		BUILTIN_EMOJI_PACK_META.find((p) => p.id === activeEmojiPack) ?? BUILTIN_EMOJI_PACK_META[0],
 	);
+
+	const currentEmojiPack = $derived(loadedPacks[activeEmojiPack]);
+
+	const visibleEmojiItems = $derived.by(() => {
+		const catalog = currentEmojiPack?.catalog ?? [];
+		const q = emojiSearch.trim().toLowerCase();
+		if (!q) return catalog;
+		return catalog.filter(
+			(item) => item.id.toLowerCase().includes(q) || item.label.toLowerCase().includes(q),
+		);
+	});
 
 	const selectedProducts = $derived(
 		PRODUCTS.filter((p) => compareItems.some((c) => c.id === p.id)),
 	);
 
-	function selectEmojiPack(id: string) {
+	async function selectEmojiPack(id: string) {
 		activeEmojiPack = id;
 		theme?.setEmojiSet(id);
+		if (loadedPacks[id]) return;
+		emojiLoading = true;
+		try {
+			const meta = await loadEmojiPack(id);
+			if (meta) {
+				loadedPacks = { ...loadedPacks, [id]: meta };
+			}
+		} finally {
+			emojiLoading = false;
+		}
 	}
 
 	async function copyShortcode(id: string) {
 		try {
 			await navigator.clipboard.writeText(`<Emoji name="${id}" set="${activeEmojiPack}" />`);
 			copiedEmoji = id;
+			toast.success(`Copied <Emoji name="${id}" set="${activeEmojiPack}" />`);
 			setTimeout(() => {
 				if (copiedEmoji === id) copiedEmoji = null;
 			}, 1400);
@@ -673,11 +897,11 @@
 	<TickerStrip
 		label={t.tickerLive}
 		items={[
-			'4-axis theming: mode × style × palette × font',
+			'Fast deep-imported Lucide icons & lazy emoji packs',
 			'24 WCAG AA dual-mode palettes (48 schemes)',
 			'Top 10 world languages (EN, PT, RU, ES, FR, ZH, HI, AR RTL, BN, ID)',
-			'7 emoji packs: Sensa Base, EmojiTwo 3D, Lark Stickers + 4 more',
-			'24 round SVG flags (zero duplicate IDs)',
+			'7 complete emoji packs (all items rendered, zero blank SVGs)',
+			'Live DocsMint TipTap v3.35 rich-text editor',
 			'Split / Left / Right FloatingContacts & ScrollToTop',
 		]}
 	/>
@@ -700,22 +924,14 @@
 					{t.subtitle}
 				</p>
 				<div class="flex flex-wrap items-center gap-2.5 pt-2">
-					<button
-						type="button"
-						onclick={() => (sheetOpen = true)}
-						class="rounded-[var(--radius-control)] bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-					>{t.openSheet}</button>
-					<button
-						type="button"
-						onclick={() => (drawerOpen = true)}
-						class="rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent"
-					>{t.openDrawer}</button>
-					<button
-						type="button"
+					<Button onclick={() => (sheetOpen = true)}>{t.openSheet}</Button>
+					<Button variant="outline" onclick={() => (drawerOpen = true)}>{t.openDrawer}</Button>
+					<Button
+						variant="outline"
+						class="hidden lg:inline-flex"
 						aria-pressed={previewDockOnDesktop}
 						onclick={() => (previewDockOnDesktop = !previewDockOnDesktop)}
-						class="hidden rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent lg:inline-flex"
-					>{previewDockOnDesktop ? t.hideDock : t.previewDock}</button>
+					>{previewDockOnDesktop ? t.hideDock : t.previewDock}</Button>
 					<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card p-1 text-xs" role="group" aria-label="Floating contacts placement">
 						<span class="px-2 font-medium text-muted-foreground">{t.floatingLabel}</span>
 						{#each [
@@ -741,62 +957,369 @@
 		</section>
 
 		<Reveal>
-			<section id="controls" class="grid gap-4 md:grid-cols-2">
-				<div class="hiai-surface space-y-4 p-5" data-slot="card">
-					<h2 class="text-lg font-semibold text-foreground">{t.controlsTitle}</h2>
-					<Alert variant="info" title="OSS Hygiene & WCAG AA">
-						All 48 palette schemes pass WCAG AA contrast verification. Zero private domain/IP leaks.
-					</Alert>
-					<ProgressBar label="Migration readiness" value={94} showValue />
-					<Field label="Email address" forId="pg-email" description="Top 10 world languages with dynamic LTR / RTL switching">
-						<input
-							id="pg-email"
-							type="email"
-							placeholder="you@example.com"
-							class="h-10 w-full rounded-[var(--radius-control)] border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						/>
+			<section id="controls" class="grid gap-4 lg:grid-cols-2">
+				<!-- Card 1: Validated Form & Inputs -->
+				<form class="hiai-surface space-y-4 p-5" data-slot="card" onsubmit={handleFormSubmit} novalidate>
+					<div class="flex items-center justify-between gap-2">
+						<h2 class="text-lg font-semibold text-foreground">{t.controlsTitle}</h2>
+						<span class="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-medium text-accent-foreground">Bits UI + Validation</span>
+					</div>
+
+					<FormNotification
+						kind={formBanner?.kind ?? 'info'}
+						message={formBanner?.message ?? null}
+						dismissible={true}
+						onDismiss={() => (formBanner = null)}
+					/>
+
+					<div class="grid gap-3 sm:grid-cols-2">
+						<Field label="Full name" forId="pg-name" required={true}>
+							<Input
+								id="pg-name"
+								bind:value={formName}
+								placeholder="Alex Rivera"
+								aria-invalid={formErrors.name ? 'true' : undefined}
+							/>
+							<FieldError message={formErrors.name} />
+						</Field>
+
+						<Field label="Email address" forId="pg-email" required={true}>
+							<Input
+								id="pg-email"
+								type="email"
+								bind:value={formEmail}
+								placeholder="alex@example.com"
+								aria-invalid={formErrors.email ? 'true' : undefined}
+							/>
+							<FieldError message={formErrors.email} />
+						</Field>
+					</div>
+
+					<div class="grid gap-3 sm:grid-cols-2">
+						<Field label="Bundle (Select)" forId="pg-select">
+							<SelectRoot type="single" bind:value={formPlan}>
+								<SelectTrigger id="pg-select" class="w-full" aria-label="Choose bundle">
+									<span>{selectedPlanLabel}</span>
+									<ChevronsUpDown class="h-4 w-4 opacity-50" aria-hidden="true" />
+								</SelectTrigger>
+								<SelectContent>
+									{#each PLAN_OPTIONS as opt (opt.value)}
+										<SelectItem value={opt.value} label={opt.label} />
+									{/each}
+								</SelectContent>
+							</SelectRoot>
+						</Field>
+
+						<Field label="Locale (Combobox)" forId="pg-combo">
+							<Combobox.Root type="single" bind:value={formLang} onOpenChange={(o) => { if (!o) comboboxQuery = ''; }}>
+								<div class="relative flex items-center">
+									<Combobox.Input
+										id="pg-combo"
+										class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 pr-8 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+										placeholder="Search 10 languages..."
+										oninput={(e) => (comboboxQuery = (e.currentTarget as HTMLInputElement).value)}
+									/>
+									<Combobox.Trigger class="absolute right-2 text-muted-foreground hover:text-foreground" aria-label="Toggle language list">
+										<ChevronsUpDown class="h-4 w-4" aria-hidden="true" />
+									</Combobox.Trigger>
+								</div>
+								<Combobox.Content>
+									{#each filteredLanguages as lang (lang.code)}
+										<Combobox.Item value={lang.code} label="{lang.name} ({lang.englishName})">
+											<span class="inline-flex items-center gap-2">
+												<Flag code={lang.code} size={15} decorative />
+												<span>{lang.name}</span>
+											</span>
+										</Combobox.Item>
+									{/each}
+								</Combobox.Content>
+							</Combobox.Root>
+						</Field>
+					</div>
+
+					<Field label="Project notes" forId="pg-notes">
+						<Textarea id="pg-notes" bind:value={formNotes} rows={2} placeholder="EN / PT / RU / العربية / 中文..." />
 					</Field>
-					<Disclosure title="Pluggable Emoji Registry">
-						Use <code>registerEmojiSet()</code> from <code>@hiai-gg/hiai-ui/emoji</code> to attach any custom SVG, WebP, or component emoji pack alongside the {BUILTIN_EMOJI_PACKS.length} bundled sets.
+
+					<div class="space-y-2">
+						<span class="text-xs font-medium text-foreground">Preferred surface style (RadioGroup)</span>
+						<RadioGroup bind:value={formStylePref} class="flex flex-wrap gap-4">
+							{#each [
+								{ id: 'hiai', label: 'HiAi Canon' },
+								{ id: 'glass', label: 'Glass' },
+								{ id: 'editorial', label: 'Editorial' },
+							] as item (item.id)}
+								<label class="inline-flex cursor-pointer items-center gap-2 text-xs text-foreground">
+									<RadioGroupItem value={item.id} />
+									<span>{item.label}</span>
+								</label>
+							{/each}
+						</RadioGroup>
+					</div>
+
+					<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+						<div class="space-y-1.5">
+							<label class="inline-flex cursor-pointer items-center gap-2 text-xs text-foreground">
+								<Checkbox bind:checked={formAgree} />
+								<span>Accept MIT OSS terms</span>
+							</label>
+							<FieldError message={formErrors.agree} />
+						</div>
+						<label class="inline-flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
+							<Switch bind:checked={formNewsletter} ariaLabel="Subscribe to release updates" />
+							<span>Release notes</span>
+						</label>
+					</div>
+
+					<div class="flex flex-wrap gap-2 pt-1">
+						<Button type="submit">
+							<Send class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+							Submit Form
+						</Button>
+						<Button
+							type="button"
+							variant="outline"
+							onclick={() => {
+								formName = '';
+								formEmail = '';
+								formNotes = '';
+								formAgree = false;
+								formErrors = {};
+								formBanner = null;
+							}}
+						>Reset</Button>
+					</div>
+				</form>
+
+				<!-- Card 2: Dropdowns, Popovers, Dialogs & Confirmations -->
+				<div class="hiai-surface space-y-4 p-5" data-slot="card">
+					<h2 class="text-lg font-semibold text-foreground">{t.overlaysTitle}</h2>
+					<Alert variant="info" title="Portal-Safe Overlays">
+						All Dropdowns, Selects, Comboboxes, Popovers, Dialogs, and ConfirmDialogs portal cleanly above sticky headers and floating docks.
+					</Alert>
+
+					<div class="flex flex-wrap gap-2.5">
+						<DropdownMenu.Root>
+							<DropdownMenu.Trigger>
+								{#snippet child({ props })}
+									<Button {...props} variant="outline">
+										<MoreHorizontal class="mr-1.5 h-4 w-4" aria-hidden="true" />
+										Actions Menu
+									</Button>
+								{/snippet}
+							</DropdownMenu.Trigger>
+							<DropdownMenu.Content>
+								<DropdownMenu.Item onSelect={() => toast.info('Duplicated draft')}>
+									<Copy class="mr-2 h-4 w-4" aria-hidden="true" />
+									<span>Duplicate item</span>
+								</DropdownMenu.Item>
+								<DropdownMenu.Item onSelect={() => (dialogOpen = true)}>
+									<FileText class="mr-2 h-4 w-4" aria-hidden="true" />
+									<span>Open modal dialog</span>
+								</DropdownMenu.Item>
+								<DropdownMenu.Separator />
+								<DropdownMenu.Item
+									class="text-destructive focus:text-destructive"
+									onSelect={() => (confirmDeleteOpen = true)}
+								>
+									<Trash2 class="mr-2 h-4 w-4" aria-hidden="true" />
+									<span>Delete workspace…</span>
+								</DropdownMenu.Item>
+							</DropdownMenu.Content>
+						</DropdownMenu.Root>
+
+						<Popover.Root>
+							<Popover.Trigger>
+								{#snippet child({ props })}
+									<Button {...props} variant="outline">
+										<SlidersHorizontal class="mr-1.5 h-4 w-4" aria-hidden="true" />
+										Popover
+									</Button>
+								{/snippet}
+							</Popover.Trigger>
+							<Popover.Content>
+								<div class="space-y-3">
+									<div>
+										<h3 class="text-sm font-semibold text-foreground">Quick Inspector</h3>
+										<p class="text-xs text-muted-foreground">Contextual settings anchored cleanly to its trigger.</p>
+									</div>
+									<label class="flex items-center justify-between text-xs text-foreground">
+										<span>Compact density</span>
+										<Switch bind:checked={popoverCompact} ariaLabel="Compact density" />
+									</label>
+									<Popover.Close>
+										{#snippet child({ props })}
+											<Button {...props} size="sm" variant="outline" class="w-full">Done</Button>
+										{/snippet}
+									</Popover.Close>
+								</div>
+							</Popover.Content>
+						</Popover.Root>
+
+						<Button variant="outline" onclick={() => (dialogOpen = true)}>
+							Open Dialog
+						</Button>
+
+						<Button onclick={() => (confirmPublishOpen = true)}>
+							<Rocket class="mr-1.5 h-4 w-4" aria-hidden="true" />
+							Confirm Publish
+						</Button>
+
+						<Button variant="destructive" onclick={() => (confirmDeleteOpen = true)}>
+							<AlertTriangle class="mr-1.5 h-4 w-4" aria-hidden="true" />
+							Delete (w/ Reason)
+						</Button>
+					</div>
+
+					<ProgressBar label="System readiness (UI + SDK parity)" value={96} showValue />
+
+					<Disclosure title="Keyboard & Dismissal Contract">
+						Every floating menu, popover, dialog, confirmation modal, and bottom sheet supports <code>Escape</code>, outside click/tap dismissal, and focus-visible rings matching the active theme palette.
 					</Disclosure>
+
+					<div class="flex flex-wrap gap-2 pt-1">
+						<Button size="sm" variant="secondary" onclick={() => toast.success('Saved successfully!')}>Toast Success</Button>
+						<Button size="sm" variant="secondary" onclick={() => toast.warning('Check unsaved changes')}>Toast Warning</Button>
+						<Button size="sm" variant="secondary" onclick={() => toast.error('Network request failed')}>Toast Error</Button>
+					</div>
+				</div>
+			</section>
+		</Reveal>
+
+		<!-- Editorial & LIVE DocsMint Rich-Text Editor -->
+		<Reveal delayMs={30}>
+			<section id="editorial" class="space-y-4">
+				<div class="hiai-surface overflow-hidden" data-slot="card">
+					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+						<div class="space-y-0.5">
+							<h2 class="text-lg font-bold text-foreground">{t.editorTitle}</h2>
+							<p class="text-xs text-muted-foreground">
+								Extracted from <a href="https://docsmint.com" target="_blank" rel="noopener noreferrer" class="text-primary underline">DocsMint</a> (TipTap v3.35 · ProseMirror · Markdown · JSON) — <span class="tabular-nums">{editorWordCount} words</span>
+							</p>
+						</div>
+						<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-muted/60 p-1 text-xs" role="tablist" aria-label="Editor view mode">
+							<button
+								type="button"
+								role="tab"
+								aria-selected={editorMode === 'visual'}
+								onclick={() => (editorMode = 'visual')}
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {editorMode === 'visual' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>
+								<Eye class="h-3.5 w-3.5" aria-hidden="true" />
+								Visual
+							</button>
+							<button
+								type="button"
+								role="tab"
+								aria-selected={editorMode === 'markdown'}
+								onclick={() => (editorMode = 'markdown')}
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {editorMode === 'markdown' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>
+								<FileText class="h-3.5 w-3.5" aria-hidden="true" />
+								Markdown
+							</button>
+							<button
+								type="button"
+								role="tab"
+								aria-selected={editorMode === 'json'}
+								onclick={() => (editorMode = 'json')}
+								class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {editorMode === 'json' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>
+								<Code class="h-3.5 w-3.5" aria-hidden="true" />
+								JSON
+							</button>
+						</div>
+					</div>
+
+					<div class="min-h-[340px] bg-background">
+						{#if editorError}
+							<div class="p-5">
+								<Alert variant="destructive" title="Editor failed to load">{editorError}</Alert>
+							</div>
+						{:else if !editorMod}
+							<div class="space-y-3 p-6">
+								<div class="h-8 w-2/3 animate-pulse rounded bg-muted"></div>
+								<div class="h-4 w-full animate-pulse rounded bg-muted"></div>
+								<div class="h-4 w-5/6 animate-pulse rounded bg-muted"></div>
+								<div class="h-4 w-4/6 animate-pulse rounded bg-muted"></div>
+							</div>
+						{:else if editorMode === 'visual'}
+							{@const EditorComp = editorMod.HiAiEditor}
+							<EditorComp
+								content={editorMarkdown}
+								contentJson={editorJson}
+								placeholder={editorMod.resolveEditorLabels(locale).placeholder}
+								onUpdate={(out) => {
+									editorMarkdown = out.markdown;
+									editorJson = out.json;
+								}}
+							/>
+						{:else if editorMode === 'markdown'}
+							{@const MdComp = editorMod.MarkdownToggle}
+							<MdComp
+								content={editorMarkdown}
+								onUpdate={(out) => {
+									editorMarkdown = out.markdown;
+									editorJson = out.json;
+								}}
+							/>
+						{:else}
+							{@const JsonComp = editorMod.JsonToggle}
+							<div class="p-4">
+								<JsonComp value={editorJson} />
+							</div>
+						{/if}
+					</div>
 				</div>
 
-				<div id="editorial" class="hiai-surface space-y-4 p-5" data-slot="card">
-					<h2 class="text-lg font-semibold text-foreground">{t.editorialTitle}</h2>
+				<div class="hiai-surface space-y-4 p-5" data-slot="card">
+					<h3 class="text-base font-semibold text-foreground">{t.editorialTitle}</h3>
 					<LeadStory
 						kicker="Architecture"
 						title="One design core across docs, admin dashboards, commerce, and newsrooms"
-						summary="Switching data-style swaps every card, popover, header, and mobile dock cleanly without duplicating components."
+						summary="Switching data-style swaps every card, popover, header, editor toolbar, and mobile dock cleanly without duplicating components."
 						author="HiAi-UI Core"
-						date="2026-12-25"
+						date="2026-12-26"
 					/>
 					<ProvenanceNote source="DocsMint Editor Extraction" updatedAt="v1.0" href="https://docsmint.com" />
 				</div>
 			</section>
 		</Reveal>
 
+		<!-- Emoji Collections (ALL items rendered, lazy loaded per pack!) -->
 		<Reveal delayMs={40}>
 			<section id="emoji-showcase" class="hiai-surface space-y-5 p-5 sm:p-6" data-slot="card">
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div class="space-y-1">
-						<h2 class="text-xl font-bold text-foreground">{t.emojiTitle} ({BUILTIN_EMOJI_PACKS.length})</h2>
+						<h2 class="text-xl font-bold text-foreground">{t.emojiTitle} ({BUILTIN_EMOJI_PACK_META.length})</h2>
 						<p class="text-xs text-muted-foreground">{t.emojiHint}</p>
 					</div>
-					<label class="flex items-center gap-2 text-xs text-muted-foreground">
-						<span>{t.size}: <strong class="tabular-nums text-foreground">{emojiSize}px</strong></span>
-						<input
-							type="range"
-							min="20"
-							max="72"
-							step="4"
-							bind:value={emojiSize}
-							class="w-28 accent-primary"
-						/>
-					</label>
+					<div class="flex flex-wrap items-center gap-3">
+						<div class="relative">
+							<Search class="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+							<input
+								type="search"
+								bind:value={emojiSearch}
+								placeholder={t.searchEmoji}
+								class="h-8 w-44 rounded-[var(--radius-control)] border border-input bg-background pl-8 pr-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+							/>
+						</div>
+						<label class="flex items-center gap-2 text-xs text-muted-foreground">
+							<span>{t.size}: <strong class="tabular-nums text-foreground">{emojiSize}px</strong></span>
+							<input
+								type="range"
+								min="20"
+								max="72"
+								step="4"
+								bind:value={emojiSize}
+								class="w-24 accent-primary"
+							/>
+						</label>
+					</div>
 				</div>
 
 				<div class="flex flex-wrap gap-2" role="tablist" aria-label={t.emojiTitle}>
-					{#each BUILTIN_EMOJI_PACKS as pack (pack.id)}
+					{#each BUILTIN_EMOJI_PACK_META as pack (pack.id)}
 						{@const isActive = activeEmojiPack === pack.id}
 						<button
 							type="button"
@@ -805,7 +1328,7 @@
 							onclick={() => selectEmojiPack(pack.id)}
 							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card text-foreground hover:bg-muted'}"
 						>
-							<Emoji name={pack.catalog[0]?.id ?? 'sparkles'} set={pack.id} size={18} />
+							<span class="text-sm leading-none" aria-hidden="true">{pack.previewChar}</span>
 							<span>{pack.label}</span>
 							<span class={isActive ? 'opacity-90' : 'text-muted-foreground'}>{pack.countLabel}</span>
 						</button>
@@ -815,47 +1338,48 @@
 				<div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3.5 py-2.5 text-xs">
 					<div class="space-y-0.5">
 						<div class="font-semibold text-foreground">
-							{currentEmojiMeta.label} — <span class="font-normal text-muted-foreground">{currentEmojiMeta.description}</span>
+							{currentEmojiSummary.label} — <span class="font-normal text-muted-foreground">{currentEmojiSummary.description}</span>
 						</div>
 						<div class="text-muted-foreground">
-							{t.author}: <span class="text-foreground">{currentEmojiMeta.author}</span> · {t.license}: <span class="font-medium text-foreground">{currentEmojiMeta.license}</span>
+							{t.author}: <span class="text-foreground">{currentEmojiSummary.author}</span> · {t.license}: <span class="font-medium text-foreground">{currentEmojiSummary.license}</span>
 						</div>
 					</div>
 					<a
-						href={currentEmojiMeta.sourceUrl}
+						href={currentEmojiSummary.sourceUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="font-medium text-primary underline"
 					>{t.source} ↗</a>
 				</div>
 
-				<div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
-					{#each currentEmojiMeta.catalog.slice(0, 60) as item (item.id)}
-						<button
-							type="button"
-							onclick={() => copyShortcode(item.id)}
-							title={item.label}
-							class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 text-foreground transition-colors hover:border-primary hover:bg-accent"
-						>
-							<Emoji name={item.id} set={currentEmojiMeta.id} size={emojiSize} />
-							<span class="w-full truncate text-center text-[10px] text-muted-foreground">
-								{copiedEmoji === item.id ? t.copied : item.id}
-							</span>
-						</button>
-					{/each}
-				</div>
+				{#if emojiLoading && !currentEmojiPack}
+					<div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
+						{#each Array(20) as _, i (i)}
+							<div class="h-16 animate-pulse rounded-[var(--radius-control)] border border-border bg-muted/60"></div>
+						{/each}
+					</div>
+				{:else}
+					<div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
+						{#each visibleEmojiItems as item (item.id)}
+							<button
+								type="button"
+								onclick={() => copyShortcode(item.id)}
+								title={item.label}
+								style="content-visibility: auto; contain-intrinsic-size: 72px 72px;"
+								class="flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card p-2.5 text-foreground transition-colors hover:border-primary hover:bg-accent"
+							>
+								<Emoji name={item.id} set={currentEmojiSummary.id} size={emojiSize} />
+								<span class="w-full truncate text-center text-[10px] text-muted-foreground">
+									{copiedEmoji === item.id ? t.copied : item.id}
+								</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
 
 				<p class="text-xs text-muted-foreground">
-					{#if currentEmojiMeta.catalog.length <= 60}
-						{t.showingAll} {currentEmojiMeta.catalog.length} — <strong>{currentEmojiMeta.label}</strong>.
-					{:else}
-						{t.showingFirst} 60 {t.of} {currentEmojiMeta.catalog.length} — <strong>{currentEmojiMeta.label}</strong>.
-					{/if}
+					{t.showingAll} <strong class="tabular-nums">{visibleEmojiItems.length}</strong> {t.of} <strong class="tabular-nums">{currentEmojiPack?.catalog.length ?? currentEmojiSummary.count}</strong> — <strong>{currentEmojiSummary.label}</strong>.
 				</p>
-
-				<Alert variant="warning" title="AssetPolish — Emoji Moments (CC0 1.0)">
-					<code>assetpolish.com/assets/colour-emotions</code> returns a Hostinger parked domain page. The adapter helper <code>createAssetPolishEmojiSet(&#123; baseUrl &#125;)</code> is ready in <code>@hiai-gg/hiai-ui/emoji</code>.
-				</Alert>
 			</section>
 		</Reveal>
 
@@ -1016,6 +1540,53 @@
 		</div>
 	</div>
 </MobileDrawer>
+
+<Dialog bind:open={dialogOpen}>
+	<DialogContent>
+		<DialogHeader>
+			<DialogTitle>Modal Dialog Demo</DialogTitle>
+			<DialogDescription>
+				Portaled cleanly to <code>document.body</code> with <code>z-index: 90</code>, backdrop blur, close button, and <code>Escape</code> dismissal.
+			</DialogDescription>
+		</DialogHeader>
+		<div class="space-y-3 py-2">
+			<Field label="Workspace name" forId="dlg-ws">
+				<Input id="dlg-ws" placeholder="e.g. product-docs" />
+			</Field>
+		</div>
+		<DialogFooter>
+			<Button variant="outline" onclick={() => (dialogOpen = false)}>Cancel</Button>
+			<Button
+				onclick={() => {
+					dialogOpen = false;
+					toast.success('Workspace settings saved');
+				}}
+			>Save changes</Button>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>
+
+<ConfirmDialog
+	bind:open={confirmPublishOpen}
+	title="Publish release draft?"
+	description="This demonstrates a standard non-destructive confirmation dialog with async busy state."
+	confirmLabel="Publish now"
+	busy={confirmBusy}
+	onConfirm={handlePublishConfirm}
+/>
+
+<ConfirmDialog
+	bind:open={confirmDeleteOpen}
+	variant="destructive"
+	title="Delete workspace?"
+	description="Destructive actions require an explicit reason before the confirm button unlocks."
+	confirmLabel="Delete workspace"
+	requireReason={true}
+	reasonLabel="Reason for deletion"
+	reasonPlaceholder="Explain why this workspace is being removed..."
+	busy={confirmBusy}
+	onConfirm={handleDeleteConfirm}
+/>
 
 <BottomSheet bind:open={compareOpen} title={t.compareTitle}>
 	{#if selectedProducts.length === 0}

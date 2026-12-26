@@ -91,7 +91,7 @@ describe("installed-package consumer contract (dist)", () => {
       expect(trigger).toBeDefined();
       await fireEvent.click(trigger!);
       await waitFor(() => {
-        expect(container.textContent ?? "").toContain("dist popover content");
+        expect(document.body.textContent ?? "").toContain("dist popover content");
       });
       const commandInput = container.querySelector('input[aria-label="Dist command"]');
       expect(commandInput).not.toBeNull();

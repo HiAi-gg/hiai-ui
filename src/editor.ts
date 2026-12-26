@@ -59,11 +59,18 @@ export {
 	installEditorScrollTopDock,
 } from "./editor/engine/editor-scroll-top-dock.js";
 
-// i18n (EN / PT / RU) & Extension Host API
+// i18n (Top 10 world languages) & Extension Host API
 export {
 	EDITOR_LABELS_EN,
 	EDITOR_LABELS_PT,
 	EDITOR_LABELS_RU,
+	EDITOR_LABELS_ES,
+	EDITOR_LABELS_FR,
+	EDITOR_LABELS_ZH,
+	EDITOR_LABELS_HI,
+	EDITOR_LABELS_AR,
+	EDITOR_LABELS_BN,
+	EDITOR_LABELS_ID,
 	resolveEditorLabels,
 	type EditorLabels,
 	type EditorLocale,

@@ -220,7 +220,7 @@
 			aria-label="Available languages"
 			dir={isRtl ? 'rtl' : 'ltr'}
 			class={cn(
-				'hiai-popover-surface absolute top-full mt-2 w-56 max-h-80 overflow-y-auto rounded-[var(--radius-control)] py-1 text-popover-foreground',
+				'absolute top-full mt-2 w-56 max-h-[28rem] overflow-y-auto rounded-[var(--radius-control)] border border-border bg-popover py-1 text-popover-foreground shadow-xl',
 				dropdownAlignClass
 			)}
 			style="z-index: var(--z-popover, 80);"

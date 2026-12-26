@@ -17,7 +17,7 @@
 		type EditorialDensity,
 	} from './palettes.js';
 	import { FONT_PRESETS, type FontPresetId } from '../lib/fonts.js';
-	import { BUILTIN_EMOJI_PACKS } from '../emoji/packs/index.js';
+	import { BUILTIN_EMOJI_PACK_META } from '../emoji/packs/meta.js';
 	import BottomSheet from '../mobile/BottomSheet.svelte';
 	import { portal } from '../lib/portal.js';
 	import { cn } from '../lib/utils.js';
@@ -228,7 +228,7 @@
 					Emoji Pack
 				</div>
 				<div class="grid grid-cols-2 gap-1.5">
-					{#each [{ id: 'native', label: 'System' }, ...BUILTIN_EMOJI_PACKS.map((p) => ({ id: p.id, label: p.label }))] as ep (ep.id)}
+					{#each [{ id: 'native', label: 'System' }, ...BUILTIN_EMOJI_PACK_META.map((p) => ({ id: p.id, label: p.label }))] as ep (ep.id)}
 						<button
 							type="button"
 							aria-pressed={ctx.emojiSet === ep.id}

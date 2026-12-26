@@ -1,10 +1,8 @@
-import { registerBuiltInEmojiPacks } from './packs/index.js';
-
-registerBuiltInEmojiPacks();
-
 export {
 	registerEmojiSet,
 	unregisterEmojiSet,
+	hasEmojiSet,
+	subscribeEmojiRegistry,
 	getEmojiSet,
 	listEmojiSets,
 	createUrlEmojiSet,
@@ -14,18 +12,16 @@ export {
 	type UrlEmojiSetConfig,
 } from './registry.js';
 export {
-	registerBuiltInEmojiPacks,
-	BUILTIN_EMOJI_PACKS,
-	SENSA_CATALOG,
-	EMOJITWO_CATALOG,
-	LARK_CATALOG,
-	DOTTO_CATALOG,
-	ICONIC_DRILLS_CATALOG,
-	BEEDII_CATALOG,
-	FUN_EMOJI_CATALOG,
-	createAssetPolishEmojiSet,
+	BUILTIN_EMOJI_PACK_META,
+	BUILTIN_EMOJI_PACK_IDS,
+	type EmojiPackSummary,
+} from './packs/meta.js';
+export {
+	loadEmojiPack,
+	loadAllEmojiPacks,
+	getLoadedEmojiPack,
+	isBuiltInEmojiPack,
 	type EmojiPackMeta,
-	type EmojiCatalogEntry,
-	type AssetPolishOptions,
-} from './packs/index.js';
+} from './packs/loaders.js';
+export type { EmojiCatalogEntry } from './packs/iconic-drills-data.js';
 export { default as Emoji } from './Emoji.svelte';

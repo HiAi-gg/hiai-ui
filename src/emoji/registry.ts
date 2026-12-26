@@ -1,7 +1,8 @@
 /**
  * @hiai-gg/hiai-ui — Pluggable Emoji Registry
- * Supports built-in packs (Dotto Pixel, Fun Emoji / DiceBear, Iconic Drills, Beedii Doodle),
- * system Unicode fallback, and custom packs via `registerEmojiSet()`.
+ * Supports 7 lazy-loaded built-in packs (Sensa Base, EmojiTwo 3D, Lark Stickers,
+ * Dotto Pixel, Fun Emoji / DiceBear, Iconic Drills, Beedii Doodle), system Unicode fallback,
+ * and custom packs via `registerEmojiSet()`.
  */
 import type { Component } from 'svelte';
 
@@ -55,6 +56,10 @@ export const DEFAULT_EMOJI_UNICODE: Readonly<Record<string, string>> = {
 	cool: '😎',
 	wink: '😉',
 	party: '🎉',
+	wave: '👋',
+	thumbsup: '👍',
+	flight: '✈️',
+	mindblown: '🤯',
 };
 
 const NATIVE_ADAPTER: EmojiSetAdapter = {
@@ -67,14 +72,33 @@ const NATIVE_ADAPTER: EmojiSetAdapter = {
 };
 
 const registry = new Map<string, EmojiSetAdapter>([['native', NATIVE_ADAPTER]]);
+const listeners = new Set<() => void>();
+
+function notifyRegistryChange(): void {
+	for (const fn of listeners) fn();
+}
+
+export function subscribeEmojiRegistry(fn: () => void): () => void {
+	listeners.add(fn);
+	return () => {
+		listeners.delete(fn);
+	};
+}
+
+export function hasEmojiSet(id: string): boolean {
+	return registry.has(id);
+}
 
 export function registerEmojiSet(adapter: EmojiSetAdapter): void {
 	registry.set(adapter.id, adapter);
+	notifyRegistryChange();
 }
 
 export function unregisterEmojiSet(id: string): boolean {
 	if (id === 'native') return false;
-	return registry.delete(id);
+	const deleted = registry.delete(id);
+	if (deleted) notifyRegistryChange();
+	return deleted;
 }
 
 export function getEmojiSet(id = 'native'): EmojiSetAdapter {

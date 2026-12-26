@@ -1,12 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import {
-	BUILTIN_EMOJI_PACKS,
-	createAssetPolishEmojiSet,
+	BUILTIN_EMOJI_PACK_META,
 	createUrlEmojiSet,
 	getEmojiSet,
 	listEmojiSets,
-	registerBuiltInEmojiPacks,
+	loadAllEmojiPacks,
 	registerEmojiSet,
 	unregisterEmojiSet,
 } from './index.js';
@@ -14,17 +13,18 @@ import Flag from '../flags/Flag.svelte';
 
 afterEach(cleanup);
 
-describe('Pluggable EmojiRegistry & 7 built-in packs (zero blank SVGs, unique IDs)', () => {
+describe('Pluggable EmojiRegistry & 7 lazy-loaded built-in packs', () => {
 	it('ships with native Unicode fallback', () => {
 		const native = getEmojiSet('native');
 		expect(native.resolve('rocket')).toEqual({ type: 'unicode', char: '🚀' });
 		expect(native.resolve('🔥')).toEqual({ type: 'unicode', char: '🔥' });
 	});
 
-	it('every single item across ALL 7 packs resolves cleanly with zero empty SVGs or raw colliding IDs', () => {
-		registerBuiltInEmojiPacks();
+	it('every single item across ALL 7 packs resolves cleanly via lazy loader with zero empty SVGs or raw colliding IDs', async () => {
+		const packs = await loadAllEmojiPacks();
 		const hasShapeRe = /<(path|rect|circle|polygon|ellipse|line)\b/i;
-		expect(BUILTIN_EMOJI_PACKS.map((p) => p.id)).toEqual([
+
+		expect(BUILTIN_EMOJI_PACK_META.map((p) => p.id)).toEqual([
 			'sensa',
 			'emojitwo',
 			'lark',
@@ -33,8 +33,9 @@ describe('Pluggable EmojiRegistry & 7 built-in packs (zero blank SVGs, unique ID
 			'iconic-drills',
 			'beedii',
 		]);
+		expect(packs.map((p) => p.id)).toEqual(BUILTIN_EMOJI_PACK_META.map((p) => p.id));
 
-		for (const pack of BUILTIN_EMOJI_PACKS) {
+		for (const pack of packs) {
 			const adapter = getEmojiSet(pack.id);
 			expect(pack.catalog.length).toBeGreaterThan(0);
 			for (const entry of pack.catalog) {
@@ -64,7 +65,7 @@ describe('Pluggable EmojiRegistry & 7 built-in packs (zero blank SVGs, unique ID
 			}
 		}
 
-		// Verify key shortcodes across the 3 newly added packs
+		// Verify key shortcodes across the 3 main packs
 		for (const slug of ['happy', 'fire', 'rocket', 'heart', 'party']) {
 			expect(getEmojiSet('sensa').resolve(slug).type, `sensa/${slug}`).toBe('svg');
 			expect(getEmojiSet('emojitwo').resolve(slug).type, `emojitwo/${slug}`).toBe('svg');
@@ -77,19 +78,6 @@ describe('Pluggable EmojiRegistry & 7 built-in packs (zero blank SVGs, unique ID
 		for (const slug of ['frown', 'relaxed', 'heart', 'rocket', 'sparkles', 'fire', 'check']) {
 			expect(getEmojiSet('beedii').resolve(slug).type, `beedii/${slug}`).toBe('svg');
 		}
-	});
-
-	it('provides ready AssetPolish adapter helper', () => {
-		const adapter = createAssetPolishEmojiSet({
-			baseUrl: 'https://cdn.example.com/assetpolish',
-			map: { hug: 'warm-hug' },
-		});
-		expect(adapter.resolve('hug')).toEqual({
-			type: 'img',
-			src: 'https://cdn.example.com/assetpolish/warm-hug.svg',
-			alt: 'hug',
-			pixelated: undefined,
-		});
 	});
 
 	it('registers and unregisters custom URL emoji packs cleanly', () => {
