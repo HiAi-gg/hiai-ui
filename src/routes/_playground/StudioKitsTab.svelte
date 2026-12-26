@@ -78,7 +78,7 @@
 
 	let filterChips = $state([
 		{ key: 'category', label: 'Category', value: 'Accounting' },
-		{ key: 'city', label: 'City', value: 'Tavira' },
+		{ key: 'city', label: 'City', value: 'Harbor City' },
 		{ key: 'lang', label: 'Language', value: 'EN / PT' },
 	]);
 
@@ -296,8 +296,8 @@
 					id: 'biz-1',
 					name: 'Costa Accounting',
 					category: 'Accounting',
-					city: 'Tavira',
-					region: 'Algarve',
+					city: 'Harbor City',
+					region: 'North Coast',
 					country: 'PT',
 					languages: ['en', 'pt'],
 					summary: 'Tax filing & bookkeeping for international founders.',
@@ -333,7 +333,7 @@
 					tour={{
 						id: 'tour-coast',
 						title: 'Southern Coast Slow Escape',
-						destination: 'Algarve, Portugal',
+						destination: 'North Coast, Coastal Region',
 						durationDays: 5,
 						priceLabel: '€890',
 						dates: ['2027-03-14', '2027-04-11'],

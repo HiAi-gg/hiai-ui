@@ -2,4 +2,4 @@
 
 ## Reporting a Vulnerability
 
-Email hi-ai@proton.me. Do not open public issues for security vulnerabilities.
+Email hi@hiai.gg. Do not open public issues for security vulnerabilities.

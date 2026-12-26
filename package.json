@@ -2,7 +2,8 @@
   "name": "@hiai-gg/hiai-ui",
   "version": "1.8.0",
   "license": "MIT",
-  "description": "Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 4-axis theming (mode × style × palette × font), HiAi-Sound mobile dock, floating stack, pluggable emoji registry, and extracted DocsMint TipTap editor.",
+  "homepage": "https://hiai.gg/ui",
+  "description": "Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 4-axis theming (11 styles × 38 WCAG AA palettes × 13 fonts), ThemeScope isolation, Studio/Discover/Hotspot/Directory/Travel kits, HiAi-Sound mobile dock, floating stack, pluggable emoji registry (Lark.Tours 60), and extracted DocsMint.com TipTap editor.",
   "files": [
     "dist/",
     "!dist/__tests__/",

@@ -41,9 +41,9 @@
 <section id="editorial" class="scroll-mt-24 space-y-5">
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div class="space-y-1">
-			<h2 class="text-xl font-bold text-foreground sm:text-2xl">DocsMint Rich-Text Editor &amp; Editorial</h2>
+			<h2 class="text-xl font-bold text-foreground sm:text-2xl">DocsMint.com Rich-Text Editor &amp; Editorial</h2>
 			<p class="text-xs text-muted-foreground sm:text-sm">
-				Extracted from <a href="https://docsmint.com" target="_blank" rel="noopener noreferrer" class="text-primary underline">DocsMint</a> (TipTap v3.35). Switch the emoji collection below — the toolbar picker and inline document emojis update immediately!
+				Extracted from <a href="https://docsmint.com" target="_blank" rel="noopener noreferrer" class="text-primary underline">DocsMint.com</a> (TipTap v3.35). Switch the emoji collection below — the toolbar picker and inline document emojis update immediately!
 			</p>
 		</div>
 		<span class="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold text-accent-foreground">
@@ -165,6 +165,6 @@
 			author="HiAi-UI Core"
 			date="2026-12-26"
 		/>
-		<ProvenanceNote source="DocsMint Editor Extraction" updatedAt="v1.6" href="https://docsmint.com" />
+		<ProvenanceNote source="DocsMint.com Editor Extraction" updatedAt="v1.8" href="https://docsmint.com" />
 	</div>
 </section>

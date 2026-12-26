@@ -160,11 +160,11 @@ The GitHub Actions workflow will automatically publish to npm when the tag is pu
 
 Key decisions documented in the codebase:
 
-- **Single source of truth for tokens** — `tokens.css` is the canonical source, extracted from hiai-docs
+- **Single source of truth for tokens** — `tokens.css` is the canonical source, extracted from DocsMint.com (`https://docsmint.com`)
 - **Zero-config consumption** — just import `tokens.css` and components work
 - **Deep-path imports for primitives** — enables tree-shaking and prevents pulling in unused dependencies
 - **Dark mode via `.dark` class** — standard Tailwind pattern, no custom theme switching logic
-- **Observe theme via `.theme-observe`** — specific theme for hiai-observe integration
+- **Observe theme via `.theme-observe`** — specific theme for HiAi-Observe integration
 
 ## Reporting Issues
 

@@ -1,4 +1,4 @@
-<!-- HiAiEditor.svelte — TipTap WYSIWYG editor wrapper with toolbar (canonical from hiai-docs) -->
+<!-- HiAiEditor.svelte — TipTap WYSIWYG editor wrapper with toolbar (canonical from DocsMint.com) -->
 <script lang="ts">
   import type { JSONContent } from "@tiptap/core";
   import { onDestroy, onMount, untrack } from "svelte";

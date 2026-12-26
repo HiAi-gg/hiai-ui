@@ -106,7 +106,7 @@
 	const MENU_DEMO_ITEMS: ReadonlyArray<CarouselMenuItem> = [
 		{ id: 'featured', label: 'Featured', subtitle: 'Curated picks', icon: Sparkles, count: 12 },
 		{ id: 'ui', label: 'Core UI', subtitle: 'Buttons, forms, dialogs', icon: Layers, count: 28 },
-		{ id: 'themes', label: 'Styles & Color', subtitle: '8 styles · 38 palettes', icon: Palette, badge: 'NEW' },
+		{ id: 'themes', label: 'Styles & Color', subtitle: '11 styles · 38 palettes', icon: Palette, badge: 'NEW' },
 		{ id: 'media', label: 'Photo & Video', subtitle: 'Carousels & players', icon: Film, count: 6 },
 		{ id: 'shop', label: 'Shop & Services', subtitle: 'Cards & full views', icon: ShoppingBag, count: 8 },
 		{ id: 'i18n', label: 'Global & RTL', subtitle: '10 langs · 24 flags', icon: Globe, count: 24 },

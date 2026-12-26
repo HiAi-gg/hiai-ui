@@ -1,4 +1,4 @@
-/** 24-language flag catalog (expatflow / webs LanguageSelector). Emoji only — no flagcdn. */
+/** 24-language flag catalog (ExpatFlow.com / webs LanguageSelector). Emoji only — no flagcdn. */
 
 export const FLAG_EMOJI: Record<string, string> = {
   en: "🇬🇧",

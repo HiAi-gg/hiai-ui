@@ -66,7 +66,7 @@
 			<div class="space-y-2">
 				<div class="text-xs font-bold uppercase tracking-wider text-primary">Tilt3dCard · 02</div>
 				<h3 class="text-lg font-extrabold text-foreground">Theme-Reactive</h3>
-				<p class="text-xs leading-relaxed text-muted-foreground">Automatically inherits <code>--surface-bg</code>, <code>--surface-border</code>, and <code>--surface-shadow</code> from all 8 styles.</p>
+				<p class="text-xs leading-relaxed text-muted-foreground">Automatically inherits <code>--surface-bg</code>, <code>--surface-border</code>, and <code>--surface-shadow</code> from all 11 styles.</p>
 			</div>
 		</Tilt3dCard>
 		<Tilt3dCard>

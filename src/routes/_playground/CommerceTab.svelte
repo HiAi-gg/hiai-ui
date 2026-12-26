@@ -75,7 +75,7 @@
 			price: '$49',
 			compareAtPrice: '$79',
 			badge: 'Popular',
-			subtitle: 'Tokens, 8 styles, 38 WCAG AA palettes',
+			subtitle: 'Tokens, 11 styles, 38 WCAG AA palettes',
 			rating: 4.9,
 			reviewCount: 128,
 			stockStatus: 'in-stock' as const,
@@ -350,7 +350,7 @@
 		{#if detailViewMode === 'product'}
 			<ProductDetail
 				title="HiAi-UI Studio Bundle"
-				subtitle="Unified Svelte 5 design system, 8 styles, 38 WCAG AA palettes & DocsMint editor."
+				subtitle="Unified Svelte 5 design system, 11 styles, 38 WCAG AA palettes & DocsMint.com editor."
 				badge="Best Seller"
 				price="$49"
 				compareAtPrice="$79"
@@ -364,7 +364,7 @@
 				description="Built for teams shipping multiple web and hybrid-mobile products from a single accessible core. Switch surface styles, palettes, scrollbars, fonts, and emoji packs at runtime without duplicating component code."
 				specs={[
 					{ label: 'Framework', value: 'Svelte 5 (Runes) + Tailwind CSS v4 + Bits UI' },
-					{ label: 'Themes', value: '8 styles × 38 dual-mode palettes (76 schemes)' },
+					{ label: 'Themes', value: '11 styles × 38 dual-mode palettes (76 schemes)' },
 					{ label: 'Languages', value: 'Top 10 world languages (with Arabic RTL)' },
 					{ label: 'License', value: 'MIT Open Source' },
 				]}

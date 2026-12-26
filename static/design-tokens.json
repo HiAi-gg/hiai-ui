@@ -1,7 +1,7 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
   "$name": "HiAi-UI W3C Design Tokens",
-  "$version": "1.0.0-alpha.1",
+  "$version": "1.8.0",
   "$description": "Portable design tokens for Web, Capacitor/Tauri Mobile, React Native, SwiftUI, Kotlin Compose, and Flutter.",
   "color": {
     "mint-canon": {
@@ -3548,6 +3548,21 @@
       "id": "pop",
       "label": "Pop 3D",
       "description": "Gen-Z tactile chunky candy cards with bouncy 3D press shadows"
+    },
+    {
+      "id": "chamfer",
+      "label": "Mech Chamfer",
+      "description": "45-degree clipped octagonal geometry with tactical HUD lines"
+    },
+    {
+      "id": "clay",
+      "label": "Clay Morph",
+      "description": "Inflated 3D soft-clay squircles with inner & outer depth"
+    },
+    {
+      "id": "wire",
+      "label": "Blueprint Wire",
+      "description": "Architectural drafting grid with hairline wireframe frames"
     }
   ],
   "scrollbarPresets": {

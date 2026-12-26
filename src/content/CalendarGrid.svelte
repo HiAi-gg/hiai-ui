@@ -1,6 +1,6 @@
 <!--
   @hiai-gg/hiai-ui/content — CalendarGrid
-  Monthly scheduling/content calendar grid absorbed from hiai-post.
+  Monthly scheduling/content calendar grid absorbed from HiAi-Post.
   Supports prev/next month, Today jump, date selection, and color-toned event pills.
 -->
 <script lang="ts">

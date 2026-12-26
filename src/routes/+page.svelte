@@ -213,14 +213,14 @@
 		},
 	]);
 
-	// Lazy DocsMint TipTap Editor
-	const INITIAL_DOC_MD = `# HiAi-UI & DocsMint Editor
+	// Lazy DocsMint.com TipTap Editor
+	const INITIAL_DOC_MD = `# HiAi-UI & DocsMint.com Editor
 
-Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](https://docsmint.com), and structured blocks.
+Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com](https://docsmint.com), and structured blocks.
 
-- 4-axis theming across 8 styles, 38 palettes (76 schemes), and 13 font presets
+- 4-axis theming across 11 styles, 38 palettes (76 schemes), and 13 font presets
 - 10 world languages with automatic **RTL** for Arabic
-- Emoji picker & inline nodes synced to your active emoji collection (including **Lark 60** from [lark.tours](https://lark.tours))
+- Emoji picker & inline nodes synced to your active emoji collection (including **Lark 60** from [Lark.Tours](https://lark.tours))
 
 > Click the sticker icon in the toolbar to insert emojis from the currently selected pack!
 `;
@@ -237,42 +237,42 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 		en: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'Unified Svelte 5 design system: clean workspaces for carousels, products & services, synced DocsMint editor, touch & keyboard ergonomics, 8 styles, and 38 WCAG AA palettes.',
+			subtitle: 'Unified Svelte 5 design system: Studio/Discover/Hotspot/Directory/Travel kits, carousels, products & services, synced DocsMint.com editor, 11 styles, and 38 WCAG AA palettes.',
 			lang: 'Language',
 			nav: 'Navigation',
 		},
 		pt: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'Sistema de design Svelte 5 unificado: carrosséis universais, produtos e serviços, editor DocsMint com emojis sincronizados, 8 estilos e 38 paletas WCAG AA.',
+			subtitle: 'Sistema de design Svelte 5 unificado: kits Studio/Discover/Hotspot/Directory/Travel, carrosséis, produtos e serviços, editor DocsMint.com sincronizado, 11 estilos e 38 paletas WCAG AA.',
 			lang: 'Idioma',
 			nav: 'Navegação',
 		},
 		ru: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'Единая дизайн-система на Svelte 5: универсальные карусели и меню-листалки, карточки и полные страницы товаров/услуг, редактор DocsMint с синхронными эмоджи, 8 стилей и 38 палитр WCAG AA.',
+			subtitle: 'Единая дизайн-система на Svelte 5: киты Studio/Discover/Hotspot/Directory/Travel, карусели, карточки и страницы товаров/услуг, редактор DocsMint.com с синхронными эмодзи, 11 стилей и 38 палитр WCAG AA.',
 			lang: 'Язык',
 			nav: 'Навигация',
 		},
 		es: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'Sistema de diseño Svelte 5 unificado: carruseles universales, productos y servicios, editor DocsMint sincronizado, 8 estilos y 38 paletas WCAG AA.',
+			subtitle: 'Sistema de diseño Svelte 5 unificado: kits Studio/Discover/Hotspot/Directory/Travel, carruseles, productos y servicios, editor DocsMint.com sincronizado, 11 estilos y 38 paletas WCAG AA.',
 			lang: 'Idioma',
 			nav: 'Navegación',
 		},
 		fr: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'Système de design Svelte 5 unifié : carrousels universels, produits et services, éditeur DocsMint synchronisé, 8 styles et 38 palettes WCAG AA.',
+			subtitle: 'Système de design Svelte 5 unifié : kits Studio/Discover/Hotspot/Directory/Travel, carrousels, produits et services, éditeur DocsMint.com synchronisé, 11 styles et 38 palettes WCAG AA.',
 			lang: 'Langue',
 			nav: 'Navigation',
 		},
 		ar: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI',
-			subtitle: 'نظام تصميم Svelte 5 موحّد: شرائح عرض شاملة، منتجات وخدمات، محرر DocsMint متزامن، 8 أنماط و38 لوحة ألوان متباينة.',
+			subtitle: 'نظام تصميم Svelte 5 موحّد: حزم Studio/Discover/Hotspot/Directory/Travel، شرائح عرض، منتجات وخدمات، محرر DocsMint.com متزامن، 11 نمطاً و38 لوحة ألوان متباينة.',
 			lang: 'اللغة',
 			nav: 'التنقل',
 		},
@@ -303,11 +303,11 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 		{ id: 'carousels' as WorkspaceId, icon: GalleryHorizontalEnd, title: 'Carousels & Menus', desc: 'Photo, video, quote & card carousels, lightbox, 5 pagination styles, and 4 scrollable menu bars.' },
 		{ id: 'map-data' as WorkspaceId, icon: MapIcon, title: 'Map, Globe & Charts', desc: 'Equal Earth, 3D Globe, Mercator, geodesic routes, Sparkline/Bar/Donut charts, Calendar, Dropzone & SplitPane.' },
 		{ id: 'commerce' as WorkspaceId, icon: ShoppingBag, title: 'Products & Services', desc: 'ProductCard, ServiceCard, full ProductDetail & ServiceDetail, CartDrawer, Matrix & Style Kits.' },
-		{ id: 'editor' as WorkspaceId, icon: Newspaper, title: 'DocsMint Editor', desc: 'Visual, Markdown & JSON editor with live emoji pack switching and inline vector emoji nodes.' },
+		{ id: 'editor' as WorkspaceId, icon: Newspaper, title: 'DocsMint.com Editor', desc: 'Visual, Markdown & JSON editor with live emoji pack switching and inline vector emoji nodes.' },
 		{ id: 'controls' as WorkspaceId, icon: Layers, title: 'Forms & Overlays', desc: 'Validated Bits UI forms, Select, Combobox, Dialog, ConfirmDialog, SearchModal & Shortcuts.' },
 		{ id: 'navigation' as WorkspaceId, icon: Smartphone, title: 'Mobile & Floating AI', desc: 'BottomDock (3 variants), swipeable Drawer & BottomSheet, Contacts, Feedback & AI windows.' },
 		{ id: 'motion-media' as WorkspaceId, icon: Film, title: 'Motion & Media FX', desc: 'ParallaxBand, Tilt3dCard, MarqueeStrip, NoiseOverlay, VideoShowcase & AudioPlayer.' },
-		{ id: 'emoji-flags' as WorkspaceId, icon: Sparkles, title: 'Emoji (7) & Flags (24)', desc: 'Own-style pack icons, 60 unified Lark stickers (lark.tours), shaped & glass SVG flags.' },
+		{ id: 'emoji-flags' as WorkspaceId, icon: Sparkles, title: 'Emoji (7) & Flags (24)', desc: 'Own-style pack icons, 60 unified Lark stickers (Lark.Tours), shaped & glass SVG flags.' },
 		{ id: 'legal-api' as WorkspaceId, icon: Cpu, title: 'Legal & AI / MCP API', desc: 'Synced cookie banner, 3-tab LegalTabs, Gemini/Claude/ChatGPT/MCP specs & W3C tokens.' },
 	] as const;
 
@@ -405,7 +405,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 			url: 'https://hiai.gg/ui',
 			codeRepository: 'https://github.com/HiAi-gg/hiai-ui',
 			license: 'https://opensource.org/licenses/MIT',
-			description: 'Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 8 surface styles, 38 WCAG AA dual-mode palettes (76 schemes), 13 font presets, universal carousels & menus, expanded product/service views, touch & keyboard helpers, 7 emoji packs (Lark 60), and synced DocsMint TipTap editor.',
+			description: 'Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 11 surface styles, 38 WCAG AA dual-mode palettes (76 schemes), 13 font presets, ThemeScope isolation, Studio/Discover/Hotspot/Directory/Travel kits, carousels, maps, charts, 7 emoji packs (Lark 60), and synced DocsMint.com TipTap editor.',
 			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 		},
 	];
@@ -514,7 +514,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 			return {
 				thinking: 'Mapped question to 4-axis token contract in src/theme/.',
 				content:
-					'## 4-Axis + Scrollbar Architecture\n\n- **`data-style`**: 8 styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`)\n- **`data-palette`**: **38** WCAG AA palettes (**76** dual-mode schemes)\n- **`data-font`**: **13** presets across 10 world languages\n- **`data-scrollbar`**: `thin` | `default` | `bold` | `accent` | `hidden`',
+					'## 4-Axis + Scrollbar Architecture\n\n- **`data-style`**: 11 styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`, `chamfer`, `clay`, `wire`)\n- **`data-palette`**: **38** WCAG AA palettes (**76** dual-mode schemes)\n- **`data-font`**: **13** presets across 10 world languages\n- **`data-scrollbar`**: `thin` | `default` | `bold` | `accent` | `hidden`',
 				citations: [{ label: 'HiAi-UI Playground', href: 'https://hiai.gg/ui#overview' }],
 				suggestions: ['What carousels are included?', 'How does editor emoji sync work?'],
 			};
@@ -523,10 +523,10 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 			return {
 				thinking: 'Inspected HiAiEmoji extension and EditorToolbar pack sync.',
 				content:
-					'### Synced Emoji Packs inside DocsMint Editor\n\nSwitching the active emoji pack updates **both** the toolbar emoji picker and every inline `HiAiEmoji` node inside the document.\n\n- **7 built-in packs** including **Lark Stickers (60 unified SVGs from lark.tours)**\n- Markdown export stays clean & portable.',
+					'### Synced Emoji Packs inside DocsMint.com Editor\n\nSwitching the active emoji pack updates **both** the toolbar emoji picker and every inline `HiAiEmoji` node inside the document.\n\n- **7 built-in packs** including **Lark Stickers (60 unified SVGs from Lark.Tours)**\n- Markdown export stays clean & portable.',
 				citations: [
 					{ label: 'Editor Workspace', href: 'https://hiai.gg/ui#editor' },
-					{ label: 'DocsMint', href: 'https://docsmint.com' },
+					{ label: 'DocsMint.com', href: 'https://docsmint.com' },
 				],
 				suggestions: ['What carousels are included?', 'How do 4-axis themes work?'],
 			};
@@ -534,7 +534,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 		return {
 			thinking: `Prepared response for "${userText}".`,
 			content:
-				`HiAi-UI v1.6 includes:\n\n- **\`@hiai-gg/hiai-ui/carousel\`**: universal Carousel, MediaCarousel (photo/video/quote/card + lightbox), CarouselMenu & CarouselPagination\n- **\`@hiai-gg/hiai-ui/commerce\`**: ProductCard, ServiceCard, full ProductDetail & ServiceDetail\n- **\`@hiai-gg/hiai-ui/interactions\`**: swipe, rovingTabindex, focusTrap & registerShortcuts`,
+				`HiAi-UI v1.8 includes:\n\n- **\`@hiai-gg/hiai-ui/studio\` & \`./hotspot\`**: SortableList drag-and-drop, ThemeScope isolation, interactive photo hotspots\n- **\`@hiai-gg/hiai-ui/discover\` / \`./directory\` / \`./travel\`**: modular vertical kits\n- **\`@hiai-gg/hiai-ui/carousel\` & \`./commerce\`**: universal carousels, ProductCard/ServiceCard v2 & details\n- **\`@hiai-gg/hiai-ui/interactions\`**: swipe, rovingTabindex, focusTrap & registerShortcuts`,
 			citations: [{ label: 'Carousels', href: 'https://hiai.gg/ui#carousels' }],
 			suggestions: ['How do 4-axis themes work?', 'How does editor emoji sync work?'],
 		};
@@ -628,8 +628,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 </script>
 
 <SeoHead
-	title="HiAi-UI — Svelte 5 Design System · 8 Styles · 38 Palettes · Carousels & DocsMint Editor"
-	description="Clean tabbed showcase for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk: universal carousels & menus, product & service cards/details, DocsMint editor with synced emoji packs, touch & keyboard ergonomics, 8 styles, 38 WCAG AA palettes (76 schemes), and 13 font presets."
+	title="HiAi-UI — Svelte 5 Design System · 11 Styles · 38 Palettes · Studio Kits & DocsMint.com Editor"
+	description="Unified OSS showcase for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk v1.8.0: 11 surface styles, 38 WCAG AA palettes (76 schemes), 13 font presets, ThemeScope isolation, Studio/Discover/Hotspot/Directory/Travel kits, carousels, maps, charts, and DocsMint.com editor with synced emoji packs."
 	canonical="https://hiai.gg/ui"
 	{locale}
 	jsonLd={SEO_JSON_LD}

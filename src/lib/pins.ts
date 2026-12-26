@@ -7,7 +7,7 @@
  */
 
 export const HIAI_UI_PACKAGE_NAME = "@hiai-gg/hiai-ui" as const;
-export const HIAI_UI_PACKAGE_VERSION = "0.2.0" as const;
+export const HIAI_UI_PACKAGE_VERSION = "1.8.0" as const;
 export const HIAI_UI_GITHUB_SLUG = "HiAi-gg/hiai-ui" as const;
 
 export const HIAI_UI_PIN_KINDS = [

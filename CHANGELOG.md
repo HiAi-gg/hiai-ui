@@ -5,6 +5,21 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-26
+
+### Added
+- **3 bold geometric surface styles (`11` total):** `chamfer` (Mech Chamfer), `clay` (Clay Morph), and `wire` (Blueprint Wire), alongside `hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, and `pop`.
+- **Isolated preview theming:** `ThemeScope` + `PortalTarget` context + iframe theme init helpers (`buildIframeThemeInitScript`, `applyThemeToIframe`).
+- **Modular subpath kits:** `@hiai-gg/hiai-ui/hotspot` (`HotspotImage`), `./studio` (`TemplatePicker`, `SortableList`, `ViewportSwitcher`, `SectionInspector`, `SaveStatusIndicator`, `RevisionHistory`, `PublishErrorBanner`), `./discover` (`DiscoverCard`, `DevicePreviewGallery`), `./directory` (`ActiveFilterChips`, `DirectoryBusinessCard`, `DirectoryResourceCard`), and `./travel` (`TourCard`, `ItineraryTimeline`, `TourInquiryForm`).
+- **Storefront v2 & privacy controls:** `StorefrontHeader`, `StorefrontHero`, `StorefrontCollection`, `ProductCard` v2 (`variant`, `offerUnavailable`, `affiliateDisclosure`, `favorite`), `PrivacyDataPanel`, and Clear/Delete Data drawer inside `AiAssistantWindow`.
+- **World Map, Charts & Carousels (v1.5–v1.7):** Zero-dep `InteractiveMap` (Equal Earth, 3D Globe, Mercator, wheel zoom), `Sparkline`/`BarChart`/`DonutChart`/`AreaChart` (1:1 SVG, unclipped hover), universal `Carousel`/`MediaCarousel`/`CarouselMenu`, and unified 60-sticker Lark set (`Lark.Tours`).
+- **DocsMint.com TipTap v3.35 editor & drag-and-drop:** Visual/Markdown/JSON modes with synced emoji packs, plus tilted white pencil **H** logo (`HiAiUiLogo`).
+
+### Fixed
+- Full-row pointer/touch drag-and-drop in `SortableList` and `HotspotImage` (`window` listeners, 4px click-vs-drag threshold, `position: absolute` ghost immune to `backdrop-filter`).
+- `DonutChart` hover ring clearance, `Sparkline`/`AreaChart` circular dot aspect ratio, `DatePicker`/`DateRangePicker` `Escape` dismissal, `360px`/`390px` horizontal overflow, and rapid theme-toggle view-transition error handling.
+- Cleaned internal docs, added `hi@hiai.gg` security/conduct contact, and updated playground SEO/manifests to `1.8.0` and `11 styles`.
+
 ## [0.2.0] - 2026-12-12
 
 - Move editor exports to the dedicated `/editor` entry so the root package loads in Vite SSR.

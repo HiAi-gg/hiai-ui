@@ -1,6 +1,6 @@
 /**
  * @hiai-gg/hiai-ui/emoji — Lark Stickers (60 unified illustrated die-cut SVG stickers)
- * Source: https://lark.tours
+ * Source: Lark.Tours (https://lark.tours)
  * Author: HiAi | License: MIT
  * Every sticker shares one cohesive blocky explorer-bird style (square eyes, golden hat,
  * brown backpack, thick white die-cut border). Zero external CDN dependency.

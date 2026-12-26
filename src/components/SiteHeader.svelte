@@ -7,7 +7,7 @@
 	 * Stripped of:
 	 *  - $app/state, $app/navigation, getContext('t'|'siteContent'), palettes,
 	 *    globalThemeState, nidoStructuredContentSeed (all webs-specific)
-	 *  - CrocoNav / HiaiLogo / Logo special-cases
+	 *  - Croco.Team nav / HiAiLogo / Logo special-cases
 	 *  - Style selector (department dropdown, palette switcher)
 	 *  - Page-driven URL query rewriting (design / style / lang persistence)
 	 *

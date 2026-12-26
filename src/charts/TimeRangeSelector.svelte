@@ -1,6 +1,6 @@
 <!--
   @hiai-gg/hiai-ui/charts — TimeRangeSelector
-  Compact segmented time-range selector absorbed from hiai-observe with roving tabindex.
+  Compact segmented time-range selector absorbed from HiAi-Observe with roving tabindex.
 -->
 <script lang="ts">
 	import { cn } from '../lib/utils.js';

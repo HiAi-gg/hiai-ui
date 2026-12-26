@@ -1,6 +1,6 @@
 {
   "name": "HiAi-UI",
-  "version": "1.0.0-alpha.1",
+  "version": "1.8.0",
   "license": "MIT",
   "homepage": "https://hiai.gg/ui",
   "docs": {
@@ -16,18 +16,18 @@
   "packages": {
     "ui": {
       "name": "@hiai-gg/hiai-ui",
-      "version": "1.0.0-alpha.1",
+      "version": "1.8.0",
       "repository": "https://github.com/HiAi-gg/hiai-ui",
       "install": "bun add @hiai-gg/hiai-ui"
     },
     "sdk": {
       "name": "@hiai-gg/hiai-sdk",
-      "version": "1.0.0",
+      "version": "1.8.0",
       "repository": "https://github.com/HiAi-gg/hiai-sdk",
       "install": "bun add @hiai-gg/hiai-sdk"
     }
   },
-  "styles": ["hiai", "glass", "material", "minimal", "brutal", "editorial", "cyber", "pop"],
+  "styles": ["hiai", "glass", "material", "minimal", "brutal", "editorial", "cyber", "pop", "chamfer", "clay", "wire"],
   "scrollbarPresets": ["thin", "default", "bold", "accent", "hidden"],
   "mobileDockVariants": ["scrollable", "bar", "floating-icons"],
   "languages": ["en", "pt", "ru", "es", "fr", "zh", "hi", "ar", "bn", "id"],
@@ -50,6 +50,11 @@
     "@hiai-gg/hiai-ui/styles/all-styles.css",
     "@hiai-gg/hiai-ui/styles/palettes/core.css",
     "@hiai-gg/hiai-ui/styles/palettes/extended.css",
+    "@hiai-gg/hiai-ui/hotspot",
+    "@hiai-gg/hiai-ui/studio",
+    "@hiai-gg/hiai-ui/discover",
+    "@hiai-gg/hiai-ui/directory",
+    "@hiai-gg/hiai-ui/travel",
     "@hiai-gg/hiai-ui/carousel",
     "@hiai-gg/hiai-ui/map",
     "@hiai-gg/hiai-ui/charts",

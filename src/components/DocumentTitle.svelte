@@ -1,5 +1,5 @@
 <!-- DocumentTitle.svelte — Editable title input with auto-save on blur -->
-<!-- Design canon: hiai-docs (projects/hiai-docs/frontend/src/lib/components/editor/DocumentTitle.svelte) -->
+<!-- Design canon: DocsMint.com (https://docsmint.com) -->
 <script lang="ts">
 const {
   title = "",

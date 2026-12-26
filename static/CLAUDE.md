@@ -23,6 +23,9 @@ Drop this file into your repository root for **Claude Code**, or upload it to **
 - Bottom mobile navigation: `MobileBottomDock` supports `variant="scrollable"`, `variant="bar"`, and `variant="floating-icons"` (plus `dismissible={true}`).
 - Every modal, sheet, drawer, tray, and cookie banner must include an explicit close (`×`) button and `Escape` dismissal.
 - Keep TipTap editor in lazy subpath `@hiai-gg/hiai-ui/editor` (emoji picker & inline `HiAiEmoji` nodes sync automatically with active `emojiSet`).
+- Use `<ThemeScope>` from `@hiai-gg/hiai-ui/theme` for isolated embedded previews so preview styles never mutate the host page or sibling previews.
+- Surface styles (11): `hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`, `chamfer`, `clay`, `wire`.
+- Studio/Discover/Hotspot/Directory/Travel kits: import from `@hiai-gg/hiai-ui/studio`, `./discover`, `./hotspot`, `./directory`, and `./travel`.
 - Carousels & carousel menus: import from `@hiai-gg/hiai-ui/carousel`.
 - Interactive world map & 3D globe: import from `@hiai-gg/hiai-ui/map` (contracts/math in `@hiai-gg/hiai-sdk/geo`).
 - Charts & analytics: import from `@hiai-gg/hiai-ui/charts`.

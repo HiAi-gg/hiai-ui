@@ -13,6 +13,7 @@
 - Gemini Rules: https://hiai.gg/ui/GEMINI.md
 - Claude Rules: https://hiai.gg/ui/CLAUDE.md
 - Rich-Text Editor Upstream: https://docsmint.com
+- Lark Sticker Pack Source: https://lark.tours
 
 ## Native Mobile Readiness
 - **Capacitor / Tauri Mobile / WebView**: Ready today (`@hiai-gg/hiai-ui` + `@hiai-gg/hiai-sdk/client`, safe-area insets, `touch-action: manipulation`, `overscroll-behavior: contain`).
@@ -21,7 +22,7 @@
 
 ## Packages
 
-- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), customizable scrollbars, 8 surface styles, 38 dual-mode WCAG AA palettes (76 schemes), 13 font presets, top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs (incl. unified 60-sticker Lark SVG set from lark.tours with own-style pack icons), shaped & glass inline SVG flags, mobile bottom dock (`scrollable` / `bar` / `floating-icons`) & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page, motion/parallax/video/audio/noise FX, cross-project kits (`TicketPanel`, `ColorWallTile`, `CartDrawer`, `ComparisonMatrix`, `FaqAccordion`, `NewsletterBanner`, `AffiliateDisclosure`, `TelemetryBar`, `SearchModal`, `AgeGate`), and extracted DocsMint TipTap v3.35 editor.
+- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), `ThemeScope` isolation, customizable scrollbars, 11 surface styles, 38 dual-mode WCAG AA palettes (76 schemes), 13 font presets, top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs (incl. unified 60-sticker Lark SVG set from Lark.Tours with own-style pack icons), shaped & glass inline SVG flags, mobile bottom dock (`scrollable` / `bar` / `floating-icons`, HiAi-Sound pattern) & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page & `PrivacyDataPanel`, Studio/Discover/Hotspot/Directory/Travel kits, motion/parallax/video/audio/noise FX, cross-project kits, and extracted DocsMint.com TipTap v3.35 editor.
 - `@hiai-gg/hiai-sdk`: Zero-Svelte TypeScript 6 contracts, client, server helpers, Project Machine wire contract, and shared preference schemas (`THEME_STYLES`, `SCROLLBAR_STYLES`, `FONT_PRESET_IDS`, `EMOJI_PACK_IDS`, `TOP_WORLD_LANGUAGES`).
 
 ## Quick Install
@@ -33,18 +34,23 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 ## Subpath Exports (`@hiai-gg/hiai-ui`)
 
 - `@hiai-gg/hiai-ui` — core components & UI primitives
-- `@hiai-gg/hiai-ui/theme` — `ThemeProvider`, `ThemeModeToggle`, `ThemeCustomizer`, palettes, init script
+- `@hiai-gg/hiai-ui/theme` — `ThemeProvider`, `ThemeScope`, `ThemeModeToggle`, `ThemeCustomizer`, palettes, init script
 - `@hiai-gg/hiai-ui/styles/tokens.css` — OKLCH tokens & customizable scrollbars
-- `@hiai-gg/hiai-ui/styles/all-styles.css` — all 8 surface styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`)
+- `@hiai-gg/hiai-ui/styles/all-styles.css` — all 11 surface styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`, `chamfer`, `clay`, `wire`)
 - `@hiai-gg/hiai-ui/styles/palettes/core.css` — 16 core dual-mode palettes
 - `@hiai-gg/hiai-ui/styles/palettes/extended.css` — 22 extended & bold Gen-Z dual-mode palettes
+- `@hiai-gg/hiai-ui/hotspot` — `HotspotImage` synchronized photo pins + accessible list, crop-safe 0..1 coordinates & drag reorder
+- `@hiai-gg/hiai-ui/studio` — `TemplatePicker`, `SortableList` (full-row drag-and-drop + keyboard), `ViewportSwitcher`, `SectionInspector`, `SaveStatusIndicator`, `RevisionHistory`, `PublishErrorBanner`
+- `@hiai-gg/hiai-ui/discover` — `DiscoverCard`, `DevicePreviewGallery`
+- `@hiai-gg/hiai-ui/directory` — `ActiveFilterChips`, `DirectoryBusinessCard`, `DirectoryResourceCard`
+- `@hiai-gg/hiai-ui/travel` — `TourCard`, `ItineraryTimeline`, `TourInquiryForm`
 - `@hiai-gg/hiai-ui/carousel` — `Carousel`, `MediaCarousel` (image/video/quote/card + lightbox), `CarouselMenu` (4 variants), `CarouselPagination` (5 variants)
 - `@hiai-gg/hiai-ui/map` — Zero-dep `InteractiveMap` (Equal Earth, 3D Orthographic Globe, Mercator), geodesic routes & location picker
 - `@hiai-gg/hiai-ui/charts` — Zero-dep `Sparkline`, `BarChart`, `DonutChart`, `TimeRangeSelector`
 - `@hiai-gg/hiai-sdk/geo` — Zod geospatial schemas & WGS-84 spherical geodesic math
 - `@hiai-gg/hiai-ui/commerce` — `ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`, `CartDrawer`, `ComparisonMatrix`, `ColorWallTile`
 - `@hiai-gg/hiai-ui/interactions` — `swipe`, `rovingTabindex`, `focusTrap`, `registerShortcuts`, `isEditableTarget`
-- `@hiai-gg/hiai-ui/editor` — DocsMint TipTap v3.35 rich-text editor (`HiAiEditor`, `MarkdownToggle`, `JsonToggle`, synced `HiAiEmoji` node)
+- `@hiai-gg/hiai-ui/editor` — DocsMint.com TipTap v3.35 rich-text editor (`HiAiEditor`, `MarkdownToggle`, `JsonToggle`, synced `HiAiEmoji` node)
 - `@hiai-gg/hiai-ui/emoji` — lazy-loaded 7 emoji packs (`sensa`, `emojitwo`, `lark`, `dotto`, `fun-emoji`, `iconic-drills`, `beedii`)
 - `@hiai-gg/hiai-ui/flags` — inline SVG flags (`shape="round" | "square" | "rect"`, `finish="flat" | "glass"`)
 - `@hiai-gg/hiai-ui/mobile` — `MobileBottomDock`, `MobileDrawer` (`side`, `variant`), `BottomSheet`

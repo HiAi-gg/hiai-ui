@@ -1,6 +1,6 @@
 <!--
   @hiai-gg/hiai-ui/chrome — SplitPane
-  Resizable horizontal or vertical split view absorbed from hiai-observe.
+  Resizable horizontal or vertical split view absorbed from HiAi-Observe.
   Supports pointer drag divider, keyboard arrow resize, and double-click reset to 50%.
 -->
 <script lang="ts">

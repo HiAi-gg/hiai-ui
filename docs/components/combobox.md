@@ -104,7 +104,7 @@ import * as Combobox from "@hiai-gg/hiai-ui/components/ui/combobox/index";
 
 Combobox has no `Empty` / `Loading` parts (unlike Command). Do not add an `options={[]}` convenience wrapper — that would diverge from the shipped bits-ui API.
 
-Consumer pattern (hiai-admin searchable tenant / user lists, currently still on Select):
+Consumer pattern (HiAi-Admin searchable tenant / user lists, currently still on Select):
 
 ```svelte
 <script lang="ts">
@@ -140,7 +140,7 @@ Consumer pattern (hiai-admin searchable tenant / user lists, currently still on 
 </Combobox.Root>
 ```
 
-Command palettes that need built-in empty/loading should keep using **Command** (`Command.Empty`, `Command.Loading`) as hiai-admin `CommandPalette.svelte` already does.
+Command palettes that need built-in empty/loading should keep using **Command** (`Command.Empty`, `Command.Loading`) as HiAi-Admin `CommandPalette.svelte` already does.
 
 ## Accessibility
 

@@ -76,7 +76,7 @@
 	const m = String(now.getMonth() + 1).padStart(2, '0');
 	const SAMPLE_EVENTS: ReadonlyArray<CalendarEvent> = [
 		{ id: 'ev1', date: `${y}-${m}-08`, title: 'Design Review', time: '10:00', tone: 'primary' },
-		{ id: 'ev2', date: `${y}-${m}-15`, title: 'v1.7 Release', time: '14:00', tone: 'success' },
+		{ id: 'ev2', date: `${y}-${m}-15`, title: 'v1.8 Release', time: '14:00', tone: 'success' },
 		{ id: 'ev3', date: `${y}-${m}-22`, title: 'Audit Window', time: '09:00', tone: 'warning' },
 		{ id: 'ev4', date: `${y}-${m}-26`, title: 'Token Sync', time: '16:30', tone: 'primary' },
 	];
@@ -203,7 +203,7 @@ console.log(km, formatCoords(-9.14, 38.72)); // 5416 "38.72° N, 9.14° W"`;
 					<div class="flex h-full flex-col justify-center gap-2 p-5">
 						<h4 class="text-sm font-bold text-foreground">Drag the divider or press Arrow keys</h4>
 						<p class="text-xs text-muted-foreground">
-							Absorbed from <code>hiai-observe</code>. Double-click the divider to reset cleanly to 50/50.
+							Absorbed from <code>HiAi-Observe</code>. Double-click the divider to reset cleanly to 50/50.
 						</p>
 					</div>
 				{/snippet}

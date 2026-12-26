@@ -13,7 +13,8 @@ Drop this file into your project root for **Google Gemini CLI**, **Antigravity**
   5. `@import "@hiai-gg/hiai-ui/styles/palettes/extended.css";`
   6. `@import "@hiai-gg/hiai-ui/styles/fonts.css";`
 - Always add `hiaiUi()` from `@hiai-gg/hiai-ui/vite` inside `vite.config.ts` to keep dev cold-starts under 1s.
-- Use 4-axis + scrollbar attributes on `<html>`: `data-mode`, `data-style` (`hiai|glass|material|minimal|brutal|editorial|cyber|pop`), `data-palette` (38 WCAG AA palettes / 76 schemes), `data-font` (13 presets), `data-scrollbar` (`thin|default|bold|accent|hidden`).
+- Use 4-axis + scrollbar attributes on `<html>`: `data-mode`, `data-style` (`hiai|glass|material|minimal|brutal|editorial|cyber|pop|chamfer|clay|wire`), `data-palette` (38 WCAG AA palettes / 76 schemes), `data-font` (13 presets), `data-scrollbar` (`thin|default|bold|accent|hidden`). Use `<ThemeScope>` for isolated embedded previews.
+- Studio, Discover, Hotspot, Directory & Travel kits live in `@hiai-gg/hiai-ui/studio`, `./discover`, `./hotspot`, `./directory`, and `./travel`.
 - Universal carousels & menus live in `@hiai-gg/hiai-ui/carousel`; touch swipe, roving tabindex, focus trap & shortcuts live in `@hiai-gg/hiai-ui/interactions`.
 - Zero-dep world map & 3D globe live in `@hiai-gg/hiai-ui/map` (matching Zod schemas & geodesic math in `@hiai-gg/hiai-sdk/geo`); SVG charts live in `@hiai-gg/hiai-ui/charts`.
 - Full product & service cards/details (`ProductCard`, `ServiceCard`, `ProductDetail`, `ServiceDetail`, `CartDrawer`, `ComparisonMatrix`) live in `@hiai-gg/hiai-ui/commerce`.

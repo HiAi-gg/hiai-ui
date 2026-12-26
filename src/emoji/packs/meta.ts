@@ -48,9 +48,9 @@ export const BUILTIN_EMOJI_PACK_META: ReadonlyArray<EmojiPackSummary> = [
 	{
 		id: 'lark',
 		label: 'Lark Stickers',
-		author: 'HiAi · lark.tours',
+		author: 'HiAi · Lark.Tours',
 		license: 'MIT',
-		description: 'Unified 60-sticker explorer-bird die-cut SVG set from lark.tours (square eyes, safari hat, crisp at any size)',
+		description: 'Unified 60-sticker explorer-bird die-cut SVG set from Lark.Tours (square eyes, safari hat, crisp at any size)',
 		count: 60,
 		countLabel: '60 unified SVGs',
 		previewChar: '👋',

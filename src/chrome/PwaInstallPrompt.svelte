@@ -1,6 +1,6 @@
 <!--
   @hiai-gg/hiai-ui/chrome — PwaInstallPrompt
-  Install banner absorbed from expatflow listening for `beforeinstallprompt`,
+  Install banner absorbed from ExpatFlow.com listening for `beforeinstallprompt`,
   persisting dismissal in localStorage, and supporting `preview` mode for demos.
 -->
 <script lang="ts">
