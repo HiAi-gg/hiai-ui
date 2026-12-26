@@ -20,7 +20,11 @@ export function runColorModeTransition(
 		typeof window.matchMedia === 'function' &&
 		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const doc = document as Document & {
-		startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+		startViewTransition?: (cb: () => void) => {
+			finished: Promise<void>;
+			ready?: Promise<void>;
+			updateCallbackDone?: Promise<void>;
+		};
 	};
 
 	if (reduced || typeof doc.startViewTransition !== 'function') {
@@ -39,9 +43,11 @@ export function runColorModeTransition(
 		apply();
 	});
 
+	void transition.ready?.catch(() => {});
+	void transition.updateCallbackDone?.catch(() => {});
 	void transition.finished
 		.catch(() => {
-			// Ignore aborted/timed-out view transitions in slow headless/mobile frames.
+			// Ignore aborted/timed-out view transitions in rapid toggles or slow frames.
 		})
 		.finally(() => {
 			root.classList.remove('theme-transitioning');

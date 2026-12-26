@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Eye, Star } from 'lucide-svelte';
+	import { Bookmark, Eye, Info, Star } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 
 	export interface ProductCardVariant {
@@ -34,6 +34,11 @@
 		quickViewLabel?: string;
 		onQuickView?: () => void;
 		layout?: 'vertical' | 'horizontal' | 'compact';
+		variant?: 'bold-grid' | 'editorial';
+		offerUnavailable?: boolean;
+		affiliateDisclosure?: string;
+		favorite?: boolean;
+		onToggleFavorite?: () => void;
 		class?: string;
 	}
 
@@ -57,6 +62,11 @@
 		quickViewLabel = 'Quick view',
 		onQuickView,
 		layout = 'vertical',
+		variant = 'bold-grid',
+		offerUnavailable = false,
+		affiliateDisclosure,
+		favorite = false,
+		onToggleFavorite,
 		class: className = '',
 	}: Props = $props();
 
@@ -79,9 +89,11 @@
 <article
 	data-slot="card"
 	data-layout={layout}
+	data-variant={variant}
 	class={cn(
 		'hiai-surface group overflow-hidden transition-all hover:-translate-y-0.5',
 		layout === 'horizontal' ? 'flex flex-col sm:flex-row' : 'flex flex-col',
+		variant === 'editorial' ? 'border border-border bg-accent/25' : 'border-2 border-foreground/85',
 		selected && 'ring-2 ring-primary',
 		className,
 	)}
@@ -105,6 +117,24 @@
 			<span class="absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
 				{badge}
 			</span>
+		{/if}
+		{#if onToggleFavorite}
+			<button
+				type="button"
+				onclick={onToggleFavorite}
+				aria-pressed={favorite}
+				aria-label={favorite ? `Remove ${title} from saved` : `Save ${title}`}
+				data-slot="product-favorite"
+				class={cn(
+					'absolute left-2.5 bottom-2.5 inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border backdrop-blur-md transition-colors',
+					favorite
+						? 'border-primary bg-primary text-primary-foreground'
+						: 'border-border/60 bg-background/85 text-foreground hover:border-primary',
+				)}
+				style="touch-action: manipulation;"
+			>
+				<Bookmark class={cn('h-3.5 w-3.5', favorite && 'fill-current')} aria-hidden="true" />
+			</button>
 		{/if}
 		{#if onQuickView}
 			<button
@@ -141,9 +171,9 @@
 			</div>
 
 			{#if href}
-				<a {href} class="text-base font-semibold text-foreground hover:text-primary">{title}</a>
+				<a {href} class={cn('text-foreground hover:text-primary', variant === 'editorial' ? 'font-serif text-lg italic leading-snug' : 'text-base font-bold')}>{title}</a>
 			{:else}
-				<h3 class={cn('font-semibold text-foreground', layout === 'compact' ? 'text-sm' : 'text-base')}>{title}</h3>
+				<h3 class={cn('text-foreground', variant === 'editorial' ? 'font-serif italic' : 'font-bold', layout === 'compact' ? 'text-sm' : variant === 'editorial' ? 'text-lg' : 'text-base')}>{title}</h3>
 			{/if}
 			{#if subtitle}
 				<p class="text-xs text-muted-foreground">{subtitle}</p>
@@ -179,11 +209,13 @@
 				{/if}
 			</div>
 			{#if onAction}
+				{@const disabledAction = stockStatus === 'out-of-stock' || offerUnavailable}
 				<button
 					type="button"
-					disabled={stockStatus === 'out-of-stock'}
+					disabled={disabledAction}
 					aria-pressed={selected}
 					onclick={onAction}
+					data-slot="product-action"
 					class={cn(
 						'min-h-[36px] rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45',
 						selected
@@ -191,8 +223,19 @@
 							: 'bg-primary text-primary-foreground hover:opacity-90',
 					)}
 					style="touch-action: manipulation;"
-				>{stockStatus === 'out-of-stock' ? 'Unavailable' : selected ? `✓ ${selectedLabel}` : actionLabel}</button>
+				>{disabledAction ? 'Unavailable' : selected ? `✓ ${selectedLabel}` : actionLabel}</button>
 			{/if}
 		</div>
+		{#if offerUnavailable}
+			<p class="text-[10px] font-medium text-muted-foreground" data-slot="product-offer-unavailable">
+				No active seller offer for this market.
+			</p>
+		{/if}
+		{#if affiliateDisclosure}
+			<p class="flex items-center gap-1 border-t border-border/60 pt-1.5 text-[10px] text-muted-foreground" data-slot="product-affiliate-disclosure">
+				<Info class="h-3 w-3 shrink-0" aria-hidden="true" />
+				<span>{affiliateDisclosure}</span>
+			</p>
+		{/if}
 	</div>
 </article>

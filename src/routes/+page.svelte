@@ -641,7 +641,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 
 <ReadingProgress />
 
-<div class="relative min-h-screen pb-28 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
+<div class="relative min-h-screen overflow-x-clip pb-28 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
 	<!-- Clean, Minimal Header -->
 	<header
 		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)]/95 backdrop-blur-md"
@@ -803,8 +803,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 				/>
 
 				<!-- 3-Column Clean Live Preview -->
-				<div class="grid gap-4 lg:grid-cols-3">
-					<div class="hiai-surface flex flex-col gap-3 p-4" data-slot="card">
+				<div class="grid min-w-0 gap-4 lg:grid-cols-3">
+					<div class="hiai-surface flex min-w-0 flex-col gap-3 overflow-hidden p-4" data-slot="card">
 						<div class="flex items-center justify-between">
 							<span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Live Carousel</span>
 							<button type="button" onclick={() => goToWorkspace('carousels')} class="text-xs font-semibold text-primary hover:underline">Open →</button>
@@ -826,7 +826,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 						layout="compact"
 						badge="Product Card"
 						title="Core Design Kit"
-						subtitle="8 styles · 38 palettes · 13 fonts"
+						subtitle="11 styles · 38 palettes · 13 fonts"
+						class="min-w-0"
 						price="$49"
 						compareAtPrice="$79"
 						rating={4.9}
@@ -852,6 +853,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint](ht
 						duration="2 weeks"
 						deliveryMode="Remote"
 						ctaLabel="Explore Services"
+						class="min-w-0"
 						onBook={() => goToWorkspace('commerce')}
 					/>
 				</div>

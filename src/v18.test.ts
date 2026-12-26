@@ -9,6 +9,7 @@ import AiAssistantWindow from './floating/AiAssistantWindow.svelte';
 import DirectoryResourceCard from './directory/DirectoryResourceCard.svelte';
 import TourInquiryForm from './travel/TourInquiryForm.svelte';
 import ThemeScope from './theme/ThemeScope.svelte';
+import ProductCard from './commerce/ProductCard.svelte';
 import { THEME_STYLES } from './theme/palettes.js';
 
 describe('HiAi-UI v1.8 verification', () => {
@@ -134,5 +135,28 @@ describe('HiAi-UI v1.8 verification', () => {
 		expect(onSubmit).toHaveBeenCalledTimes(1);
 		expect(onSubmit.mock.calls[0][0].email).toBeUndefined();
 		expect(onSubmit.mock.calls[0][0].marketingConsent).toBe(false);
+	});
+
+	it('ProductCard supports editorial variant, disabled seller offer, disclosure, and favorite toggle', async () => {
+		const onToggleFavorite = vi.fn();
+		const onAction = vi.fn();
+		const { container, getByText } = render(ProductCard, {
+			title: 'Ceramic Kettle',
+			price: '€68.00',
+			variant: 'editorial',
+			offerUnavailable: true,
+			affiliateDisclosure: 'Affiliate link disclosure.',
+			favorite: true,
+			onToggleFavorite,
+			onAction,
+		});
+		expect(container.querySelector('[data-variant="editorial"]')).not.toBeNull();
+		const actionBtn = container.querySelector('[data-slot="product-action"]') as HTMLButtonElement;
+		expect(actionBtn.disabled).toBe(true);
+		expect(getByText('Affiliate link disclosure.')).toBeTruthy();
+		const favBtn = container.querySelector('[data-slot="product-favorite"]') as HTMLButtonElement;
+		expect(favBtn.getAttribute('aria-pressed')).toBe('true');
+		await fireEvent.click(favBtn);
+		expect(onToggleFavorite).toHaveBeenCalledTimes(1);
 	});
 });
