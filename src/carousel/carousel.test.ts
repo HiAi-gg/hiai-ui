@@ -89,4 +89,49 @@ describe('MediaCarousel', () => {
 		await fireEvent.click(closeBtn);
 		expect(document.body.querySelector('[data-slot="media-carousel-lightbox"]')).toBeNull();
 	});
+
+	it('renders WCAG Pause/Play autoplay toggle without aria-pressed and progress bar when autoplay > 0', async () => {
+		vi.useFakeTimers();
+		try {
+			const onChange = vi.fn();
+			const { container } = render(MediaCarousel, {
+				slides: SLIDES,
+				loop: true,
+				autoplay: 3000,
+				pagination: 'dots',
+				slideEffect: 'depth',
+				onChange,
+			});
+
+			const toggle = container.querySelector('[data-slot="carousel-autoplay-toggle"]') as HTMLButtonElement;
+			expect(toggle).not.toBeNull();
+			expect(toggle.getAttribute('aria-label')).toBe('Pause autoplay');
+			expect(toggle.hasAttribute('aria-pressed')).toBe(false);
+
+			const bar = container.querySelector('[data-slot="carousel-autoplay-progress"]');
+			expect(bar).not.toBeNull();
+			expect(bar?.getAttribute('data-paused')).toBe('false');
+
+			// Slide FX data attribute attached
+			const slide0 = container.querySelector('[data-slide-index="0"]');
+			expect(slide0?.getAttribute('data-carousel-slide-fx')).toBe('depth');
+
+			// Pause toggles label and pauses progress bar
+			await fireEvent.click(toggle);
+			expect(toggle.getAttribute('aria-label')).toBe('Play autoplay');
+			const pausedBar = container.querySelector('[data-slot="carousel-autoplay-progress"]');
+			expect(pausedBar?.getAttribute('data-paused')).toBe('true');
+
+			// Resume and verify circular advance through slides 0 -> 1 -> 2 -> 0
+			await fireEvent.click(toggle);
+			await vi.advanceTimersByTimeAsync(3050);
+			expect(onChange).toHaveBeenCalledWith(1);
+			await vi.advanceTimersByTimeAsync(3050);
+			expect(onChange).toHaveBeenCalledWith(2);
+			await vi.advanceTimersByTimeAsync(3050);
+			expect(onChange).toHaveBeenCalledWith(0);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 });

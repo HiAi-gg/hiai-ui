@@ -247,9 +247,9 @@
 			<button
 				type="button"
 				onclick={onToggleAutoplay}
-				aria-label={autoplayPaused ? 'Resume autoplay' : 'Pause autoplay'}
-				aria-pressed={autoplayPaused}
-				class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				aria-label={autoplayPaused ? 'Play autoplay' : 'Pause autoplay'}
+				data-slot="carousel-autoplay-toggle"
+				class="hiai-btn-motion inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				style="touch-action: manipulation;"
 			>
 				{#if autoplayPaused}

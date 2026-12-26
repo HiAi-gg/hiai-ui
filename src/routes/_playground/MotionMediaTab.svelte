@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ParallaxBand, Tilt3dCard, MarqueeStrip } from '../../motion/index.js';
+	import { ParallaxBand, Reveal, ScrollScene, Tilt3dCard, MarqueeStrip } from '../../motion/index.js';
 	import { VideoShowcase, AudioPlayer } from '../../fx/index.js';
 	import { Button } from '../../components/ui/button/index.js';
 
@@ -9,14 +9,21 @@
 	}
 
 	let { showNoise, onToggleNoise }: Props = $props();
+
+	const SCROLL_PRESETS = [
+		{ preset: 'fade-up' as const, label: 'fade-up', desc: 'Smooth vertical rise tied to viewport entry.' },
+		{ preset: 'scale-in' as const, label: 'scale-in', desc: 'Subtle optical zoom from 92% to crisp 100%.' },
+		{ preset: 'clip-reveal' as const, label: 'clip-reveal', desc: 'Geometric inset curtain wipe on compositor.' },
+		{ preset: 'cinematic-zoom' as const, label: 'cinematic-zoom', desc: '3D perspective tilt settles flat as you scroll.' },
+	];
 </script>
 
-<section id="motion-media" class="scroll-mt-24 space-y-5">
+<section id="motion-media" class="scroll-mt-24 space-y-6">
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<div class="space-y-0.5">
-			<h2 class="text-xl font-bold text-foreground sm:text-2xl">Motion, Parallax &amp; Media Players</h2>
+			<h2 class="text-xl font-bold text-foreground sm:text-2xl">Motion, Parallax &amp; Scroll Video FX</h2>
 			<p class="text-xs text-muted-foreground sm:text-sm">
-				Scroll-driven parallax, pointer 3D tilt cards, infinite marquee, film-grain overlay, and keyboard-operable video &amp; audio players (all <code>prefers-reduced-motion</code> safe).
+				Native CSS Scroll-Driven Animations (<code>view-timeline</code>), multi-layer parallax, scroll-scrubbed reels, 3D tilt cards, and keyboard-operable video &amp; audio players.
 			</p>
 		</div>
 		<Button size="sm" variant="outline" aria-pressed={showNoise} onclick={onToggleNoise}>
@@ -27,32 +34,60 @@
 	<MarqueeStrip
 		items={[
 			'Liquid Glass',
+			'Mech Chamfer',
+			'Clay Morph',
+			'Blueprint Wire',
 			'Cyber Neon',
-			'Pop 3D',
-			'Brutal Ink',
 			'38 Palettes',
-			'13 Fonts',
-			'Universal Carousels',
-			'DocsMint Editor',
-			'7 Emoji Packs',
+			'Circular Autoplay',
+			'Scroll Video FX',
+			'DocsMint.com Editor',
 			'Touch & Keyboard Ready',
 		]}
 		speed={22}
 	/>
 
-	<ParallaxBand speed={44} class="p-6 sm:p-10">
+	<ParallaxBand depth="deep" class="p-8 sm:p-12">
 		<div class="mx-auto max-w-2xl space-y-3 text-center">
-			<span class="inline-flex rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary backdrop-blur-md">
-				Scroll-linked ParallaxBand
+			<span class="inline-flex rounded-full border border-border bg-card/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary backdrop-blur-md">
+				3-Layer Native ParallaxBand · Deep
 			</span>
 			<h3 class="text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
 				Depth that reacts to your scroll &amp; active palette
 			</h3>
 			<p class="text-sm text-muted-foreground">
-				GPU-composited <code>translate3d</code> layers blend seamlessly with Liquid Glass, Cyber Neon, and all 76 dual-mode color schemes.
+				Background aurora, midground floating geometry, and foreground typography shift at independent rates via native CSS <code>view-timeline</code> (zero scroll-jank).
 			</p>
 		</div>
 	</ParallaxBand>
+
+	<!-- Scroll-driven Reveal Preset Gallery -->
+	<div class="space-y-3">
+		<div class="flex items-center justify-between">
+			<h3 class="text-sm font-bold uppercase tracking-wider text-muted-foreground">Scroll-Driven Reveal Presets</h3>
+			<span class="font-mono text-[11px] text-primary">mode="scroll-driven"</span>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+			{#each SCROLL_PRESETS as sp (sp.preset)}
+				<Reveal mode="scroll-driven" preset={sp.preset}>
+					<div class="hiai-surface h-full space-y-2 p-4">
+						<span class="inline-flex rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] font-bold text-accent-foreground">
+							{sp.label}
+						</span>
+						<div class="text-sm font-bold text-foreground">Scroll Entry FX</div>
+						<p class="text-xs leading-relaxed text-muted-foreground">{sp.desc}</p>
+					</div>
+				</Reveal>
+			{/each}
+		</div>
+	</div>
+
+	<!-- Scroll-Scrubbed Video / Canvas Scene -->
+	<ScrollScene
+		badge="INTERACTIVE SCROLL VIDEO"
+		title="Scroll-scrubbed frame timeline & milestone reveal"
+		subtitle="Attach any MP4/WebM `videoSrc` to scrub real frames on scroll, or run this built-in zero-network Canvas 2D reel."
+	/>
 
 	<div class="grid gap-4 md:grid-cols-3">
 		<Tilt3dCard>

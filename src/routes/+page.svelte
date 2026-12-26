@@ -67,6 +67,8 @@
 	import FontHead from '../components/theme/FontHead.svelte';
 	import { MeshBackdrop, NoiseOverlay } from '../fx/index.js';
 	import Breadcrumbs from '../components/ui/navigation/Breadcrumbs.svelte';
+	import SearchBar from '../components/SearchBar.svelte';
+	import { ParallaxBand, Reveal, ScrollScene } from '../motion/index.js';
 	import { Button } from '../components/ui/button/index.js';
 	import { Input } from '../components/ui/input/index.js';
 	import { Field } from '../components/ui/field/index.js';
@@ -676,10 +678,12 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					type="button"
 					onclick={() => (searchOpen = true)}
 					aria-label="Search (Ctrl+K or Command+K)"
-					class="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+					class="hiai-expand-input inline-flex h-8 items-center justify-between gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs text-muted-foreground hover:border-primary hover:text-foreground active:scale-[0.97] md:w-32 md:hover:w-48 md:focus-visible:w-48"
 				>
-					<Search class="h-3.5 w-3.5" aria-hidden="true" />
-					<span class="hidden md:inline">Search</span>
+					<span class="inline-flex items-center gap-1.5">
+						<Search class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+						<span class="hidden md:inline">Search</span>
+					</span>
 					<kbd class="hidden rounded border border-border bg-muted px-1 font-mono text-[10px] md:inline">⌘K</kbd>
 				</button>
 				<button
@@ -746,7 +750,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 						<button
 							type="button"
 							onclick={() => applyPreset(mp.palette, mp.style, mp.font, mp.mode)}
-							class="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:bg-accent"
+							class="hiai-btn-motion inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm hover:border-primary hover:bg-accent hover:shadow-sm"
 						>
 							<span class="h-2.5 w-2.5 rounded-full border border-black/15" style="background-color: {mp.swatch};" aria-hidden="true"></span>
 							<span>{mp.label}</span>
@@ -791,16 +795,27 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 		<!-- Focused Workspace Content (OR Show All when toggled) -->
 		{#if !showAllSections && activeWorkspace === 'overview'}
 			<div class="space-y-6">
-				<TelemetryBar
-					status="MIT OSS · READY"
-					metrics={[
-						{ label: 'Active Style', value: theme?.style ?? 'hiai', tone: 'ok' },
-						{ label: 'Palette', value: theme?.palette ?? 'mint-canon' },
-						{ label: 'Font', value: theme?.font ?? 'hiai' },
-						{ label: 'Emoji Pack', value: activeEmojiPack, tone: 'ok' },
-						{ label: 'Mode', value: theme?.resolvedMode ?? 'light' },
-					]}
-				/>
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div class="min-w-0 flex-1">
+						<TelemetryBar
+							status="MIT OSS · READY"
+							metrics={[
+								{ label: 'Active Style', value: theme?.style ?? 'hiai', tone: 'ok' },
+								{ label: 'Palette', value: theme?.palette ?? 'mint-canon' },
+								{ label: 'Font', value: theme?.font ?? 'hiai' },
+								{ label: 'Emoji Pack', value: activeEmojiPack, tone: 'ok' },
+								{ label: 'Mode', value: theme?.resolvedMode ?? 'light' },
+							]}
+						/>
+					</div>
+					<SearchBar
+						placeholder="Focus to expand search..."
+						expandOnFocus={true}
+						compactClass="sm:w-52"
+						expandedClass="sm:w-80"
+						onSearch={(q) => toast.info(`Searching: ${q}`)}
+					/>
+				</div>
 
 				<!-- 3-Column Clean Live Preview -->
 				<div class="grid min-w-0 gap-4 lg:grid-cols-3">
@@ -809,7 +824,14 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 							<span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Live Carousel</span>
 							<button type="button" onclick={() => goToWorkspace('carousels')} class="text-xs font-semibold text-primary hover:underline">Open →</button>
 						</div>
-						<Carousel items={MINI_OVERVIEW_SLIDES} pagination="dots" controls="overlay" ariaLabel="Overview highlights">
+						<Carousel
+							items={MINI_OVERVIEW_SLIDES}
+							loop={true}
+							autoplay={4200}
+							pagination="dots"
+							controls="overlay"
+							ariaLabel="Overview highlights"
+						>
 							{#snippet slide(s)}
 								<div class="flex h-36 flex-col justify-between rounded-[var(--radius-card)] p-4 text-white" style="background: {s.grad};">
 									<span class="w-fit rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase backdrop-blur-sm">{s.tag}</span>
@@ -858,29 +880,58 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 					/>
 				</div>
 
-				<!-- Clean Jump Grid to All 8 Workspaces -->
+				<!-- Clean Jump Grid to All Workspaces -->
 				<div class="space-y-3">
 					<h2 class="text-sm font-bold uppercase tracking-wider text-muted-foreground">Browse All Modules (or press Alt+1..9)</h2>
 					<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-						{#each WORKSPACE_CARDS as card (card.id)}
+						{#each WORKSPACE_CARDS as card, idx (card.id)}
 							{@const CardIcon = card.icon}
-							<button
-								type="button"
-								onclick={() => goToWorkspace(card.id)}
-								class="hiai-surface group flex flex-col gap-2.5 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary"
-							>
-								<div class="flex items-center justify-between">
-									<span class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-accent text-accent-foreground">
-										<CardIcon class="h-4 w-4" aria-hidden="true" />
-									</span>
-									<ArrowRight class="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
-								</div>
-								<div class="text-sm font-bold text-foreground">{card.title}</div>
-								<p class="text-xs leading-relaxed text-muted-foreground">{card.desc}</p>
-							</button>
+							<Reveal preset="fade-up" delayMs={idx * 35} class="h-full">
+								<button
+									type="button"
+									onclick={() => goToWorkspace(card.id)}
+									class="hiai-surface hiai-btn-motion group flex h-full w-full flex-col gap-2.5 p-4 text-left hover:border-primary hover:shadow-md"
+								>
+									<div class="flex items-center justify-between">
+										<span class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] bg-accent text-accent-foreground transition-transform duration-200 group-hover:scale-110">
+											<CardIcon class="h-4 w-4" aria-hidden="true" />
+										</span>
+										<ArrowRight class="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
+									</div>
+									<div class="text-sm font-bold text-foreground">{card.title}</div>
+									<p class="text-xs leading-relaxed text-muted-foreground">{card.desc}</p>
+								</button>
+							</Reveal>
 						{/each}
 					</div>
 				</div>
+
+				<!-- Integrated Parallax & Scroll-Scrubbed Video/Element Showcase -->
+				<ParallaxBand depth="medium" class="p-6 sm:p-9">
+					<div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+						<div class="max-w-xl space-y-1.5">
+							<span class="inline-flex rounded-full border border-border bg-card/75 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary backdrop-blur-md">
+								Native Parallax · Scroll-Driven FX
+							</span>
+							<h2 class="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+								Fluid motion across every surface &amp; scroll step
+							</h2>
+							<p class="text-xs text-muted-foreground sm:text-sm">
+								Expanding search fields, tactile button morphs, circular autoplay carousels, multi-layer parallax, and scroll-scrubbed reels — all honoring <code>prefers-reduced-motion</code>.
+							</p>
+						</div>
+						<Button onclick={() => goToWorkspace('motion-media')}>
+							Explore Motion &amp; Video FX
+							<ArrowRight class="h-4 w-4 {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
+						</Button>
+					</div>
+				</ParallaxBand>
+
+				<ScrollScene
+					badge="SCROLL-SCRUBBED REEL"
+					title="Keep scrolling to scrub frame progress & unlock milestones"
+					subtitle="Works with any real MP4/WebM videoSrc or this zero-network theme-reactive Canvas 2D reel."
+				/>
 			</div>
 		{/if}
 

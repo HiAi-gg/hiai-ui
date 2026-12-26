@@ -159,6 +159,9 @@
 		<MediaCarousel
 			slides={MEDIA_SLIDES}
 			bind:index={mediaIdx}
+			loop={true}
+			autoplay={4500}
+			slideEffect="scale"
 			pagination={mediaPagination}
 			controls="overlay"
 			lightbox={true}
@@ -205,11 +208,13 @@
 		<div class="hiai-surface space-y-3 p-4 sm:p-5 lg:col-span-5" data-slot="card">
 			<div class="flex items-center justify-between gap-2">
 				<h3 class="text-sm font-bold text-foreground">3. Text / Quote Carousel</h3>
-				<span class="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">Bars + Header Arrows</span>
+				<span class="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">Autoplay Loop · Pause/Play</span>
 			</div>
 			<Carousel
 				items={TEXT_QUOTES}
 				bind:index={quoteIdx}
+				loop={true}
+				autoplay={5000}
 				controls="header"
 				pagination="bars"
 				ariaLabel="Quotes carousel"
@@ -227,7 +232,7 @@
 		<div class="hiai-surface space-y-3 p-4 sm:p-5 lg:col-span-7" data-slot="card">
 			<div class="flex items-center justify-between gap-2">
 				<h3 class="text-sm font-bold text-foreground">4. Multi-Card Rail (`layout="cards"`)</h3>
-				<span class="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">Responsive 1/2/3 cols</span>
+				<span class="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">Circular · Depth FX</span>
 			</div>
 			<Carousel
 				items={CARD_SLIDES}
@@ -236,7 +241,9 @@
 				visibleSlides={2}
 				controls="bottom"
 				pagination="fraction"
-				loop={false}
+				loop={true}
+				autoplay={4000}
+				slideEffect="depth"
 				ariaLabel="Feature cards carousel"
 			>
 				{#snippet slide(c)}

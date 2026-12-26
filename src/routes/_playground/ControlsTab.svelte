@@ -18,6 +18,7 @@
 	import ProgressBar from '../../components/ui/feedback/ProgressBar.svelte';
 	import Disclosure from '../../components/ui/disclosure/Disclosure.svelte';
 	import { Field, FieldError, FormNotification } from '../../components/ui/field/index.js';
+	import SearchBar from '../../components/SearchBar.svelte';
 	import { Button } from '../../components/ui/button/index.js';
 	import DatePicker from '../../components/DatePicker.svelte';
 	import DateRangePicker from '../../components/DateRangePicker.svelte';
@@ -126,6 +127,12 @@
 			dismissible={true}
 			onDismiss={() => (formBanner = null)}
 		/>
+
+		<div class="flex flex-wrap items-center gap-3 rounded-[var(--radius-control)] border border-border/70 bg-muted/25 p-3">
+			<div class="text-[11px] font-medium text-muted-foreground">Expanding inputs:</div>
+			<SearchBar placeholder="Click to expand..." expandOnFocus={true} compactClass="sm:w-44" expandedClass="sm:w-72" onSearch={(q) => toast.info(`Search: ${q}`)} />
+			<Input placeholder="Focus to widen..." expandOnFocus={true} aria-label="Expanding text input demo" />
+		</div>
 
 		<div class="grid gap-3 sm:grid-cols-2">
 			<Field label="Full name" forId="pg-name" required={true}>

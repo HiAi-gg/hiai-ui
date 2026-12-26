@@ -553,3 +553,246 @@ textarea {
 	width: 0;
 	height: 0;
 }
+
+/* ============================================================================
+ * Motion Tokens, Expanding Inputs, Tactile Buttons & Scroll-Driven Animations
+ * Compositor-friendly (transform, opacity, clip-path) & reduced-motion safe.
+ * ============================================================================ */
+
+.hiai-expand-input {
+	max-width: 100%;
+	transition:
+		width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+		max-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 180ms ease,
+		background-color 180ms ease,
+		box-shadow 220ms ease;
+}
+
+.hiai-btn-motion {
+	transition:
+		color 180ms ease,
+		background-color 180ms ease,
+		border-color 180ms ease,
+		box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hiai-btn-motion:not(:disabled):hover {
+		transform: translateY(-1px);
+	}
+	.hiai-btn-motion:not(:disabled):active {
+		transform: translateY(0) scale(0.97);
+	}
+	.hiai-btn-motion:not(:disabled):hover svg:last-child {
+		transform: translateX(1.5px);
+	}
+	:dir(rtl) .hiai-btn-motion:not(:disabled):hover svg:last-child {
+		transform: translateX(-1.5px);
+	}
+	.hiai-btn-motion:not(:disabled):hover svg:first-child:not(:last-child) {
+		transform: scale(1.06);
+	}
+}
+
+@keyframes hiai-autoplay-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.hiai-autoplay-progress {
+	transform-origin: left center;
+	animation: hiai-autoplay-progress var(--hiai-autoplay-ms, 4000ms) linear infinite;
+}
+:dir(rtl) .hiai-autoplay-progress {
+	transform-origin: right center;
+}
+.hiai-autoplay-progress[data-paused="true"] {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hiai-autoplay-progress {
+		animation: none;
+		transform: scaleX(1);
+	}
+}
+
+@keyframes hiai-reveal-fade-up {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 26px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-scale-in {
+	from {
+		opacity: 0;
+		transform: scale(0.92) translate3d(0, 14px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-slide-left {
+	from {
+		opacity: 0;
+		transform: translate3d(32px, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-slide-right {
+	from {
+		opacity: 0;
+		transform: translate3d(-32px, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-clip {
+	from {
+		opacity: 0.25;
+		clip-path: inset(14% 0% 0% 0% round var(--radius-card));
+		transform: translate3d(0, 18px, 0);
+	}
+	to {
+		opacity: 1;
+		clip-path: inset(0% 0% 0% 0% round var(--radius-card));
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-cinematic {
+	from {
+		opacity: 0.2;
+		transform: perspective(1000px) rotateX(9deg) scale(0.93) translate3d(0, 24px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: perspective(1000px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-carousel-slide-scale {
+	0% {
+		transform: scale(0.94);
+		opacity: 0.82;
+	}
+	50% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(0.94);
+		opacity: 0.82;
+	}
+}
+
+@keyframes hiai-carousel-slide-depth {
+	0% {
+		transform: perspective(900px) rotateY(4deg) scale(0.93);
+		opacity: 0.78;
+	}
+	50% {
+		transform: perspective(900px) rotateY(0deg) scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: perspective(900px) rotateY(-4deg) scale(0.93);
+		opacity: 0.78;
+	}
+}
+
+@keyframes hiai-parallax-shift {
+	from {
+		transform: translate3d(0, calc(var(--parallax-distance, 42px) * -1), 0);
+	}
+	to {
+		transform: translate3d(0, var(--parallax-distance, 42px), 0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		[data-scroll-reveal="fade-up"] {
+			animation: hiai-reveal-fade-up auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="scale-in"] {
+			animation: hiai-reveal-scale-in auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="slide-left"] {
+			animation: hiai-reveal-slide-left auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="slide-right"] {
+			animation: hiai-reveal-slide-right auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="clip-reveal"] {
+			animation: hiai-reveal-clip auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 88%;
+		}
+		[data-scroll-reveal="cinematic-zoom"] {
+			animation: hiai-reveal-cinematic auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 90%;
+		}
+
+		[data-carousel-slide-fx="scale"] {
+			animation: hiai-carousel-slide-scale auto linear both;
+			animation-timeline: view(inline);
+		}
+		[data-carousel-slide-fx="depth"] {
+			animation: hiai-carousel-slide-depth auto linear both;
+			animation-timeline: view(inline);
+		}
+
+		[data-parallax-native="true"] {
+			view-timeline: --hiai-parallax block;
+		}
+		[data-parallax-native="true"] [data-parallax-layer] {
+			animation: hiai-parallax-shift auto linear both;
+			animation-timeline: --hiai-parallax;
+			animation-range: entry 0% exit 100%;
+		}
+	}
+}
+
+/* Keep final states visible & calm when data-motion="none" is set explicitly */
+[data-motion="none"] [data-scroll-reveal],
+[data-motion="none"] [data-carousel-slide-fx],
+[data-motion="none"] [data-parallax-layer] {
+	animation: none !important;
+	opacity: 1 !important;
+	transform: none !important;
+	clip-path: none !important;
+}
+[data-motion="none"] .hiai-autoplay-progress {
+	animation: none !important;
+	transform: scaleX(1) !important;
+}

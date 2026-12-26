@@ -13,7 +13,7 @@
 <script lang="ts" generics="T = unknown">
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
-	import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-svelte';
+	import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Pause, Play } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
 	import { isEditableTarget } from '../lib/interactions/keyboard.js';
 	import CarouselPagination, {
@@ -33,6 +33,7 @@
 		gap?: string;
 		loop?: boolean;
 		autoplay?: number;
+		slideEffect?: 'none' | 'scale' | 'depth';
 		draggable?: boolean;
 		controls?: 'overlay' | 'header' | 'bottom' | 'none';
 		pagination?: CarouselPaginationVariant | 'none';
@@ -55,6 +56,7 @@
 		gap = '1rem',
 		loop = true,
 		autoplay = 0,
+		slideEffect = 'scale',
 		draggable = true,
 		controls = 'overlay',
 		pagination = 'dots',
@@ -517,6 +519,7 @@
 						aria-label={`${i + 1} of ${items.length}`}
 						data-slide-index={i}
 						data-active={i === index ? 'true' : 'false'}
+						data-carousel-slide-fx={slideEffect !== 'none' ? slideEffect : undefined}
 						class="hiai-carousel-slide"
 					>
 						{@render slide(item, i, i === index)}
@@ -528,9 +531,25 @@
 		</div>
 	</div>
 
+	{#if autoplay > 0 && totalSlides > 1}
+		<div
+			class="h-1 w-full overflow-hidden rounded-full bg-muted"
+			aria-hidden="true"
+		>
+			{#key `${index}-${autoplayPaused}`}
+				<div
+					data-slot="carousel-autoplay-progress"
+					data-paused={autoplayPaused || userHovered || userFocused || prefersReduced ? 'true' : 'false'}
+					class="hiai-autoplay-progress h-full w-full rounded-full bg-primary"
+					style="--hiai-autoplay-ms: {autoplay}ms;"
+				></div>
+			{/key}
+		</div>
+	{/if}
+
 	<p class="sr-only" role="status" aria-live="polite">{statusMessage}</p>
 
-	{#if pagination !== 'none' || controls === 'bottom'}
+	{#if pagination !== 'none' || controls === 'bottom' || (autoplay > 0 && totalSlides > 1)}
 		<div class="flex flex-wrap items-center justify-center gap-3">
 			{#if pagination !== 'none'}
 				<CarouselPagination
@@ -548,32 +567,50 @@
 					{autoplayPaused}
 					onToggleAutoplay={() => (autoplayPaused = !autoplayPaused)}
 				/>
-			{:else if controls === 'bottom' && totalSlides > 1}
+			{:else}
 				<div class="flex items-center gap-2">
-					<button
-						bind:this={prevBtnEl}
-						type="button"
-						onclick={prev}
-						disabled={!canPrev}
-						aria-label="Previous slide"
-						data-direction="previous"
-						class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						style="touch-action: manipulation;"
-					>
-						<ChevronLeft class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-					</button>
-					<button
-						bind:this={nextBtnEl}
-						type="button"
-						onclick={next}
-						disabled={!canNext}
-						aria-label="Next slide"
-						data-direction="next"
-						class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						style="touch-action: manipulation;"
-					>
-						<ChevronRight class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-					</button>
+					{#if controls === 'bottom' && totalSlides > 1}
+						<button
+							bind:this={prevBtnEl}
+							type="button"
+							onclick={prev}
+							disabled={!canPrev}
+							aria-label="Previous slide"
+							data-direction="previous"
+							class="hiai-btn-motion inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-primary hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							style="touch-action: manipulation;"
+						>
+							<ChevronLeft class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+						</button>
+						<button
+							bind:this={nextBtnEl}
+							type="button"
+							onclick={next}
+							disabled={!canNext}
+							aria-label="Next slide"
+							data-direction="next"
+							class="hiai-btn-motion inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-primary hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							style="touch-action: manipulation;"
+						>
+							<ChevronRight class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+						</button>
+					{/if}
+					{#if autoplay > 0 && totalSlides > 1}
+						<button
+							type="button"
+							onclick={() => (autoplayPaused = !autoplayPaused)}
+							aria-label={autoplayPaused ? 'Play autoplay' : 'Pause autoplay'}
+							data-slot="carousel-autoplay-toggle"
+							class="hiai-btn-motion inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							style="touch-action: manipulation;"
+						>
+							{#if autoplayPaused}
+								<Play class="h-3.5 w-3.5 translate-x-px" aria-hidden="true" />
+							{:else}
+								<Pause class="h-3.5 w-3.5" aria-hidden="true" />
+							{/if}
+						</button>
+					{/if}
 				</div>
 			{/if}
 		</div>

@@ -1,21 +1,53 @@
 <!--
-  @hiai-gg/hiai-ui/motion — Reveal (IntersectionObserver fade/rise, reduced-motion & tall-section safe)
-  Never traps tall sections (like editors or large galleries) at opacity: 0.
+  @hiai-gg/hiai-ui/motion — Reveal
+  Supports two modes:
+  - `observer` (default): IntersectionObserver fade/rise with safety timer so tall sections never stick at opacity: 0.
+  - `scroll-driven`: Native CSS Scroll-Driven `view(block)` scrubbing (`data-scroll-reveal`) with automatic
+    IntersectionObserver fallback for older browsers.
+  All presets respect `prefers-reduced-motion` and `[data-motion="none"]`.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '../lib/utils.js';
 
+	export type RevealPreset =
+		| 'fade-up'
+		| 'scale-in'
+		| 'slide-left'
+		| 'slide-right'
+		| 'clip-reveal'
+		| 'cinematic-zoom';
+
 	interface Props {
+		preset?: RevealPreset;
+		mode?: 'observer' | 'scroll-driven';
 		delayMs?: number;
 		immediate?: boolean;
 		children?: Snippet;
 		class?: string;
 	}
 
-	let { delayMs = 0, immediate = false, children, class: className = '' }: Props = $props();
+	let {
+		preset = 'fade-up',
+		mode = 'observer',
+		delayMs = 0,
+		immediate = false,
+		children,
+		class: className = '',
+	}: Props = $props();
+
 	let el = $state<HTMLDivElement | null>(null);
 	let shown = $state(false);
+	let nativeScrollDriven = $state(false);
+
+	const PRESET_HIDDEN_CLASSES: Record<RevealPreset, string> = {
+		'fade-up': 'opacity-0 translate-y-5',
+		'scale-in': 'opacity-0 scale-95 translate-y-3',
+		'slide-left': 'opacity-0 translate-x-6',
+		'slide-right': 'opacity-0 -translate-x-6',
+		'clip-reveal': 'opacity-0 translate-y-4',
+		'cinematic-zoom': 'opacity-0 scale-92 translate-y-5',
+	};
 
 	$effect(() => {
 		if (immediate) {
@@ -27,6 +59,17 @@
 			window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
 			typeof IntersectionObserver === 'undefined'
 		) {
+			shown = true;
+			return;
+		}
+
+		if (
+			mode === 'scroll-driven' &&
+			typeof CSS !== 'undefined' &&
+			typeof CSS.supports === 'function' &&
+			CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
+		) {
+			nativeScrollDriven = true;
 			shown = true;
 			return;
 		}
@@ -78,13 +121,19 @@
 <div
 	bind:this={el}
 	data-slot="reveal"
+	data-preset={preset}
+	data-scroll-reveal={mode === 'scroll-driven' ? preset : undefined}
 	data-revealed={shown ? 'true' : 'false'}
 	class={cn(
-		'transition-all duration-500 ease-out',
-		shown || immediate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
+		mode === 'scroll-driven' && nativeScrollDriven
+			? 'will-change-transform'
+			: [
+					'transition-[opacity,transform,clip-path] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+					shown || immediate ? 'opacity-100 translate-x-0 translate-y-0 scale-100' : PRESET_HIDDEN_CLASSES[preset],
+				],
 		className,
 	)}
-	style={delayMs ? `transition-delay: ${delayMs}ms;` : undefined}
+	style={delayMs && !(mode === 'scroll-driven' && nativeScrollDriven) ? `transition-delay: ${delayMs}ms;` : undefined}
 >
 	{@render children?.()}
 </div>

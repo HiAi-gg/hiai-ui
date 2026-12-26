@@ -42,6 +42,7 @@
 		controls?: 'overlay' | 'header' | 'bottom' | 'none';
 		loop?: boolean;
 		autoplay?: number;
+		slideEffect?: 'none' | 'scale' | 'depth';
 		lightbox?: boolean;
 		aspectClass?: string;
 		title?: string;
@@ -58,6 +59,7 @@
 		controls = 'overlay',
 		loop = true,
 		autoplay = 0,
+		slideEffect = 'scale',
 		lightbox = true,
 		aspectClass = 'aspect-[16/9]',
 		title,
@@ -132,6 +134,7 @@
 	{controls}
 	{loop}
 	{autoplay}
+	{slideEffect}
 	{title}
 	{ariaLabel}
 	thumbs={derivedThumbs}
