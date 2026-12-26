@@ -4,12 +4,27 @@
   Automatically clears BOTH `--bottom-nav-offset` (MobileBottomDock) and `--compare-tray-offset`
   (CompareTray) plus safe-area insets so floating controls NEVER collide on any viewport.
 -->
+<script lang="ts" module>
+	export type FloatingDockPosition = 'bottom-right' | 'bottom-left';
+	const FLOATING_DOCK_POSITION_KEY = Symbol('hiai-floating-dock-position');
+
+	import { getContext } from 'svelte';
+
+	export function getFloatingDockPosition(): (() => FloatingDockPosition) | undefined {
+		try {
+			return getContext<(() => FloatingDockPosition) | undefined>(FLOATING_DOCK_POSITION_KEY);
+		} catch {
+			return undefined;
+		}
+	}
+</script>
+
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { setContext, type Snippet } from 'svelte';
 	import { cn } from '../lib/utils.js';
 
 	interface Props {
-		position?: 'bottom-right' | 'bottom-left';
+		position?: FloatingDockPosition;
 		children?: Snippet;
 		class?: string;
 	}
@@ -19,6 +34,8 @@
 		children,
 		class: className = '',
 	}: Props = $props();
+
+	setContext(FLOATING_DOCK_POSITION_KEY, () => position);
 </script>
 
 <div

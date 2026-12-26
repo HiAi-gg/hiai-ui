@@ -56,6 +56,46 @@ export const FLAG_COUNTRY: Record<string, string> = {
 
 export const CANON_LANGUAGE_CODES = Object.keys(FLAG_EMOJI);
 
+export type WorldLocaleCode =
+  | 'en'
+  | 'pt'
+  | 'ru'
+  | 'es'
+  | 'fr'
+  | 'zh'
+  | 'hi'
+  | 'ar'
+  | 'bn'
+  | 'id';
+
+export interface WorldLanguageDef {
+  code: WorldLocaleCode;
+  name: string;
+  englishName: string;
+  dir: 'ltr' | 'rtl';
+}
+
+export const RTL_LANGUAGE_CODES: ReadonlySet<string> = new Set(['ar', 'he', 'ur', 'fa']);
+
+/** Top 10 world languages (keeping EN, PT, RU primary at the top). */
+export const TOP_WORLD_LANGUAGES: ReadonlyArray<WorldLanguageDef> = [
+  { code: 'en', name: 'English', englishName: 'English', dir: 'ltr' },
+  { code: 'pt', name: 'Português', englishName: 'Portuguese', dir: 'ltr' },
+  { code: 'ru', name: 'Русский', englishName: 'Russian', dir: 'ltr' },
+  { code: 'es', name: 'Español', englishName: 'Spanish', dir: 'ltr' },
+  { code: 'fr', name: 'Français', englishName: 'French', dir: 'ltr' },
+  { code: 'zh', name: '中文', englishName: 'Chinese (Simplified)', dir: 'ltr' },
+  { code: 'hi', name: 'हिन्दी', englishName: 'Hindi', dir: 'ltr' },
+  { code: 'ar', name: 'العربية', englishName: 'Arabic', dir: 'rtl' },
+  { code: 'bn', name: 'বাংলা', englishName: 'Bengali', dir: 'ltr' },
+  { code: 'id', name: 'Bahasa Indonesia', englishName: 'Indonesian', dir: 'ltr' },
+];
+
+export function getLanguageDir(code: string): 'ltr' | 'rtl' {
+  const base = code.trim().toLowerCase().split(/[-_]/)[0];
+  return RTL_LANGUAGE_CODES.has(base) ? 'rtl' : 'ltr';
+}
+
 /** 24-language catalog for `<LanguageSelector>` / `<PublicPage locales>`. Native names. */
 export const CANON_LANGUAGES: { code: string; name: string }[] = [
   { code: 'en', name: 'English' },

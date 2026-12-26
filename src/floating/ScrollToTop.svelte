@@ -6,12 +6,14 @@
 <script lang="ts">
 	import { ArrowUp } from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import type { FloatingDockPosition } from './FloatingDock.svelte';
 
 	interface Props {
 		threshold?: number;
 		scrollTarget?: HTMLElement | null;
 		showProgress?: boolean;
 		standalone?: boolean;
+		position?: FloatingDockPosition;
 		ariaLabel?: string;
 		class?: string;
 	}
@@ -21,6 +23,7 @@
 		scrollTarget = null,
 		showProgress = true,
 		standalone = false,
+		position = 'bottom-right',
 		ariaLabel = 'Scroll to top',
 		class: className = '',
 	}: Props = $props();
@@ -75,11 +78,11 @@
 		data-slot="scroll-to-top"
 		class={cn(
 			'hiai-popover-surface pointer-events-auto relative inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-			standalone && 'fixed right-4 z-[var(--z-floating)]',
+			standalone && (position === 'bottom-left' ? 'fixed left-4 z-[var(--z-floating)]' : 'fixed right-4 z-[var(--z-floating)]'),
 			className,
 		)}
 		style={standalone
-			? 'bottom: calc(1rem + var(--bottom-nav-offset, 0px) + env(safe-area-inset-bottom));'
+			? 'bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));'
 			: undefined}
 	>
 		{#if showProgress}

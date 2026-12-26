@@ -14,16 +14,25 @@ import Flag from '../flags/Flag.svelte';
 
 afterEach(cleanup);
 
-describe('Pluggable EmojiRegistry & 4 built-in packs (zero blank SVGs)', () => {
+describe('Pluggable EmojiRegistry & 7 built-in packs (zero blank SVGs, unique IDs)', () => {
 	it('ships with native Unicode fallback', () => {
 		const native = getEmojiSet('native');
 		expect(native.resolve('rocket')).toEqual({ type: 'unicode', char: '🚀' });
 		expect(native.resolve('🔥')).toEqual({ type: 'unicode', char: '🔥' });
 	});
 
-	it('every single item across ALL 4 packs resolves non-empty SVG or clean font-glyph without VS16', () => {
+	it('every single item across ALL 7 packs resolves cleanly with zero empty SVGs or raw colliding IDs', () => {
 		registerBuiltInEmojiPacks();
 		const hasShapeRe = /<(path|rect|circle|polygon|ellipse|line)\b/i;
+		expect(BUILTIN_EMOJI_PACKS.map((p) => p.id)).toEqual([
+			'sensa',
+			'emojitwo',
+			'lark',
+			'dotto',
+			'fun-emoji',
+			'iconic-drills',
+			'beedii',
+		]);
 
 		for (const pack of BUILTIN_EMOJI_PACKS) {
 			const adapter = getEmojiSet(pack.id);
@@ -36,6 +45,13 @@ describe('Pluggable EmojiRegistry & 4 built-in packs (zero blank SVGs)', () => {
 						hasShapeRe.test(res.html),
 						`${pack.id}/${entry.id} must have visible vector shapes`,
 					).toBe(true);
+					if (pack.id === 'sensa' || pack.id === 'emojitwo') {
+						expect(res.html, `${pack.id}/${entry.id} raw id="a"`).not.toContain('id="a"');
+						expect(res.html, `${pack.id}/${entry.id} raw paint0_linear`).not.toContain('id="paint0_linear"');
+					}
+				} else if (res.type === 'img') {
+					expect(res.src.startsWith('data:image/webp;base64,'), `${pack.id}/${entry.id} webp URI`).toBe(true);
+					expect(res.src.length, `${pack.id}/${entry.id} non-empty base64`).toBeGreaterThan(500);
 				} else if (res.type === 'font-glyph') {
 					expect(
 						res.char.includes('\uFE0F'),
@@ -48,10 +64,18 @@ describe('Pluggable EmojiRegistry & 4 built-in packs (zero blank SVGs)', () => {
 			}
 		}
 
+		// Verify key shortcodes across the 3 newly added packs
+		for (const slug of ['happy', 'fire', 'rocket', 'heart', 'party']) {
+			expect(getEmojiSet('sensa').resolve(slug).type, `sensa/${slug}`).toBe('svg');
+			expect(getEmojiSet('emojitwo').resolve(slug).type, `emojitwo/${slug}`).toBe('svg');
+		}
+		for (const slug of ['wave', 'coffee', 'flight', 'mindblown']) {
+			expect(getEmojiSet('lark').resolve(slug).type, `lark/${slug}`).toBe('img');
+		}
+
 		// Verify previously broken Beedii glyphs now use custom monochrome SVGs
 		for (const slug of ['frown', 'relaxed', 'heart', 'rocket', 'sparkles', 'fire', 'check']) {
-			const res = getEmojiSet('beedii').resolve(slug);
-			expect(res.type, `beedii/${slug}`).toBe('svg');
+			expect(getEmojiSet('beedii').resolve(slug).type, `beedii/${slug}`).toBe('svg');
 		}
 	});
 

@@ -197,7 +197,7 @@
 			{#if showFonts}
 				<div>
 					<div class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-						Typography (EN / PT / RU)
+						Typography (10 World Scripts)
 					</div>
 					<div class="grid grid-cols-2 gap-1.5">
 						{#each FONT_PRESETS as f (f.id)}

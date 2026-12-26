@@ -57,13 +57,18 @@ describe('Theme init script & SSR cookie parser', () => {
 	});
 });
 
-describe('EN + PT + RU font presets', () => {
-	it('builds Google Fonts URLs with Cyrillic fallbacks when requested', () => {
+describe('EN + PT + RU + top 10 world language font presets', () => {
+	it('builds Google Fonts URLs with Cyrillic and script fallbacks when requested', () => {
 		expect(FONT_PRESETS.length).toBeGreaterThanOrEqual(9);
 		const url = buildGoogleFontsUrl('editorial', { includeCyrillic: true });
 		expect(url).toContain('Newsreader');
 		expect(url).toContain('Lora');
 		expect(url).toContain('Manrope');
 		expect(url).toContain('display=swap');
+
+		expect(buildGoogleFontsUrl('hiai', { locale: 'ar' })).toContain('Noto+Sans+Arabic');
+		expect(buildGoogleFontsUrl('hiai', { locale: 'zh' })).toContain('Noto+Sans+SC');
+		expect(buildGoogleFontsUrl('hiai', { locale: 'hi' })).toContain('Noto+Sans+Devanagari');
+		expect(buildGoogleFontsUrl('hiai', { locale: 'bn' })).toContain('Noto+Sans+Bengali');
 	});
 });

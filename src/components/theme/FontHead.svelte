@@ -9,16 +9,19 @@
 	interface Props {
 		preset?: FontPresetId;
 		includeCyrillic?: boolean;
+		/** Optional BCP-47 locale (e.g. "zh", "hi", "ar", "bn") to load matching Noto Sans script fonts */
+		locale?: string;
 		preconnect?: boolean;
 	}
 
 	let {
 		preset = 'hiai',
 		includeCyrillic = true,
+		locale,
 		preconnect = true,
 	}: Props = $props();
 
-	const href = $derived(buildGoogleFontsUrl(preset, { includeCyrillic }));
+	const href = $derived(buildGoogleFontsUrl(preset, { includeCyrillic, locale }));
 </script>
 
 <svelte:head>

@@ -18,6 +18,7 @@
 		Globe,
 	} from 'lucide-svelte';
 	import { cn } from '../lib/utils.js';
+	import { getFloatingDockPosition, type FloatingDockPosition } from './FloatingDock.svelte';
 
 	export type ContactChannel =
 		| 'telegram'
@@ -50,6 +51,8 @@
 		closeLabel?: string;
 		/** When used standalone outside FloatingDock, applies fixed positioning */
 		standalone?: boolean;
+		/** Optional explicit corner; defaults to parent FloatingDock position or bottom-right */
+		position?: FloatingDockPosition;
 		class?: string;
 	}
 
@@ -61,8 +64,13 @@
 		label = 'Quick contacts',
 		closeLabel = 'Close quick contacts',
 		standalone = false,
+		position,
 		class: className = '',
 	}: Props = $props();
+
+	const dockPos = getFloatingDockPosition();
+	const resolvedPosition = $derived<FloatingDockPosition>(position ?? dockPos?.() ?? 'bottom-right');
+	const isLeft = $derived(resolvedPosition === 'bottom-left');
 
 	let open = $state(false);
 	let rootEl = $state<HTMLDivElement | null>(null);
@@ -140,20 +148,22 @@
 <div
 	bind:this={rootEl}
 	data-slot="floating-contacts"
+	data-position={resolvedPosition}
 	class={cn(
-		'pointer-events-auto relative flex flex-col items-end gap-2',
-		standalone && 'fixed right-4 z-[var(--z-floating)]',
+		'pointer-events-auto relative flex flex-col gap-2',
+		isLeft ? 'items-start' : 'items-end',
+		standalone && (isLeft ? 'fixed left-4 z-[var(--z-floating)]' : 'fixed right-4 z-[var(--z-floating)]'),
 		className,
 	)}
 	style={standalone
-		? 'bottom: calc(1rem + var(--bottom-nav-offset, 0px) + env(safe-area-inset-bottom));'
+		? 'bottom: calc(1rem + var(--bottom-nav-offset, 0px) + var(--compare-tray-offset, 0px) + env(safe-area-inset-bottom));'
 		: undefined}
 >
 	{#if open && resolvedItems.length > 0}
 		<div
 			role="menu"
 			aria-label={label}
-			class="flex flex-col items-end gap-2 pb-1"
+			class={cn('flex flex-col gap-2 pb-1', isLeft ? 'items-start' : 'items-end')}
 		>
 			{#each resolvedItems as item, idx (item.id ?? `${item.label}-${idx}`)}
 				{@const ActionIcon = item.icon ?? MessageCircle}
@@ -166,8 +176,13 @@
 						onclick={close}
 						class="hiai-popover-surface inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium text-popover-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
-						<span>{item.label}</span>
-						<ActionIcon size={16} aria-hidden="true" />
+						{#if isLeft}
+							<ActionIcon size={16} aria-hidden="true" />
+							<span>{item.label}</span>
+						{:else}
+							<span>{item.label}</span>
+							<ActionIcon size={16} aria-hidden="true" />
+						{/if}
 					</a>
 				{:else}
 					<button
@@ -179,8 +194,13 @@
 						}}
 						class="hiai-popover-surface inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium text-popover-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
-						<span>{item.label}</span>
-						<ActionIcon size={16} aria-hidden="true" />
+						{#if isLeft}
+							<ActionIcon size={16} aria-hidden="true" />
+							<span>{item.label}</span>
+						{:else}
+							<span>{item.label}</span>
+							<ActionIcon size={16} aria-hidden="true" />
+						{/if}
 					</button>
 				{/if}
 			{/each}

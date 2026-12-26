@@ -1,58 +1,59 @@
-/* @hiai-gg/hiai-ui — EN + PT (latin-ext) + RU (cyrillic) Font Presets
- * Pair with <FontHead preset="..." /> or self-hosted @fontsource-variable packages.
+/* @hiai-gg/hiai-ui — Global 10-World-Language Font Presets
+ * Primary Latin/Latin-ext/Cyrillic (EN/PT/RU/ES/FR/ID) + Noto Sans fallbacks for ZH, HI, AR, BN.
+ * Pair with <FontHead preset="..." locale="..." /> or self-hosted @fontsource-variable packages.
  */
 
 :root,
 [data-font="hiai"] {
-	--font-heading: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Inter Variable", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter Variable", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="modern"] {
-	--font-heading: "Onest", "Inter", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Inter", "Onest", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Onest", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter", "Onest", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="jakarta"] {
-	--font-heading: "Plus Jakarta Sans", "Onest", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Plus Jakarta Sans", "Onest", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Plus Jakarta Sans", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="tech"] {
-	--font-heading: "Syne", "Unbounded", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Syne", "Unbounded", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Manrope", "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="broadcast"] {
-	--font-heading: "Space Grotesk", "Unbounded", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Space Grotesk", "Unbounded", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Inter", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="editorial"] {
-	--font-heading: "Newsreader", "Lora", ui-serif, Georgia, serif;
-	--font-body: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Newsreader", "Lora", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-serif, Georgia, serif;
+	--font-body: "Plus Jakarta Sans", "Manrope", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="storybook"] {
-	--font-heading: "Fraunces", "Cormorant Garamond", ui-serif, Georgia, serif;
-	--font-body: "Nunito Sans", "Nunito", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Fraunces", "Cormorant Garamond", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-serif, Georgia, serif;
+	--font-body: "Nunito Sans", "Nunito", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="travel"] {
-	--font-heading: "Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Bricolage Grotesque", "Onest", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Plus Jakarta Sans", "Manrope", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-font="friendly"] {
-	--font-heading: "Rubik", ui-sans-serif, system-ui, sans-serif;
-	--font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Rubik", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "Nunito", "Noto Sans SC", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

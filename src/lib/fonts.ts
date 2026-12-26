@@ -177,12 +177,25 @@ export function getFontPresetById(id: string): FontPresetDef {
 	return FONT_PRESETS.find((f) => f.id === id) ?? FONT_PRESETS[0];
 }
 
-export function buildGoogleFontsUrl(presetId: FontPresetId, opts?: { includeCyrillic?: boolean }): string {
+export const LOCALE_SCRIPT_FAMILIES: Readonly<Record<string, ReadonlyArray<string>>> = {
+	zh: ['family=Noto+Sans+SC:wght@400;500;600;700'],
+	hi: ['family=Noto+Sans+Devanagari:wght@400;500;600;700'],
+	ar: ['family=Noto+Sans+Arabic:wght@400;500;600;700'],
+	bn: ['family=Noto+Sans+Bengali:wght@400;500;600;700'],
+};
+
+export function buildGoogleFontsUrl(
+	presetId: FontPresetId,
+	opts?: { includeCyrillic?: boolean; locale?: string },
+): string {
 	const preset = getFontPresetById(presetId);
 	const includeCyrillic = opts?.includeCyrillic ?? true;
+	const localeBase = opts?.locale?.trim().toLowerCase().split(/[-_]/)[0];
+	const scriptFamilies = localeBase ? (LOCALE_SCRIPT_FAMILIES[localeBase] ?? []) : [];
 	const families = [
 		...preset.googleFamilies,
 		...(includeCyrillic && preset.cyrillicFallbackFamilies ? preset.cyrillicFallbackFamilies : []),
+		...scriptFamilies,
 	];
 	return `https://fonts.googleapis.com/css2?${families.join('&')}&display=swap`;
 }

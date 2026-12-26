@@ -1,23 +1,36 @@
 /**
- * @hiai-gg/hiai-ui/emoji — Built-in Open-Source Emoji Packs
+ * @hiai-gg/hiai-ui/emoji — Built-in Open-Source Emoji Packs (7 live packs)
  *
- * Live bundled packs:
- *   - `dotto`         — Dotto Emoji (Meritite Union, CC BY 4.0 graphics / MIT code) — 95 pixel-art 16×16 SVGs
+ *   - `sensa`         — Sensa Emoji (Base / Default, MIT) — 102 crisp vector SVGs
+ *   - `emojitwo`      — EmojiTwo (3D / Shaded Vector, CC BY 4.0 / MIT) — 95 shaded SVGs
+ *   - `lark`          — Lark Stickers (HiAi, MIT) — 24 transparent WebP mascot stickers
+ *   - `dotto`         — Dotto Emoji (Meritite Union, CC BY 4.0 / MIT) — 96 pixel-art 16×16 SVGs
  *   - `fun-emoji`     — Fun Emoji Set (Davis Uche / DiceBear, CC BY 4.0 / MIT) — procedural pop-geometric SVGs
  *   - `iconic-drills` — Iconic Drills Pack (Roman Kuzhel, CC BY 4.0) — 96 hand-drawn neo-brutalist SVGs
- *   - `beedii`        — Beedii (Webkul Design, CC0 1.0 Public Domain) — 48 hand-drawn doodle font glyphs
+ *   - `beedii`        — Beedii (Webkul Design, CC0 1.0 Public Domain) — 52 hand-drawn doodle glyphs & SVGs
  *
  * Ready adapter (upstream currently parked):
  *   - `createAssetPolishEmojiSet()` — AssetPolish Emoji Moments (CC0 1.0)
  */
 import { DEFAULT_EMOJI_UNICODE, registerEmojiSet, type EmojiSetAdapter } from '../registry.js';
+import { SENSA_ALIASES, SENSA_BY_CHAR, SENSA_CATALOG, SENSA_SVGS } from './sensa-data.js';
+import { EMOJITWO_ALIASES, EMOJITWO_BY_CHAR, EMOJITWO_CATALOG, EMOJITWO_SVGS } from './emojitwo-data.js';
+import { LARK_ALIASES, LARK_BY_CHAR, LARK_CATALOG, LARK_DATA_URIS } from './lark-data.js';
 import { DOTTO_BY_CHAR, DOTTO_CATALOG, DOTTO_SVGS } from './dotto-data.js';
 import { ICONIC_DRILLS_BY_CHAR, ICONIC_DRILLS_CATALOG, ICONIC_DRILLS_SVGS, type EmojiCatalogEntry } from './iconic-drills-data.js';
 import { BEEDII_CATALOG, BEEDII_CHARS, BEEDII_CHAR_TO_SLUG, BEEDII_CUSTOM_SVGS, BEEDII_MAP } from './beedii-data.js';
 import { FUN_EMOJI_CATALOG, renderFunEmojiSvg } from './fun-emoji.js';
 
 export type { EmojiCatalogEntry };
-export { DOTTO_CATALOG, ICONIC_DRILLS_CATALOG, BEEDII_CATALOG, FUN_EMOJI_CATALOG };
+export {
+	SENSA_CATALOG,
+	EMOJITWO_CATALOG,
+	LARK_CATALOG,
+	DOTTO_CATALOG,
+	ICONIC_DRILLS_CATALOG,
+	BEEDII_CATALOG,
+	FUN_EMOJI_CATALOG,
+};
 export { createAssetPolishEmojiSet, type AssetPolishOptions } from './assetpolish.js';
 
 export interface EmojiPackMeta {
@@ -32,6 +45,36 @@ export interface EmojiPackMeta {
 }
 
 export const BUILTIN_EMOJI_PACKS: ReadonlyArray<EmojiPackMeta> = [
+	{
+		id: 'sensa',
+		label: 'Sensa Base',
+		author: 'Sensa Design',
+		license: 'MIT',
+		description: 'Clean modern vector base emoji set (ID-namespaced SVGs)',
+		countLabel: `${SENSA_CATALOG.length} SVGs`,
+		sourceUrl: 'https://github.com/sensadesign/sensaemoji',
+		catalog: SENSA_CATALOG,
+	},
+	{
+		id: 'emojitwo',
+		label: 'EmojiTwo 3D',
+		author: 'EmojiTwo / EmojiOne 2 Contributors',
+		license: 'CC BY 4.0 / MIT',
+		description: 'Rich shaded classic 3D-style vector emoji SVGs (ID-namespaced)',
+		countLabel: `${EMOJITWO_CATALOG.length} SVGs`,
+		sourceUrl: 'https://emojitwo.github.io/',
+		catalog: EMOJITWO_CATALOG,
+	},
+	{
+		id: 'lark',
+		label: 'Lark Stickers',
+		author: 'HiAi',
+		license: 'MIT',
+		description: 'Hand-sliced transparent WebP explorer-bird mascot stickers',
+		countLabel: `${LARK_CATALOG.length} stickers`,
+		sourceUrl: 'https://hiai.gg/ui',
+		catalog: LARK_CATALOG,
+	},
 	{
 		id: 'dotto',
 		label: 'Dotto Pixel',
@@ -77,6 +120,69 @@ export const BUILTIN_EMOJI_PACKS: ReadonlyArray<EmojiPackMeta> = [
 function normalizeKey(raw: string): string {
 	return raw.replace(/^:+|:+$/g, '').trim().toLowerCase();
 }
+
+export const SENSA_ADAPTER: EmojiSetAdapter = {
+	id: 'sensa',
+	label: 'Sensa Base',
+	resolve(nameOrChar) {
+		const raw = nameOrChar.trim();
+		const stripped = raw.replace(/\uFE0F/g, '');
+		const key = normalizeKey(stripped);
+		const slug =
+			SENSA_SVGS[key] ? key :
+			SENSA_ALIASES[key] ??
+			SENSA_BY_CHAR[raw] ??
+			SENSA_BY_CHAR[stripped] ??
+			SENSA_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''] ??
+			SENSA_BY_CHAR[(DEFAULT_EMOJI_UNICODE[key] ?? '').replace(/\uFE0F/g, '')];
+		if (slug && SENSA_SVGS[slug]) {
+			return { type: 'svg', html: SENSA_SVGS[slug] };
+		}
+		return { type: 'unicode', char: DEFAULT_EMOJI_UNICODE[key] ?? raw };
+	},
+};
+
+export const EMOJITWO_ADAPTER: EmojiSetAdapter = {
+	id: 'emojitwo',
+	label: 'EmojiTwo 3D',
+	resolve(nameOrChar) {
+		const raw = nameOrChar.trim();
+		const stripped = raw.replace(/\uFE0F/g, '');
+		const key = normalizeKey(stripped);
+		const slug =
+			EMOJITWO_SVGS[key] ? key :
+			EMOJITWO_ALIASES[key] ??
+			EMOJITWO_BY_CHAR[raw] ??
+			EMOJITWO_BY_CHAR[stripped] ??
+			EMOJITWO_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''] ??
+			EMOJITWO_BY_CHAR[(DEFAULT_EMOJI_UNICODE[key] ?? '').replace(/\uFE0F/g, '')];
+		if (slug && EMOJITWO_SVGS[slug]) {
+			return { type: 'svg', html: EMOJITWO_SVGS[slug] };
+		}
+		return { type: 'unicode', char: DEFAULT_EMOJI_UNICODE[key] ?? raw };
+	},
+};
+
+export const LARK_ADAPTER: EmojiSetAdapter = {
+	id: 'lark',
+	label: 'Lark Stickers',
+	resolve(nameOrChar) {
+		const raw = nameOrChar.trim();
+		const stripped = raw.replace(/\uFE0F/g, '');
+		const key = normalizeKey(stripped);
+		const slug =
+			LARK_DATA_URIS[key] ? key :
+			LARK_ALIASES[key] ??
+			LARK_BY_CHAR[raw] ??
+			LARK_BY_CHAR[stripped] ??
+			LARK_BY_CHAR[DEFAULT_EMOJI_UNICODE[key] ?? ''] ??
+			LARK_BY_CHAR[(DEFAULT_EMOJI_UNICODE[key] ?? '').replace(/\uFE0F/g, '')];
+		if (slug && LARK_DATA_URIS[slug]) {
+			return { type: 'img', src: LARK_DATA_URIS[slug], alt: slug };
+		}
+		return { type: 'unicode', char: DEFAULT_EMOJI_UNICODE[key] ?? raw };
+	},
+};
 
 export const DOTTO_ADAPTER: EmojiSetAdapter = {
 	id: 'dotto',
@@ -145,6 +251,9 @@ let builtInsRegistered = false;
 export function registerBuiltInEmojiPacks(): void {
 	if (builtInsRegistered) return;
 	builtInsRegistered = true;
+	registerEmojiSet(SENSA_ADAPTER);
+	registerEmojiSet(EMOJITWO_ADAPTER);
+	registerEmojiSet(LARK_ADAPTER);
 	registerEmojiSet(DOTTO_ADAPTER);
 	registerEmojiSet(FUN_EMOJI_ADAPTER);
 	registerEmojiSet(ICONIC_DRILLS_ADAPTER);

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import MobileBottomDock from './MobileBottomDock.svelte';
+import FloatingDock from '../floating/FloatingDock.svelte';
 import FloatingContacts from '../floating/FloatingContacts.svelte';
 import Emoji from '../emoji/Emoji.svelte';
 import { createUrlEmojiSet, registerEmojiSet, unregisterEmojiSet } from '../emoji/registry.js';
@@ -52,7 +53,7 @@ describe('MobileBottomDock (HiAi-Sound pattern)', () => {
 	});
 });
 
-describe('FloatingContacts dismissal contract', () => {
+describe('FloatingContacts dismissal & placement contract', () => {
 	it('opens menu and dismisses on Escape and outside pointerdown', async () => {
 		const { getByRole, queryByRole } = render(FloatingContacts, {
 			props: {
@@ -70,6 +71,28 @@ describe('FloatingContacts dismissal contract', () => {
 		expect(queryByRole('menu')).not.toBeNull();
 		await fireEvent.pointerDown(document.body);
 		expect(queryByRole('menu')).toBeNull();
+	});
+
+	it('supports bottom-left placement standalone and inside FloatingDock', () => {
+		const r1 = render(FloatingContacts, {
+			props: {
+				position: 'bottom-left',
+				standalone: true,
+				channels: { email: 'hi@example.com' },
+			},
+		});
+		const root1 = r1.container.querySelector('[data-slot="floating-contacts"]');
+		expect(root1?.getAttribute('data-position')).toBe('bottom-left');
+		expect(root1?.className).toContain('items-start');
+		expect(root1?.className).toContain('left-4');
+		cleanup();
+
+		const { container } = render(FloatingDock, {
+			props: { position: 'bottom-left' },
+		});
+		const dock = container.querySelector('[data-slot="floating-dock"]');
+		expect(dock?.getAttribute('data-position')).toBe('bottom-left');
+		expect(dock?.className).toContain('left-4');
 	});
 });
 

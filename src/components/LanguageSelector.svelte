@@ -16,11 +16,13 @@
 	 *    on each language entry; otherwise falls back to a 2-letter ISO code badge
 	 */
 	import { cn } from '../lib/utils.js';
+	import Flag from '../flags/Flag.svelte';
+	import { flagCountry } from '../flags/catalog.js';
 
 	export interface Language {
 		code: string;
 		name: string;
-		/** Optional emoji flag (e.g. "🇬🇧"). Falls back to 2-letter code if omitted. */
+		/** Optional emoji flag (e.g. "🇬🇧"). Used only when no round SVG flag exists for `code`. */
 		flag?: string;
 	}
 
@@ -33,7 +35,9 @@
 		align?: 'left' | 'right';
 		/** Language codes that should trigger RTL dropdown alignment. */
 		rtlLanguages?: string[];
-		/** localStorage key for persisting the selected language. */
+		/** Keep caller-supplied ordering instead of alphabetical sorting */
+		preserveOrder?: boolean;
+		/** localStorage key for persisting the selected language. Pass '' to disable persistence. */
 		storageKey?: string;
 	}
 
@@ -44,6 +48,7 @@
 		class: className,
 		align = 'right',
 		rtlLanguages = ['ar', 'he', 'ur', 'fa'],
+		preserveOrder = false,
 		storageKey = 'hiai-language'
 	}: Props = $props();
 
@@ -53,7 +58,9 @@
 	let focusedIndex = $state(-1);
 	let itemRefs: (HTMLButtonElement | null)[] = $state([]);
 
-	const sorted = $derived([...languages].sort((a, b) => a.name.localeCompare(b.name, 'en')));
+	const sorted = $derived(
+		preserveOrder ? [...languages] : [...languages].sort((a, b) => a.name.localeCompare(b.name, 'en'))
+	);
 	const active = $derived(
 		languages.find((l) => l.code === current) ?? {
 			code: current,
@@ -177,7 +184,9 @@
 			'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background'
 		)}
 	>
-		{#if active.flag}
+		{#if flagCountry(active.code)}
+			<Flag code={active.code} size={16} decorative />
+		{:else if active.flag}
 			<span
 				class="text-base leading-none"
 				style="font-family: 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;"
@@ -211,9 +220,10 @@
 			aria-label="Available languages"
 			dir={isRtl ? 'rtl' : 'ltr'}
 			class={cn(
-				'absolute top-full z-50 mt-2 w-52 max-h-72 overflow-y-auto rounded-md border border-border bg-popover text-popover-foreground shadow-lg',
+				'hiai-popover-surface absolute top-full mt-2 w-56 max-h-80 overflow-y-auto rounded-[var(--radius-control)] py-1 text-popover-foreground',
 				dropdownAlignClass
 			)}
+			style="z-index: var(--z-popover, 80);"
 		>
 			{#each sorted as lang, i (lang.code)}
 				{@const isActive = lang.code === current}
@@ -233,7 +243,9 @@
 						isActive && 'bg-accent/50 font-semibold text-primary'
 					)}
 				>
-					{#if lang.flag}
+					{#if flagCountry(lang.code)}
+						<Flag code={lang.code} size={16} decorative />
+					{:else if lang.flag}
 						<span
 							class="text-base leading-none flex-shrink-0"
 							style="font-family: 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;"

@@ -331,22 +331,24 @@ textarea {
 }
 
 /* Reusable surface helper driven by [data-style] */
-.hiai-surface {
-	background-color: var(--surface-bg);
-	border: var(--border-width) solid var(--surface-border);
-	border-radius: var(--radius-card);
-	box-shadow: var(--surface-shadow), var(--surface-highlight);
-	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-}
+@layer components {
+	.hiai-surface {
+		background-color: var(--surface-bg);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-card);
+		box-shadow: var(--surface-shadow), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	}
 
-.hiai-popover-surface {
-	background-color: var(--surface-elevated);
-	border: var(--border-width) solid var(--surface-border);
-	border-radius: var(--radius-card);
-	box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
-	backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
-	-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	.hiai-popover-surface {
+		background-color: var(--surface-elevated);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-card);
+		box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	}
 }
 
 /* Hide scrollbars cleanly (for scrollable MobileBottomDock, rails) */

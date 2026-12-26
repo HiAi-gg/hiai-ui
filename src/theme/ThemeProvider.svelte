@@ -24,6 +24,8 @@
 		/** Automatically emit Google Fonts <link> via FontHead */
 		loadGoogleFonts?: boolean;
 		includeCyrillic?: boolean;
+		/** Optional locale (e.g. "zh", "hi", "ar", "bn") for loading matching Noto Sans script fonts */
+		locale?: string;
 	}
 
 	let {
@@ -39,6 +41,7 @@
 		writeCookie = true,
 		loadGoogleFonts = false,
 		includeCyrillic = true,
+		locale,
 	}: Props = $props();
 
 	const controller = untrack(() =>
@@ -71,7 +74,7 @@
 </script>
 
 {#if loadGoogleFonts}
-	<FontHead preset={controller.font} {includeCyrillic} />
+	<FontHead preset={controller.font} {includeCyrillic} {locale} />
 {/if}
 
 <Tooltip.Provider delayDuration={250} skipDelayDuration={200}>

@@ -13,12 +13,12 @@
 	import { MobileBottomDock, BottomSheet, MobileDrawer, type MobileDockItem } from '../mobile/index.js';
 	import { FloatingDock, FloatingContacts, ScrollToTop, CompareTray, type CompareItem } from '../floating/index.js';
 	import { Emoji, BUILTIN_EMOJI_PACKS } from '../emoji/index.js';
-	import { Flag } from '../flags/index.js';
-	import { CANON_LANGUAGES } from '../flags/catalog.js';
+	import { Flag, CANON_LANGUAGES, TOP_WORLD_LANGUAGES, getLanguageDir, type WorldLocaleCode } from '../flags/index.js';
 	import { HiAiUiLogo } from '../icons/index.js';
 	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
 	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
-	import { ReadingProgress } from '../chrome/index.js';
+	import { ReadingProgress, LanguageSelector } from '../chrome/index.js';
+	import FontHead from '../components/theme/FontHead.svelte';
 	import { Reveal } from '../motion/index.js';
 	import { GlowBlobs } from '../fx/index.js';
 	import Alert from '../components/ui/alert/Alert.svelte';
@@ -34,28 +34,82 @@
 	let sheetOpen = $state(false);
 	let compareOpen = $state(false);
 	let previewDockOnDesktop = $state(false);
-	let locale = $state<'en' | 'pt' | 'ru'>('en');
+	let floatingLayout = $state<'split' | 'right' | 'left'>('split');
+	let locale = $state<WorldLocaleCode>('en');
 	let saved = $state(false);
 	let compareItems = $state<CompareItem[]>([]);
-	let activeEmojiPack = $state('dotto');
+	let activeEmojiPack = $state('sensa');
 	let emojiSize = $state(36);
 	let copiedEmoji = $state<string | null>(null);
+
+	const isRtl = $derived(getLanguageDir(locale) === 'rtl');
+	const needsScriptFont = $derived(['zh', 'hi', 'ar', 'bn'].includes(locale));
 
 	$effect(() => {
 		if (typeof document !== 'undefined') {
 			document.documentElement.lang = locale;
+			document.documentElement.dir = getLanguageDir(locale);
 		}
 	});
 
-	const COPY = {
+	interface PlaygroundCopy {
+		back: string;
+		title: string;
+		subtitle: string;
+		openSheet: string;
+		openDrawer: string;
+		previewDock: string;
+		hideDock: string;
+		floatingLabel: string;
+		layoutSplit: string;
+		layoutRight: string;
+		layoutLeft: string;
+		navOverview: string;
+		navControls: string;
+		navEmoji: string;
+		navFlags: string;
+		navCommerce: string;
+		navEditorial: string;
+		controlsTitle: string;
+		editorialTitle: string;
+		emojiTitle: string;
+		emojiHint: string;
+		size: string;
+		source: string;
+		author: string;
+		license: string;
+		flagsTitle: string;
+		flagsHint: string;
+		commerceTitle: string;
+		select: string;
+		selected: string;
+		compare: string;
+		clear: string;
+		compareTitle: string;
+		sheetTitle: string;
+		sheetBody: string;
+		copied: string;
+		showingAll: string;
+		showingFirst: string;
+		of: string;
+		navLabel: string;
+		language: string;
+		tickerLive: string;
+	}
+
+	const COPY: Readonly<Record<WorldLocaleCode, PlaygroundCopy>> = {
 		en: {
 			back: 'hiai.gg',
 			title: 'HiAi-UI Design System',
-			subtitle: 'Test 4-axis themes (mode × style × palette × font), EN/PT/RU typography, 4 verified emoji packs, 24 round flags, mobile dock, and floating stack.',
+			subtitle: 'Test 4-axis themes (mode × style × palette × font), top 10 world languages (with RTL), 7 emoji packs (Sensa, EmojiTwo 3D, Lark Stickers), 24 round flags, mobile dock, and split/dual floating stack.',
 			openSheet: 'Open BottomSheet',
 			openDrawer: 'Open MobileDrawer',
 			previewDock: 'Preview Bottom Dock',
 			hideDock: 'Hide Desktop Dock',
+			floatingLabel: 'Contacts:',
+			layoutSplit: 'Split L+R',
+			layoutRight: 'Right',
+			layoutLeft: 'Left',
 			navOverview: 'Overview',
 			navControls: 'Controls',
 			navEmoji: 'Emoji',
@@ -91,11 +145,15 @@
 		pt: {
 			back: 'hiai.gg',
 			title: 'Sistema de Design HiAi-UI',
-			subtitle: 'Teste temas em 4 eixos (modo × estilo × paleta × fonte), acentuação (ã, õ, ç, é, ê, ô, à), 4 pacotes de emoji, 24 bandeiras redondas e barra móvel.',
+			subtitle: 'Teste temas em 4 eixos, os 10 principais idiomas do mundo (com RTL), 7 pacotes de emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 bandeiras redondas e dock flutuante.',
 			openSheet: 'Abrir BottomSheet',
 			openDrawer: 'Abrir Menu Lateral',
 			previewDock: 'Visualizar Dock',
 			hideDock: 'Ocultar Dock',
+			floatingLabel: 'Contatos:',
+			layoutSplit: 'Dividido E+D',
+			layoutRight: 'Direita',
+			layoutLeft: 'Esquerda',
 			navOverview: 'Visão geral',
 			navControls: 'Controles',
 			navEmoji: 'Emojis',
@@ -131,11 +189,15 @@
 		ru: {
 			back: 'hiai.gg',
 			title: 'Дизайн-система HiAi-UI',
-			subtitle: 'Проверьте 4 оси темизации (режим × стиль × палитра × шрифт), типографику EN/PT/RU, 4 проверенных пака эмоджи, 24 круглых флага, нижний док и плавающий стек.',
+			subtitle: 'Проверьте 4 оси темизации, топ-10 языков мира (с RTL), 7 паков эмоджи (Sensa, EmojiTwo 3D, Lark Stickers), 24 круглых флага, нижний док и плавающий стек.',
 			openSheet: 'Открыть BottomSheet',
 			openDrawer: 'Открыть меню',
 			previewDock: 'Показать док',
 			hideDock: 'Скрыть док',
+			floatingLabel: 'Контакты:',
+			layoutSplit: 'Слева + Справа',
+			layoutRight: 'Справа',
+			layoutLeft: 'Слева',
 			navOverview: 'Обзор',
 			navControls: 'Контролы',
 			navEmoji: 'Эмоджи',
@@ -168,7 +230,315 @@
 			language: 'Язык',
 			tickerLive: 'Live',
 		},
-	} as const;
+		es: {
+			back: 'hiai.gg',
+			title: 'Sistema de Diseño HiAi-UI',
+			subtitle: 'Prueba temas de 4 ejes, los 10 idiomas más hablados (con RTL), 7 paquetes de emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 banderas redondas y barra móvil.',
+			openSheet: 'Abrir BottomSheet',
+			openDrawer: 'Abrir Menú',
+			previewDock: 'Ver Dock',
+			hideDock: 'Ocultar Dock',
+			floatingLabel: 'Contactos:',
+			layoutSplit: 'Dividido I+D',
+			layoutRight: 'Derecha',
+			layoutLeft: 'Izquierda',
+			navOverview: 'Resumen',
+			navControls: 'Controles',
+			navEmoji: 'Emoji',
+			navFlags: 'Banderas',
+			navCommerce: 'Comercio',
+			navEditorial: 'Editorial',
+			controlsTitle: 'Comentarios y Controles',
+			editorialTitle: 'Editorial y Cita',
+			emojiTitle: 'Colecciones de Emoji',
+			emojiHint: 'Haz clic en cualquier elemento para copiar la etiqueta del componente.',
+			size: 'Tamaño',
+			source: 'Fuente',
+			author: 'Autor',
+			license: 'Licencia',
+			flagsTitle: 'Banderas SVG Redondas (24 idiomas)',
+			flagsHint: 'SVG en línea sin CDN externo ni colisiones de ID.',
+			commerceTitle: 'Comercio y Comparación',
+			select: 'Seleccionar',
+			selected: 'Seleccionado',
+			compare: 'Comparar',
+			clear: 'Limpiar',
+			compareTitle: 'Comparación lado a lado',
+			sheetTitle: 'Demo de BottomSheet',
+			sheetBody: 'Pulsa Esc o toca fuera para cerrar.',
+			copied: '¡Copiado!',
+			showingAll: 'Mostrando todos',
+			showingFirst: 'Mostrando los primeros',
+			of: 'de',
+			navLabel: 'Navegación',
+			language: 'Idioma',
+			tickerLive: 'Activo',
+		},
+		fr: {
+			back: 'hiai.gg',
+			title: 'Système de Design HiAi-UI',
+			subtitle: 'Testez les thèmes à 4 axes, les 10 langues principales (avec RTL), 7 packs d’emojis (Sensa, EmojiTwo 3D, Lark Stickers), 24 drapeaux ronds et le dock mobile.',
+			openSheet: 'Ouvrir BottomSheet',
+			openDrawer: 'Ouvrir le menu',
+			previewDock: 'Aperçu du dock',
+			hideDock: 'Masquer le dock',
+			floatingLabel: 'Contacts :',
+			layoutSplit: 'Séparé G+D',
+			layoutRight: 'Droite',
+			layoutLeft: 'Gauche',
+			navOverview: 'Aperçu',
+			navControls: 'Contrôles',
+			navEmoji: 'Emojis',
+			navFlags: 'Drapeaux',
+			navCommerce: 'Boutique',
+			navEditorial: 'Éditorial',
+			controlsTitle: 'Retours et Contrôles',
+			editorialTitle: 'Éditorial et Citation',
+			emojiTitle: 'Collections d’Emojis',
+			emojiHint: 'Cliquez sur un élément pour copier sa balise de composant.',
+			size: 'Taille',
+			source: 'Source',
+			author: 'Auteur',
+			license: 'Licence',
+			flagsTitle: 'Drapeaux SVG Ronds (24 langues)',
+			flagsHint: 'SVG en ligne sans CDN externe ni collision d’ID.',
+			commerceTitle: 'Commerce et Comparaison',
+			select: 'Choisir',
+			selected: 'Choisi',
+			compare: 'Comparer',
+			clear: 'Effacer',
+			compareTitle: 'Comparaison côte à côte',
+			sheetTitle: 'Démo BottomSheet',
+			sheetBody: 'Appuyez sur Échap ou touchez à l’extérieur pour fermer.',
+			copied: 'Copié !',
+			showingAll: 'Affichage de tous les',
+			showingFirst: 'Affichage des premiers',
+			of: 'sur',
+			navLabel: 'Navigation',
+			language: 'Langue',
+			tickerLive: 'Direct',
+		},
+		zh: {
+			back: 'hiai.gg',
+			title: 'HiAi-UI 设计系统',
+			subtitle: '体验四轴主题、全球十大语言（支持 RTL）、7 套表情包（Sensa、EmojiTwo 3D、Lark 贴纸）、24 枚圆形国旗以及移动端底部坞和浮动按钮组。',
+			openSheet: '打开底部面板',
+			openDrawer: '打开侧边菜单',
+			previewDock: '预览底部坞',
+			hideDock: '隐藏底部坞',
+			floatingLabel: '联系方式：',
+			layoutSplit: '左右分置',
+			layoutRight: '右下角',
+			layoutLeft: '左下角',
+			navOverview: '概览',
+			navControls: '控件',
+			navEmoji: '表情',
+			navFlags: '国旗',
+			navCommerce: '商品',
+			navEditorial: '内容',
+			controlsTitle: '反馈与表单控件',
+			editorialTitle: '编辑与引用',
+			emojiTitle: '表情集合',
+			emojiHint: '点击任意表情即可复制组件标签，切换标签页会同步更新全局主题。',
+			size: '大小',
+			source: '来源',
+			author: '作者',
+			license: '许可证',
+			flagsTitle: '圆形 SVG 国旗（24 种语言）',
+			flagsHint: '内联 SVG，无需外部 CDN，无重复 ID 冲突。',
+			commerceTitle: '商品卡片与对比',
+			select: '选择',
+			selected: '已选',
+			compare: '对比',
+			clear: '清空',
+			compareTitle: '并排对比',
+			sheetTitle: '底部面板演示',
+			sheetBody: '按 Esc 或点击外部即可关闭，兼容安全区域与 dvh。',
+			copied: '已复制！',
+			showingAll: '显示全部',
+			showingFirst: '显示前',
+			of: '/',
+			navLabel: '导航',
+			language: '语言',
+			tickerLive: '实时',
+		},
+		hi: {
+			back: 'hiai.gg',
+			title: 'HiAi-UI डिज़ाइन सिस्टम',
+			subtitle: '4-एक्सिस थीम, दुनिया की 10 प्रमुख भाषाएँ (RTL सहित), 7 इमोजी पैक (Sensa, EmojiTwo 3D, Lark Stickers), 24 गोल झंडे और मोबाइल डॉक का परीक्षण करें।',
+			openSheet: 'BottomSheet खोलें',
+			openDrawer: 'मेनू खोलें',
+			previewDock: 'डॉक देखें',
+			hideDock: 'डॉक छिपाएँ',
+			floatingLabel: 'संपर्क:',
+			layoutSplit: 'दोनों ओर',
+			layoutRight: 'दाएँ',
+			layoutLeft: 'बाएँ',
+			navOverview: 'अवलोकन',
+			navControls: 'कंट्रोल',
+			navEmoji: 'इमोजी',
+			navFlags: 'झंडे',
+			navCommerce: 'कॉमर्स',
+			navEditorial: 'संपादकीय',
+			controlsTitle: 'फ़ीडबैक और फ़ॉर्म',
+			editorialTitle: 'संपादकीय ब्लॉक',
+			emojiTitle: 'इमोजी संग्रह',
+			emojiHint: 'कंपोनेंट टैग कॉपी करने के लिए किसी भी आइटम पर क्लिक करें।',
+			size: 'आकार',
+			source: 'स्रोत',
+			author: 'लेखक',
+			license: 'लाइसेंस',
+			flagsTitle: 'गोल SVG झंडे (24 भाषाएँ)',
+			flagsHint: 'बिना बाहरी CDN और बिना ID टकराव के इनलाइन SVG।',
+			commerceTitle: 'कॉमर्स और तुलना',
+			select: 'चुनें',
+			selected: 'चयनित',
+			compare: 'तुलना करें',
+			clear: 'साफ़ करें',
+			compareTitle: 'आमने-सामने तुलना',
+			sheetTitle: 'BottomSheet डेमो',
+			sheetBody: 'बंद करने के लिए Esc दबाएँ या बाहर टैप करें।',
+			copied: 'कॉपी हुआ!',
+			showingAll: 'सभी दिखा रहे हैं',
+			showingFirst: 'पहले दिखा रहे हैं',
+			of: 'में से',
+			navLabel: 'नेविगेशन',
+			language: 'भाषा',
+			tickerLive: 'लाइव',
+		},
+		ar: {
+			back: 'hiai.gg',
+			title: 'نظام التصميم HiAi-UI',
+			subtitle: 'اختبر السمات رباعية المحاور، وأكثر 10 لغات انتشاراً في العالم (مع دعم RTL)، و7 حزم إيموجي (Sensa وEmojiTwo 3D وملصقات Lark)، و24 علماً دائرياً وشريط الجوال السفلي.',
+			openSheet: 'فتح BottomSheet',
+			openDrawer: 'فتح القائمة',
+			previewDock: 'معاينة الشريط السفلي',
+			hideDock: 'إخفاء الشريط',
+			floatingLabel: 'التواصل:',
+			layoutSplit: 'يمين + يسار',
+			layoutRight: 'يمين',
+			layoutLeft: 'يسار',
+			navOverview: 'نظرة عامة',
+			navControls: 'العناصر',
+			navEmoji: 'إيموجي',
+			navFlags: 'الأعلام',
+			navCommerce: 'المتجر',
+			navEditorial: 'التحرير',
+			controlsTitle: 'التفاعل والنماذج',
+			editorialTitle: 'التحرير والاقتباس',
+			emojiTitle: 'مجموعات الإيموجي',
+			emojiHint: 'انقر فوق أي عنصر لنسخ وسم المكوّن وتحديث المجموعة العالمية.',
+			size: 'الحجم',
+			source: 'المصدر',
+			author: 'المؤلف',
+			license: 'الترخيص',
+			flagsTitle: 'أعلام SVG دائرية (24 لغة)',
+			flagsHint: 'ملفات SVG مضمّنة بدون CDN خارجي وبدون تعارض في المعرّفات.',
+			commerceTitle: 'المنتجات والمقارنة',
+			select: 'اختر',
+			selected: 'محدد',
+			compare: 'قارن',
+			clear: 'مسح',
+			compareTitle: 'مقارنة جنباً إلى جنب',
+			sheetTitle: 'عرض BottomSheet',
+			sheetBody: 'اضغط Esc أو انقر في الخارج للإغلاق.',
+			copied: 'تم النسخ!',
+			showingAll: 'عرض الكل',
+			showingFirst: 'عرض أول',
+			of: 'من',
+			navLabel: 'التنقل',
+			language: 'اللغة',
+			tickerLive: 'مباشر',
+		},
+		bn: {
+			back: 'hiai.gg',
+			title: 'HiAi-UI ডিজাইন সিস্টেম',
+			subtitle: '৪-অক্ষের থিম, বিশ্বের শীর্ষ ১০টি ভাষা (RTL সহ), ৭টি ইমোজি প্যাক (Sensa, EmojiTwo 3D, Lark Stickers), ২৪টি গোল পতাকা ও মোবাইল ডক পরীক্ষা করুন।',
+			openSheet: 'BottomSheet খুলুন',
+			openDrawer: 'মেনু খুলুন',
+			previewDock: 'ডক দেখুন',
+			hideDock: 'ডক লুকান',
+			floatingLabel: 'যোগাযোগ:',
+			layoutSplit: 'দুই পাশে',
+			layoutRight: 'ডানে',
+			layoutLeft: 'বামে',
+			navOverview: 'সারসংক্ষেপ',
+			navControls: 'কন্ট্রোল',
+			navEmoji: 'ইমোজি',
+			navFlags: 'পতাকা',
+			navCommerce: 'কমার্স',
+			navEditorial: 'সম্পাদকীয়',
+			controlsTitle: 'ফিডব্যাক ও ফর্ম',
+			editorialTitle: 'সম্পাদকীয় ব্লক',
+			emojiTitle: 'ইমোজি সংগ্রহ',
+			emojiHint: 'কম্পোনেন্ট ট্যাগ কপি করতে যেকোনো আইটেমে ক্লিক করুন।',
+			size: 'আকার',
+			source: 'উৎস',
+			author: 'নির্মাতা',
+			license: 'লাইসেন্স',
+			flagsTitle: 'গোল SVG পতাকা (২৪টি ভাষা)',
+			flagsHint: 'কোনো বাহ্যিক CDN ছাড়াই ইনলাইন SVG।',
+			commerceTitle: 'কমার্স ও তুলনা',
+			select: 'নির্বাচন',
+			selected: 'নির্বাচিত',
+			compare: 'তুলনা',
+			clear: 'মুছুন',
+			compareTitle: 'পাশাপাশি তুলনা',
+			sheetTitle: 'BottomSheet ডেমো',
+			sheetBody: 'বন্ধ করতে Esc চাপুন অথবা বাইরে ট্যাপ করুন।',
+			copied: 'কপি হয়েছে!',
+			showingAll: 'সবগুলো দেখানো হচ্ছে',
+			showingFirst: 'প্রথমটি দেখানো হচ্ছে',
+			of: 'এর মধ্যে',
+			navLabel: 'নেভিগেশন',
+			language: 'ভাষা',
+			tickerLive: 'লাইভ',
+		},
+		id: {
+			back: 'hiai.gg',
+			title: 'Sistem Desain HiAi-UI',
+			subtitle: 'Uji tema 4 sumbu, 10 bahasa utama dunia (termasuk RTL), 7 paket emoji (Sensa, EmojiTwo 3D, Lark Stickers), 24 bendera bulat, dan dok seluler.',
+			openSheet: 'Buka BottomSheet',
+			openDrawer: 'Buka Menu',
+			previewDock: 'Pratinjau Dok',
+			hideDock: 'Sembunyikan Dok',
+			floatingLabel: 'Kontak:',
+			layoutSplit: 'Pisah K+K',
+			layoutRight: 'Kanan',
+			layoutLeft: 'Kiri',
+			navOverview: 'Ringkasan',
+			navControls: 'Kontrol',
+			navEmoji: 'Emoji',
+			navFlags: 'Bendera',
+			navCommerce: 'Komersial',
+			navEditorial: 'Editorial',
+			controlsTitle: 'Umpan Balik & Kontrol',
+			editorialTitle: 'Editorial & Sitasi',
+			emojiTitle: 'Koleksi Emoji',
+			emojiHint: 'Klik item mana saja untuk menyalin tag komponen.',
+			size: 'Ukuran',
+			source: 'Sumber',
+			author: 'Pembuat',
+			license: 'Lisensi',
+			flagsTitle: 'Bendera SVG Bulat (24 bahasa)',
+			flagsHint: 'SVG inline tanpa CDN eksternal dan bebas bentrok ID.',
+			commerceTitle: 'Produk & Perbandingan',
+			select: 'Pilih',
+			selected: 'Dipilih',
+			compare: 'Bandingkan',
+			clear: 'Hapus',
+			compareTitle: 'Perbandingan Berdampingan',
+			sheetTitle: 'Demo BottomSheet',
+			sheetBody: 'Tekan Esc atau ketuk di luar untuk menutup.',
+			copied: 'Disalin!',
+			showingAll: 'Menampilkan semua',
+			showingFirst: 'Menampilkan pertama',
+			of: 'dari',
+			navLabel: 'Navigasi',
+			language: 'Bahasa',
+			tickerLive: 'Aktif',
+		},
+	};
 
 	const t = $derived(COPY[locale]);
 
@@ -189,7 +559,7 @@
 			price: '$89',
 			badge: 'DocsMint',
 			subtitle: 'TipTap v3.35 + Markdown + Export',
-			features: ['DOCX / MD / Print export', 'Optional Yjs collab', 'EN / PT / RU labels'],
+			features: ['DOCX / MD / Print export', 'Optional Yjs collab', '10 world language labels'],
 			grad: 'linear-gradient(135deg, #6d28d9 0%, #ec4899 100%)',
 		},
 		{
@@ -197,7 +567,7 @@
 			title: 'Mobile Pack',
 			price: '$39',
 			subtitle: 'Scrollable dock, bottom sheet & FAB stack',
-			features: ['HiAi-Sound dock pattern', 'Auto offset clearance', 'Escape & tap dismissal'],
+			features: ['HiAi-Sound dock pattern', 'Left / Right / Split FAB', 'Escape & tap dismissal'],
 			grad: 'linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%)',
 		},
 	] as const;
@@ -224,11 +594,6 @@
 		theme?.setEmojiSet(id);
 	}
 
-	function cycleLocale() {
-		const order: Array<'en' | 'pt' | 'ru'> = ['en', 'pt', 'ru'];
-		locale = order[(order.indexOf(locale) + 1) % order.length];
-	}
-
 	async function copyShortcode(id: string) {
 		try {
 			await navigator.clipboard.writeText(`<Emoji name="${id}" set="${activeEmojiPack}" />`);
@@ -250,9 +615,13 @@
 	}
 </script>
 
+{#if needsScriptFont}
+	<FontHead preset={theme?.font ?? 'hiai'} {locale} preconnect={false} />
+{/if}
+
 <ReadingProgress />
 
-<div class="relative min-h-screen pb-28 lg:pb-16">
+<div class="relative min-h-screen pb-28 lg:pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
 	<header
 		class="sticky top-0 border-b border-[var(--surface-border)] bg-[var(--surface-bg)] backdrop-blur-md"
 		style="z-index: var(--z-header, 40);"
@@ -264,7 +633,7 @@
 					class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
 					aria-label="Back to hiai.gg"
 				>
-					<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+					<ArrowLeft class="h-3.5 w-3.5 {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
 					<span class="hidden sm:inline">{t.back}</span>
 				</a>
 				<a href="#overview" class="flex min-w-0 items-center gap-2">
@@ -288,32 +657,13 @@
 			</nav>
 
 			<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-				<!-- Mobile compact language cycle button (<640px) -->
-				<button
-					type="button"
-					onclick={cycleLocale}
-					aria-label="{t.language}: {locale.toUpperCase()}"
-					class="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-bg)] px-2.5 text-xs font-semibold uppercase text-foreground hover:bg-accent sm:hidden"
-				>
-					<Flag code={locale} size={15} decorative />
-					<span>{locale}</span>
-				</button>
-
-				<!-- Tablet/Desktop language switcher (>=640px) -->
-				<div class="hidden items-center gap-0.5 rounded-[var(--radius-control)] border border-border p-0.5 sm:flex">
-					{#each ['en', 'pt', 'ru'] as code (code)}
-						<button
-							type="button"
-							aria-pressed={locale === code}
-							onclick={() => (locale = code as 'en' | 'pt' | 'ru')}
-							class="inline-flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-1 text-xs font-medium uppercase transition-colors {locale === code ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
-						>
-							<Flag {code} size={14} decorative />
-							<span>{code}</span>
-						</button>
-					{/each}
-				</div>
-
+				<LanguageSelector
+					languages={[...TOP_WORLD_LANGUAGES]}
+					current={locale}
+					preserveOrder={true}
+					storageKey="hiai-playground-lang"
+					onSelect={(code) => (locale = code as WorldLocaleCode)}
+				/>
 				<ThemeCustomizer includeExtendedPalettes={true} />
 				<ThemeModeToggle allowSystem={true} />
 			</div>
@@ -325,10 +675,10 @@
 		items={[
 			'4-axis theming: mode × style × palette × font',
 			'24 WCAG AA dual-mode palettes (48 schemes)',
-			'9 EN / PT / RU font presets',
-			'4 verified emoji packs (0 blank SVGs)',
+			'Top 10 world languages (EN, PT, RU, ES, FR, ZH, HI, AR RTL, BN, ID)',
+			'7 emoji packs: Sensa Base, EmojiTwo 3D, Lark Stickers + 4 more',
 			'24 round SVG flags (zero duplicate IDs)',
-			'Extracted DocsMint TipTap v3.35 editor',
+			'Split / Left / Right FloatingContacts & ScrollToTop',
 		]}
 	/>
 
@@ -366,9 +716,24 @@
 						onclick={() => (previewDockOnDesktop = !previewDockOnDesktop)}
 						class="hidden rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent lg:inline-flex"
 					>{previewDockOnDesktop ? t.hideDock : t.previewDock}</button>
+					<div class="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-card p-1 text-xs" role="group" aria-label="Floating contacts placement">
+						<span class="px-2 font-medium text-muted-foreground">{t.floatingLabel}</span>
+						{#each [
+							{ id: 'split', label: t.layoutSplit },
+							{ id: 'right', label: t.layoutRight },
+							{ id: 'left', label: t.layoutLeft },
+						] as opt (opt.id)}
+							<button
+								type="button"
+								aria-pressed={floatingLayout === opt.id}
+								onclick={() => (floatingLayout = opt.id as 'split' | 'right' | 'left')}
+								class="rounded-[var(--radius-control)] px-2.5 py-1 font-medium transition-colors {floatingLayout === opt.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+							>{opt.label}</button>
+						{/each}
+					</div>
 					{#if theme}
 						<span class="rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground">
-							{theme.resolvedMode} · {theme.style} · {theme.palette} · {theme.font} · {theme.emojiSet}
+							{theme.resolvedMode} · {theme.style} · {theme.palette} · {theme.font} · {theme.emojiSet} · {locale.toUpperCase()}
 						</span>
 					{/if}
 				</div>
@@ -382,8 +747,8 @@
 					<Alert variant="info" title="OSS Hygiene & WCAG AA">
 						All 48 palette schemes pass WCAG AA contrast verification. Zero private domain/IP leaks.
 					</Alert>
-					<ProgressBar label="Migration readiness" value={88} showValue />
-					<Field label="Email address" forId="pg-email" description="Validates EN / PT / RU input cleanly">
+					<ProgressBar label="Migration readiness" value={94} showValue />
+					<Field label="Email address" forId="pg-email" description="Top 10 world languages with dynamic LTR / RTL switching">
 						<input
 							id="pg-email"
 							type="email"
@@ -392,7 +757,7 @@
 						/>
 					</Field>
 					<Disclosure title="Pluggable Emoji Registry">
-						Use <code>registerEmojiSet()</code> from <code>@hiai-gg/hiai-ui/emoji</code> to attach any custom SVG, WebP, or component emoji pack alongside the 4 bundled sets.
+						Use <code>registerEmojiSet()</code> from <code>@hiai-gg/hiai-ui/emoji</code> to attach any custom SVG, WebP, or component emoji pack alongside the {BUILTIN_EMOJI_PACKS.length} bundled sets.
 					</Disclosure>
 				</div>
 
@@ -422,7 +787,7 @@
 						<input
 							type="range"
 							min="20"
-							max="64"
+							max="72"
 							step="4"
 							bind:value={emojiSize}
 							class="w-28 accent-primary"
@@ -440,7 +805,7 @@
 							onclick={() => selectEmojiPack(pack.id)}
 							class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors {isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card text-foreground hover:bg-muted'}"
 						>
-							<Emoji name={pack.catalog[0]?.id ?? 'sparkles'} set={pack.id} size={16} />
+							<Emoji name={pack.catalog[0]?.id ?? 'sparkles'} set={pack.id} size={18} />
 							<span>{pack.label}</span>
 							<span class={isActive ? 'opacity-90' : 'text-muted-foreground'}>{pack.countLabel}</span>
 						</button>
@@ -570,16 +935,31 @@
 	onCompare={() => (compareOpen = true)}
 />
 
-<FloatingDock position="bottom-right">
-	<ScrollToTop threshold={160} showProgress={true} />
-	<FloatingContacts
-		channels={{
-			email: 'hello@example.com',
-			website: 'https://hiai.gg',
-		}}
-		onOpenInquiry={() => (sheetOpen = true)}
-	/>
-</FloatingDock>
+{#if floatingLayout === 'split'}
+	<FloatingDock position="bottom-left">
+		<FloatingContacts
+			channels={{
+				email: 'hello@example.com',
+				website: 'https://hiai.gg',
+			}}
+			onOpenInquiry={() => (sheetOpen = true)}
+		/>
+	</FloatingDock>
+	<FloatingDock position="bottom-right">
+		<ScrollToTop threshold={160} showProgress={true} />
+	</FloatingDock>
+{:else}
+	<FloatingDock position={floatingLayout === 'left' ? 'bottom-left' : 'bottom-right'}>
+		<ScrollToTop threshold={160} showProgress={true} />
+		<FloatingContacts
+			channels={{
+				email: 'hello@example.com',
+				website: 'https://hiai.gg',
+			}}
+			onOpenInquiry={() => (sheetOpen = true)}
+		/>
+	</FloatingDock>
+{/if}
 
 <MobileBottomDock
 	items={dockItems}
@@ -597,7 +977,7 @@
 			href="https://hiai.gg"
 			class="flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-muted/50 px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
 		>
-			<ArrowLeft class="h-4 w-4" aria-hidden="true" />
+			<ArrowLeft class="h-4 w-4 {isRtl ? 'rotate-180' : ''}" aria-hidden="true" />
 			<span>hiai.gg</span>
 		</a>
 
@@ -620,16 +1000,16 @@
 		</div>
 
 		<div class="border-t border-border pt-3">
-			<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.language}</div>
-			<div class="grid grid-cols-3 gap-1.5">
-				{#each ['en', 'pt', 'ru'] as code (code)}
+			<div class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.language} ({TOP_WORLD_LANGUAGES.length})</div>
+			<div class="grid grid-cols-2 gap-1.5">
+				{#each TOP_WORLD_LANGUAGES as lang (lang.code)}
 					<button
 						type="button"
-						onclick={() => (locale = code as 'en' | 'pt' | 'ru')}
-						class="inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2 py-2 text-xs font-semibold uppercase {locale === code ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}"
+						onclick={() => (locale = lang.code)}
+						class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border px-2 py-2 text-xs font-medium {locale === lang.code ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}"
 					>
-						<Flag {code} size={15} decorative />
-						<span>{code}</span>
+						<Flag code={lang.code} size={15} decorative />
+						<span class="truncate">{lang.name}</span>
 					</button>
 				{/each}
 			</div>

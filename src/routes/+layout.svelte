@@ -11,6 +11,7 @@
 	defaultStyle="hiai"
 	defaultPalette="mint-canon"
 	defaultFont="hiai"
+	defaultEmojiSet="sensa"
 	loadGoogleFonts={true}
 >
 	{@render children?.()}

@@ -1,4 +1,8 @@
-export { default as FloatingDock } from './FloatingDock.svelte';
+export {
+	default as FloatingDock,
+	getFloatingDockPosition,
+	type FloatingDockPosition,
+} from './FloatingDock.svelte';
 export {
 	default as FloatingContacts,
 	type FloatingActionItem,
