@@ -1,0 +1,25 @@
+/* @hiai-gg/hiai-ui — Style: hiai (Canonical HiAi SaaS / Docs aesthetic) */
+:root,
+[data-style="hiai"] {
+	--radius: 0.625rem;
+	--radius-control: 0.5rem;
+	--radius-card: 0.625rem;
+	--radius-panel: 0.875rem;
+	--border-width: 1px;
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: var(--border);
+	--surface-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--surface-shadow-lg: 0 10px 28px -8px rgb(0 0 0 / 0.14);
+	--surface-highlight: 0 0 #0000;
+	--dock-radius: 0px;
+	--dock-margin: 0px;
+}
+
+.dark[data-style="hiai"],
+[data-mode="dark"][data-style="hiai"] {
+	--surface-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+	--surface-shadow-lg: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+}
