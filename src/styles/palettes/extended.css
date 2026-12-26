@@ -207,3 +207,29 @@
 	--primary: #ffec47; --primary-foreground: #0d0d0d; --primary-hover: #fff27a;
 	--accent: #2b280d; --accent-foreground: #fff380; --border: #665e1a; --input: #857a23; --ring: #ffec47;
 }
+
+[data-palette="storybook-paper"] {
+	--background: #fff8ec; --foreground: #23314a; --card: #fffdf8; --card-foreground: #23314a;
+	--popover: #fffdf8; --popover-foreground: #23314a; --muted: #ede4d7; --muted-foreground: #4b5a73;
+	--primary: #23314a; --primary-foreground: #fff8ec; --primary-hover: #192437;
+	--accent: #b8e6d2; --accent-foreground: #183b2e; --border: #ddd1bf; --input: #c9b9a2; --ring: #23314a;
+}
+.dark[data-palette="storybook-paper"], [data-mode="dark"][data-palette="storybook-paper"] {
+	--background: #161d2b; --foreground: #fff8ec; --card: #1f283a; --card-foreground: #fff8ec;
+	--popover: #263146; --popover-foreground: #fff8ec; --muted: #29344a; --muted-foreground: #bac6da;
+	--primary: #ff936f; --primary-foreground: #1a110c; --primary-hover: #ffaa8d;
+	--accent: #1e3a34; --accent-foreground: #b8e6d2; --border: #36435c; --input: #485875; --ring: #ff936f;
+}
+
+[data-palette="travel-postcard"] {
+	--background: #f7f4ec; --foreground: #121615; --card: #ffffff; --card-foreground: #121615;
+	--popover: #ffffff; --popover-foreground: #121615; --muted: #f0ece1; --muted-foreground: #4d5552;
+	--primary: #c93214; --primary-foreground: #ffffff; --primary-hover: #a8280e;
+	--accent: #d8ff3e; --accent-foreground: #121615; --border: #e4decf; --input: #cfc7b4; --ring: #c93214;
+}
+.dark[data-palette="travel-postcard"], [data-mode="dark"][data-palette="travel-postcard"] {
+	--background: #121615; --foreground: #f7f4ec; --card: #1c2220; --card-foreground: #f7f4ec;
+	--popover: #242b29; --popover-foreground: #f7f4ec; --muted: #252d2b; --muted-foreground: #b0bab5;
+	--primary: #ff5938; --primary-foreground: #121615; --primary-hover: #ff795e;
+	--accent: #d8ff3e; --accent-foreground: #121615; --border: #2e3835; --input: #404d49; --ring: #ff5938;
+}

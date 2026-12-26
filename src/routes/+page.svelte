@@ -67,8 +67,23 @@
 		type FlagFinish,
 	} from '../flags/index.js';
 	import { HiAiUiLogo } from '../icons/index.js';
-	import { ProductCard, CompareButton, BookmarkButton } from '../commerce/index.js';
-	import { TickerStrip, LeadStory, ProvenanceNote } from '../content/index.js';
+	import {
+		ProductCard,
+		CompareButton,
+		BookmarkButton,
+		ColorWallTile,
+		CartDrawer,
+		ComparisonMatrix,
+		type CartDrawerItem,
+	} from '../commerce/index.js';
+	import {
+		TickerStrip,
+		LeadStory,
+		ProvenanceNote,
+		TicketPanel,
+		FaqAccordion,
+		NewsletterBanner,
+	} from '../content/index.js';
 	import {
 		ReadingProgress,
 		LanguageSelector,
@@ -79,7 +94,7 @@
 	} from '../chrome/index.js';
 	import FontHead from '../components/theme/FontHead.svelte';
 	import { Reveal, ParallaxBand, Tilt3dCard, MarqueeStrip } from '../motion/index.js';
-	import { MeshBackdrop, VideoShowcase } from '../fx/index.js';
+	import { MeshBackdrop, VideoShowcase, AudioPlayer } from '../fx/index.js';
 	import Alert from '../components/ui/alert/Alert.svelte';
 	import ProgressBar from '../components/ui/feedback/ProgressBar.svelte';
 	import Disclosure from '../components/ui/disclosure/Disclosure.svelte';
@@ -165,6 +180,45 @@
 	// Cookie banner live preview
 	let cookieBannerOpen = $state(false);
 	let cookieBannerVariant = $state<'floating' | 'bar' | 'card'>('floating');
+
+	// Reference-kit CartDrawer demo state
+	let cartOpen = $state(false);
+	let cartItems = $state<CartDrawerItem[]>([
+		{
+			id: 'ed-digital',
+			name: 'Storybook Digital Edition (PDF)',
+			variant: '300 DPI · Personalized',
+			priceCents: 2900,
+			quantity: 1,
+			badge: 'Instant Digital',
+			badgeTone: 'periwinkle',
+		},
+		{
+			id: 'ed-print',
+			name: 'Hardcover Keepsake Bundle',
+			variant: 'On-Demand Print · 4–6d',
+			priceCents: 8900,
+			quantity: 1,
+			badge: 'Made to Order',
+			badgeTone: 'mint',
+		},
+	]);
+
+	function updateCartQty(id: string, qty: number) {
+		cartItems = cartItems.map((i) => (i.id === id ? { ...i, quantity: qty } : i));
+	}
+
+	function removeCartItem(id: string) {
+		cartItems = cartItems.filter((i) => i.id !== id);
+	}
+
+	function applyPreset(palette: string, style: 'hiai' | 'glass' | 'material' | 'minimal' | 'brutal' | 'editorial' | 'cyber' | 'pop', font: 'hiai' | 'travel' | 'storybook' | 'modern', mode: 'light' | 'dark' = 'light') {
+		theme?.setMode(mode);
+		theme?.setStyle(style);
+		theme?.setPalette(palette);
+		theme?.setFont(font);
+		toast.success(`Applied ${palette} · ${style} · ${font}`);
+	}
 
 	const activeFabCorner = $derived<'bottom-left' | 'bottom-right'>(
 		floatingLayout === 'right' ? 'bottom-right' : 'bottom-left',
@@ -1561,11 +1615,29 @@ const labels = resolveEditorLabels('ru');
 				</Tilt3dCard>
 			</div>
 
-			<VideoShowcase
-				title="HiAi-UI Theme-Reactive Reel"
-				subtitle="Live Canvas 2D wave & aurora preview reacting to your active palette — pass src='...' for any MP4/WebM video."
-				badge="LIVE FX"
-			/>
+			<div class="grid gap-4 lg:grid-cols-12 lg:items-start">
+				<div class="lg:col-span-7">
+					<VideoShowcase
+						title="HiAi-UI Theme-Reactive Reel"
+						subtitle="Working Play/Pause, Stop (00:00), Speed (0.5×–2×), Loop, Volume & Scrub — pass src='...' for any MP4/WebM."
+						badge="LIVE FX"
+						autoplay={false}
+					/>
+				</div>
+				<div class="space-y-4 lg:col-span-5">
+					<AudioPlayer
+						title="Ambient UI Pulse"
+						artist="HiAi-UI Offline Synth Demo"
+						durationSeconds={24}
+					/>
+					<AudioPlayer
+						variant="compact"
+						title="Compact Podcast / Voice Note"
+						artist="Waveform · Speed · Stop · Mute"
+						durationSeconds={45}
+					/>
+				</div>
+			</div>
 		</section>
 
 		<!-- Emoji Collections (ALL items rendered, lazy loaded per pack!) -->
@@ -1760,6 +1832,108 @@ const labels = resolveEditorLabels('ru');
 				</div>
 			</section>
 		</Reveal>
+		<!-- Reference Style Kits: Travel Postcard, Streetwear Color-Wall & Storybook Shop -->
+		<section id="reference-kits" class="scroll-mt-20 space-y-6">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<div class="space-y-0.5">
+					<h2 class="text-xl font-bold text-foreground">Reference Style Kits (Postcard · Color-Wall · Storybook)</h2>
+					<p class="text-xs text-muted-foreground">
+						All signature layouts, palettes, typography &amp; commerce patterns absorbed into reusable OSS-clean components. Click any preset chip to preview live.
+					</p>
+				</div>
+				<div class="flex flex-wrap gap-1.5">
+					<Button size="sm" variant="outline" onclick={() => applyPreset('travel-postcard', 'editorial', 'travel', 'light')}>
+						Postcard Theme
+					</Button>
+					<Button size="sm" variant="outline" onclick={() => applyPreset('vermilion-editorial', 'brutal', 'modern', 'light')}>
+						Color-Wall Theme
+					</Button>
+					<Button size="sm" variant="outline" onclick={() => applyPreset('storybook-paper', 'material', 'storybook', 'light')}>
+						Storybook Theme
+					</Button>
+				</div>
+			</div>
+
+			<!-- 1. Travel Postcard Ticket Panel -->
+			<TicketPanel
+				eyebrow="Postcard Dispatch · Ticket Pattern"
+				title="Coastal Express Weekend"
+				summary="Diagonal accent wash, italic condensed display headline, crisp ticket border & signature slanted parallelogram CTA button."
+				meta={['Direct Route', 'Flexible Dates', 'Offline Maps']}
+				ctaLabel="Explore Deals"
+				onCta={() => toast.success('TicketPanel slanted CTA clicked!')}
+			/>
+
+			<!-- 2. High-Contrast Split Hero + Zero-Gap Color-Block Wall -->
+			<div class="overflow-hidden rounded-[var(--radius-panel)] border border-border">
+				<ColorWallTile
+					variant="split-hero"
+					meta="Drop 04 · Split Hero"
+					title="LOUD & CLEAN"
+					lead="50/50 high-contrast black/visual split with oversized display type and pill CTA that flips on hover."
+					ctaLabel="Open Collection"
+					onAction={() => toast.info('Opened color-wall collection')}
+				/>
+				<div class="grid grid-cols-2 lg:grid-cols-4">
+					<ColorWallTile tone="orange" meta="01 · Tone" title="Safety Orange" lead="Guaranteed black ink contrast." ctaLabel="View" onAction={() => applyPreset('solar-rave', 'brutal', 'modern', 'light')} />
+					<ColorWallTile tone="lime" meta="02 · Tone" title="Acid Lime" lead="Touch tiles, zero gutters." ctaLabel="View" onAction={() => applyPreset('acid-cyber', 'brutal', 'modern', 'dark')} />
+					<ColorWallTile tone="lilac" meta="03 · Tone" title="Lilac Pop" lead="Swipe rail ready on mobile." ctaLabel="View" onAction={() => applyPreset('toxic-violet', 'pop', 'modern', 'light')} />
+					<ColorWallTile tone="mint" meta="04 · Tone" title="Studio Mint" lead="Dual-mode safe surfaces." ctaLabel="View" onAction={() => applyPreset('mint-canon', 'hiai', 'hiai', 'light')} />
+				</div>
+			</div>
+
+			<!-- 3. Boutique Storybook Shop Patterns -->
+			<div class="space-y-4">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<h3 class="text-base font-bold text-foreground">Boutique Shop &amp; Editorial Patterns</h3>
+					<Button size="sm" onclick={() => (cartOpen = true)}>
+						<ShoppingBag class="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+						Open CartDrawer ({cartItems.reduce((s, i) => s + i.quantity, 0)})
+					</Button>
+				</div>
+
+				<ComparisonMatrix
+					title="Format Comparison Matrix"
+					subtitle="Accessible responsive comparison table with caption, sticky headers, and highlighted tier row."
+					columns={['Format', 'Price', 'Turnaround', 'Best For']}
+					rows={[
+						{ label: 'Digital PDF (300 DPI)', values: ['$29', 'Instant', 'Last-minute gifts & home print'] },
+						{ label: 'Hardcover Keepsake', values: ['$89', '4–6 business days', 'Birthdays, milestones & keepsakes'], highlight: true },
+						{ label: 'Gift Bundle', values: ['$119', '4–5 business days', 'Complete unboxing with card'] },
+					]}
+				/>
+
+				<div class="grid gap-4 lg:grid-cols-2">
+					<FaqAccordion
+						items={[
+							{
+								question: 'Do all styles keep WCAG AA contrast?',
+								answer: 'Yes — every single one of the 34 dual-mode palettes (68 schemes) is verified by automated contrast tests for >= 4.5:1 readability.',
+							},
+							{
+								question: 'Can I mix VideoShowcase and AudioPlayer with real files?',
+								answer: 'Pass src="..." pointing to any MP4/WebM or MP3/OGG stream. Without src, both render sleek offline previews with working Pause, Stop, Speed, Volume, and Scrub.',
+							},
+							{
+								question: 'Does CartDrawer close on Escape & backdrop click?',
+								answer: 'Yes — it portals cleanly above sticky headers, locks background scroll, and provides an explicit × close button.',
+							},
+						]}
+					/>
+					<NewsletterBanner
+						eyebrow="Notes & Releases"
+						title="Biweekly notes on UI craft & open-source tokens"
+						description="Explicit GDPR/LGPD consent checkbox, inline validation, and zero spam."
+						ctaLabel="Join List"
+						privacyHref="{base}/legal#privacy"
+						onSubscribe={(p) => {
+							toast.success(`Subscribed ${p.email}`);
+						}}
+					/>
+				</div>
+			</div>
+		</section>
+
 		<Reveal delayMs={80}>
 			<section id="contacts-ai" class="scroll-mt-20 grid gap-4 lg:grid-cols-2">
 				<!-- Feedback & Contact Windows -->
@@ -2275,3 +2449,14 @@ curl -sSL https://hiai.gg/ui/SKILL.md -o .agents/skills/hiai-ui/SKILL.md`}</pre>
 <BottomSheet bind:open={sheetOpen} title={t.sheetTitle}>
 	<p class="text-sm text-muted-foreground">{t.sheetBody}</p>
 </BottomSheet>
+
+<CartDrawer
+	bind:open={cartOpen}
+	items={cartItems}
+	onUpdateQty={updateCartQty}
+	onRemove={removeCartItem}
+	onCheckout={() => {
+		cartOpen = false;
+		toast.success('Proceeding to checkout preview!');
+	}}
+/>

@@ -12,7 +12,7 @@
 
 ## Packages
 
-- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), customizable scrollbars, 8 surface styles, 32 dual-mode WCAG AA palettes (64 schemes), top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs, shaped & glass inline SVG flags, mobile bottom dock & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page, motion/parallax/video FX, and extracted DocsMint TipTap v3.35 editor.
+- `@hiai-gg/hiai-ui`: 4-axis theming (`mode × style × palette × font`), customizable scrollbars, 8 surface styles, 34 dual-mode WCAG AA palettes (68 schemes), top 10 world languages (with Arabic RTL), 7 lazy-loaded emoji packs (incl. unified 36-sticker Lark SVG set), shaped & glass inline SVG flags, mobile bottom dock & multi-variant drawer, floating contacts/AI/feedback windows (popover/modal/fullscreen), cookie consent synced with 3-tab legal page, motion/parallax/video/audio FX, reference style kits (TicketPanel, ColorWallTile, CartDrawer, ComparisonMatrix, FaqAccordion, NewsletterBanner), and extracted DocsMint TipTap v3.35 editor.
 - `@hiai-gg/hiai-sdk`: Zero-Svelte TypeScript 6 contracts, client, server helpers, Project Machine wire contract, and shared preference schemas (`THEME_STYLES`, `SCROLLBAR_STYLES`, `FONT_PRESET_IDS`, `EMOJI_PACK_IDS`, `TOP_WORLD_LANGUAGES`).
 
 ## Quick Install
@@ -36,7 +36,7 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 - `@hiai-gg/hiai-ui/floating` — `FloatingDock`, `FloatingContacts`, `ScrollToTop`, `CompareTray`, `FeedbackWindow`, `AiAssistantWindow`
 - `@hiai-gg/hiai-ui/chrome` — `ReadingProgress`, `LanguageSelector`, `CookieConsentBanner`, `LegalTabs`, `SeoHead`
 - `@hiai-gg/hiai-ui/motion` — `Reveal`, `ParallaxBand`, `Tilt3dCard`, `MarqueeStrip`
-- `@hiai-gg/hiai-ui/fx` — `GlowBlobs`, `MeshBackdrop`, `VideoShowcase`
+- `@hiai-gg/hiai-ui/fx` — `GlowBlobs`, `MeshBackdrop`, `VideoShowcase`, `AudioPlayer`
 - `@hiai-gg/hiai-ui/vite` — `hiaiUi()` Lucide deep-import optimizer for fast dev startup
 
 ## 4-Axis + Scrollbar HTML Contract

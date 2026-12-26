@@ -143,12 +143,13 @@ export const FONT_PRESETS: ReadonlyArray<FontPresetDef> = [
 	{
 		id: 'travel',
 		label: 'Travel',
-		description: 'Bricolage Grotesque + Plus Jakarta Sans (Onest + Manrope Cyrillic)',
-		heading: '"Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, sans-serif',
+		description: 'Barlow Condensed + Bricolage Grotesque + Plus Jakarta Sans',
+		heading: '"Barlow Condensed", "Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, sans-serif',
 		body: '"Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif',
 		mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 		nativeCyrillic: false,
 		googleFamilies: [
+			'family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800',
 			'family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800',
 			'family=Plus+Jakarta+Sans:wght@400;500;600;700;800',
 		],
