@@ -9,3 +9,8 @@ export { default as TelemetryBar, type TelemetryMetric } from './TelemetryBar.sv
 export { default as FileDropzone } from './FileDropzone.svelte';
 export { default as CalendarGrid, type CalendarEvent } from './CalendarGrid.svelte';
 export { default as CodeBlock } from './CodeBlock.svelte';
+export { default as Chip } from './Chip.svelte';
+export { default as MetaLabel } from './MetaLabel.svelte';
+export { default as MetaRow, type MetaRowItem } from './MetaRow.svelte';
+export { default as Timeline, type TimelineItem } from './Timeline.svelte';
+export { default as ArticleGrid, type ArticleGridItem } from './ArticleGrid.svelte';

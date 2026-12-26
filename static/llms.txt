@@ -33,7 +33,10 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 
 ## Subpath Exports (`@hiai-gg/hiai-ui`)
 
-- `@hiai-gg/hiai-ui` — core components & UI primitives
+- `@hiai-gg/hiai-ui` — core components (`SimpleSelect`, `SiteFooter`, `SiteHeader`, `DataTable`) & UI primitives
+- `@hiai-gg/hiai-ui/auth` — backend-agnostic `AuthSignInForm`, `AuthSignUpForm`
+- `@hiai-gg/hiai-ui/sections` — `HeroSection`, `FeatureGrid`, `PricingSection`, `CtaSection`, `StatsSection`, `TestimonialsSection`, `ProblemSolutionSection`
+- `@hiai-gg/hiai-ui/content` — `Chip`, `MetaLabel`, `MetaRow`, `Timeline`, `ArticleGrid`, `CalendarGrid`, `FaqAccordion`, `NewsletterBanner`, `TelemetryBar`
 - `@hiai-gg/hiai-ui/theme` — `ThemeProvider`, `ThemeScope`, `ThemeModeToggle`, `ThemeCustomizer`, palettes, init script
 - `@hiai-gg/hiai-ui/styles/tokens.css` — OKLCH tokens & customizable scrollbars
 - `@hiai-gg/hiai-ui/styles/all-styles.css` — all 11 surface styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`, `chamfer`, `clay`, `wire`)
@@ -53,9 +56,9 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 - `@hiai-gg/hiai-ui/editor` — DocsMint.com TipTap v3.35 rich-text editor (`HiAiEditor`, `MarkdownToggle`, `JsonToggle`, synced `HiAiEmoji` node)
 - `@hiai-gg/hiai-ui/emoji` — lazy-loaded 7 emoji packs (`sensa`, `emojitwo`, `lark`, `dotto`, `fun-emoji`, `iconic-drills`, `beedii`)
 - `@hiai-gg/hiai-ui/flags` — inline SVG flags (`shape="round" | "square" | "rect"`, `finish="flat" | "glass"`)
-- `@hiai-gg/hiai-ui/mobile` — `MobileBottomDock`, `MobileDrawer` (`side`, `variant`), `BottomSheet`
+- `@hiai-gg/hiai-ui/mobile` — `MobileBottomDock`, `MobileDrawer` (`side`, `variant`), `BottomSheet`, `Sheet` (`top`, `right`, `bottom`, `left`)
 - `@hiai-gg/hiai-ui/floating` — `FloatingDock`, `FloatingContacts`, `ScrollToTop`, `CompareTray`, `FeedbackWindow`, `AiAssistantWindow`
-- `@hiai-gg/hiai-ui/chrome` — `HeaderNav` (dropdown & mega-menu), `GeoBanner`, `SearchBar` (`mode="inline" | "modal"`), `ReadingProgress`, `LanguageSelector`, `CookieConsentBanner`, `LegalTabs`, `PrivacyDataPanel`, `SeoHead`, `SplitPane`
+- `@hiai-gg/hiai-ui/chrome` — `HeaderNav` (dropdown & mega-menu), `GeoBanner`, `SearchBar` (`mode="inline" | "modal"`), `ShareLinks`, `AnalyticsGtm`, `ReadingProgress`, `LanguageSelector`, `CookieConsentBanner`, `LegalTabs`, `PrivacyDataPanel`, `SeoHead` (OG + Twitter), `SplitPane`
 - `@hiai-gg/hiai-ui/motion` — `Reveal`, `ParallaxBand`, `Tilt3dCard`, `MarqueeStrip`, `ScrollScene`
 - `@hiai-gg/hiai-ui/fx` — `GlowBlobs`, `MeshBackdrop`, `VideoShowcase`, `AudioPlayer`
 - `@hiai-gg/hiai-ui/vite` — `hiaiUi()` Lucide deep-import optimizer for fast dev startup

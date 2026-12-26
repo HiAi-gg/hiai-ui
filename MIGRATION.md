@@ -14,21 +14,28 @@
    ```
 4. **Zero-FOUC init:** Inject `buildThemeInitScript()` from `@hiai-gg/hiai-ui/theme` inside `app.html` `<head>`.
 
-## From `@webs/ui` → `@hiai-gg/hiai-ui`
+## From `@webs/ui` → `@hiai-gg/hiai-ui@1.9.0`
 
-1. Import `@hiai-gg/hiai-ui/styles/compat-webs.css` during incremental migration so legacy `--color-*` variables resolve automatically to the canonical tokens.
-2. Map component imports:
-   - `ThemeProvider` / `ColorModeToggle` / `ThemeSelect` → `@hiai-gg/hiai-ui/theme` (`ThemeProvider`, `ThemeModeToggle`, `ThemeCustomizer`)
-   - `FloatingActionsWidget` → `@hiai-gg/hiai-ui/floating` (`FloatingDock`, `FloatingContacts`, `ScrollToTop`)
-   - `PwaWindowDrawer` / `MobileDock` → `@hiai-gg/hiai-ui/mobile` (`MobileBottomDock`, `BottomSheet`, `MobileDrawer`)
-   - `CookieConsentBanner` / `SeoHead` / `ReadingProgress` → `@hiai-gg/hiai-ui/chrome`
-   - `Flag` → `@hiai-gg/hiai-ui/flags`
-   - `Emoji` → `@hiai-gg/hiai-ui/emoji` (register your chosen pack via `registerEmojiSet`)
-   - `ProductCard` / `CompareButton` / `BookmarkButton` → `@hiai-gg/hiai-ui/commerce`
-   - `TickerStrip` / `LeadStory` / `ProvenanceNote` → `@hiai-gg/hiai-ui/content`
-   - `Reveal` → `@hiai-gg/hiai-ui/motion`
-   - `GlowBlobs` → `@hiai-gg/hiai-ui/fx`
-3. Replace `@webs/ui` with `@hiai-gg/hiai-ui` in `package.json`, verify `svelte-check` + tests, then remove `compat-webs.css` once local CSS uses canonical `--background`, `--card`, `--foreground`, `--primary`, `--border`.
+Legacy 48 `@webs/ui` themes are **intentionally not ported** — adopt HiAi-UI's **11 surface styles × 38 WCAG AA dual-mode palettes (76 schemes)** directly.
+
+| `@webs/ui` | `@hiai-gg/hiai-ui@1.9.0` |
+|---|---|
+| `ThemeProvider`, `ColorModeToggle`, `ThemeSelect` | `@hiai-gg/hiai-ui/theme` (`ThemeProvider`, `ThemeModeToggle`, `ThemeCustomizer`, `ThemeScope`) |
+| `SeoHead` | `@hiai-gg/hiai-ui/chrome` (`SeoHead` — now includes `ogType`, `ogSiteName`/`siteName`, `ogImage`, `twitterCard`, `twitterSite`) |
+| `Select` / raw `<select>` | `SimpleSelect` (`@hiai-gg/hiai-ui` or `./components/ui/select/index`) or `.hiai-native-select` class |
+| `AuthSignInForm`, `AuthSignUpForm` | `@hiai-gg/hiai-ui/auth` |
+| `Hero`, `Features`, `Pricing`, `CTA`, `Stats`, `Testimonials`, `ProblemSolution` | `@hiai-gg/hiai-ui/sections` |
+| `Chip`, `MetaLabel`, `MetaRow`, `Timeline`, `ArticleGrid` | `@hiai-gg/hiai-ui/content` |
+| `Sheet` | `@hiai-gg/hiai-ui/mobile` (`Sheet` — `top` / `right` / `bottom` / `left`) |
+| `ShareLinks`, `AnalyticsGtm`, `CookieConsentBanner`, `ReadingProgress` | `@hiai-gg/hiai-ui/chrome` |
+| `SiteFooterBar` | `SiteFooter` (`@hiai-gg/hiai-ui`, with optional `brand.contactEmail` & `socialLinks`) |
+| `FloatingActionsWidget` | `@hiai-gg/hiai-ui/floating` (`FloatingDock`, `FloatingContacts`, `ScrollToTop`) |
+| `PwaWindowDrawer` / `MobileDock` | `@hiai-gg/hiai-ui/mobile` (`MobileBottomDock`, `BottomSheet`, `MobileDrawer`) |
+| `Flag` / `Emoji` | `@hiai-gg/hiai-ui/flags` / `@hiai-gg/hiai-ui/emoji` |
+| `ProductCard`, `CompareButton`, `BookmarkButton` | `@hiai-gg/hiai-ui/commerce` |
+| `Reveal` / `GlowBlobs` | `@hiai-gg/hiai-ui/motion` / `@hiai-gg/hiai-ui/fx` |
+
+Keep only app-specific glue (brand wordmark, route-level `PublicPage` shell, and app-specific CMS block schemas) inside your consuming app. Remove `@webs/ui` and `compat-webs.css` once local CSS uses canonical `--background`, `--card`, `--foreground`, `--primary`, `--border`.
 
 ## Pluggable Emoji Sets
 

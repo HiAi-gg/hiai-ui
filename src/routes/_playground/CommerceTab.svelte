@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { toast } from 'svelte-sonner';
-	import { ShoppingBag, Search } from 'lucide-svelte';
+	import { ShoppingBag, Search, Layers, ShieldCheck, Zap } from 'lucide-svelte';
 	import {
 		ProductCard,
 		ServiceCard,
@@ -21,7 +21,16 @@
 		NewsletterBanner,
 		AffiliateDisclosure,
 		TelemetryBar,
+		Timeline,
+		ArticleGrid,
 	} from '../../content/index.js';
+	import {
+		FeatureGrid,
+		PricingSection,
+		ProblemSolutionSection,
+		CtaSection,
+		StatsSection,
+	} from '../../sections/index.js';
 	import { Button } from '../../components/ui/button/index.js';
 	import { GeoBanner, type GeoBannerVariant } from '../../chrome/index.js';
 	import type { CompareItem } from '../../floating/index.js';
@@ -562,6 +571,132 @@
 				}}
 			/>
 		</div>
+	</div>
+
+	<!-- 5. Popular Landing Sections (./sections), Timeline & ArticleGrid (v1.9.0) -->
+	<div id="landing-sections" class="scroll-mt-24 space-y-6 border-t border-border pt-6">
+		<div class="space-y-1">
+			<h3 class="text-base font-bold text-foreground">Popular Landing Sections (<code>./sections</code>), Timeline &amp; ArticleGrid</h3>
+			<p class="text-xs text-muted-foreground">
+				Drop-in, token-driven blocks for marketing pages, changelogs, and blogs across all 11 surface styles.
+			</p>
+		</div>
+
+		<StatsSection
+			title="Unified System Metrics"
+			items={[
+				{ value: '11', label: 'Surface Styles', hint: 'hiai through wire' },
+				{ value: '38', label: 'Dual-Mode Palettes', hint: '76 WCAG AA schemes' },
+				{ value: '7', label: 'Emoji Packs', hint: 'Lazy SVG catalogs' },
+				{ value: '10', label: 'World Languages', hint: 'With Arabic RTL' },
+			]}
+		/>
+
+		<FeatureGrid
+			eyebrow="FeatureGrid"
+			title="Built to replace fragmented UI kits"
+			columns={3}
+			items={[
+				{ title: '4-Axis Tokens', description: 'Switch mode, style, palette, and font independently.', icon: Layers, badge: 'Core' },
+				{ title: 'Zero Brand Lock-In', description: 'Strictly prop-driven, MIT-licensed components.', icon: ShieldCheck },
+				{ title: 'SSR & Mobile First', description: 'Verified across 360px–1440px, RTL, and dark mode.', icon: Zap },
+			]}
+		/>
+
+		<ProblemSolutionSection
+			title="Before vs After Migration"
+			problemTitle="Legacy Fragmented UI"
+			solutionTitle="HiAi-UI v1.9.0"
+			problems={[
+				'48 hardcoded site themes drifting out of contrast',
+				'Duplicate custom selects, sheets, and share bars',
+				'Broken surface inheritance on popovers & drawers',
+			]}
+			solutions={[
+				'11 bold styles × 38 verified WCAG AA palettes',
+				'One-line SimpleSelect, 4-side Sheet, Auth & Sections',
+				'Unified .hiai-surface / .hiai-popover-surface tokens',
+			]}
+		/>
+
+		<PricingSection
+			eyebrow="PricingSection"
+			title="Simple OSS + Support Tiers"
+			plans={[
+				{
+					id: 'oss',
+					name: 'Open Source',
+					price: '$0',
+					period: '/ forever',
+					description: 'Full MIT-licensed UI & SDK packages.',
+					features: ['All 11 surface styles & 38 palettes', 'DocsMint TipTap v3 editor subpath', 'Zero-dep maps, charts & carousels'],
+					ctaLabel: 'Install Free',
+					onSelect: () => toast.info('bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk'),
+				},
+				{
+					id: 'team',
+					name: 'Team Sprint',
+					price: '$2,400',
+					period: '/ 2 weeks',
+					description: 'Guided migration & custom brand preset.',
+					badge: 'Popular',
+					highlighted: true,
+					features: ['Legacy UI removal & audit', 'Custom palette & font pairing', 'CI a11y + RTL verification'],
+					ctaLabel: 'Book Sprint',
+					onSelect: () => toast.success('Requested Team Sprint demo'),
+				},
+			]}
+		/>
+
+		<Timeline
+			kicker="Release Arc"
+			heading="Timeline"
+			indexLabel="v1.8 → v1.9"
+			items={[
+				{ id: 't1', period: 'v1.8.3', title: 'GeoBanner', body: 'Universal region & market prompt with SVG flags.' },
+				{ id: 't2', period: 'v1.8.4', title: 'Surface Sync', body: 'Removed Tailwind cascade conflicts on overlays.' },
+				{ id: 't3', period: 'v1.8.5', title: 'Glass Clarity', body: 'Tiered frosted opacity & crisp form backing.' },
+				{ id: 't4', period: 'v1.9.0', title: 'Complete Kit', body: 'SEO, SimpleSelect, Chip, Sheet, Auth & Sections.', current: true },
+			]}
+		/>
+
+		<ArticleGrid
+			columns={3}
+			articles={[
+				{
+					title: 'Unifying Four UI Packages into One',
+					href: '#landing-sections',
+					badge: 'Guide',
+					date: '2026-12-26',
+					author: 'HiAi',
+					excerpt: 'How 4-axis semantic tokens replace dozens of hardcoded brand themes.',
+				},
+				{
+					title: 'Accessible Liquid Glass Without Ghosting',
+					href: '#controls',
+					badge: 'Design',
+					date: '2026-12-26',
+					author: 'HiAi',
+					excerpt: 'Balancing translucent aesthetics with crisp contrast over scrolled content.',
+				},
+				{
+					title: 'Shipping Modular Subpath Kits',
+					href: '#integration',
+					badge: 'Architecture',
+					date: '2026-12-26',
+					author: 'HiAi',
+					excerpt: 'Keeping root bundles tiny with dedicated ./auth, ./sections, and ./editor entries.',
+				},
+			]}
+		/>
+
+		<CtaSection
+			eyebrow="CtaSection"
+			title="Ready to migrate onto HiAi-UI v1.9.0?"
+			subtitle="Drop legacy UI wrappers and build with consistent tokens, accessible primitives, and modular sections."
+			primaryCta={{ label: 'View Integration', href: '#integration' }}
+			secondaryCta={{ label: 'Copy Install', onclick: () => toast.success('bun add @hiai-gg/hiai-ui@1.9.0') }}
+		/>
 	</div>
 </section>
 

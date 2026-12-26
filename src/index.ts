@@ -76,4 +76,5 @@ export { default as Skeleton } from './components/ui/skeleton/skeleton.svelte';
 export { default as SkeletonText } from './components/ui/skeleton/SkeletonText.svelte';
 export { default as Sonner } from './components/ui/sonner/sonner.svelte';
 export { toast } from './components/ui/sonner/index.js';
+export { default as SimpleSelect, type SimpleSelectOption } from './components/ui/select/SimpleSelect.svelte';
 

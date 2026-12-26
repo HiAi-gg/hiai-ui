@@ -5,6 +5,21 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-26
+
+### Added
+- **Upgraded `SeoHead` (`./chrome`):** Added `ogImage` (alias for `image`), `ogType`, `ogTitle`, `ogDescription`, `siteName`, `twitterCard`, and `twitterSite` with full backwards compatibility.
+- **`ShareLinks` & `AnalyticsGtm` (`./chrome`):** Theme-reactive social share bar (X, Telegram, WhatsApp, Facebook, LinkedIn + Copy link) and consent-aware GTM loader synced to `readCookiePreferences` / `subscribeCookiePreferences`.
+- **`SimpleSelect` & `.hiai-native-select` (root & `./components/ui/select/index`):** Single-line prop-driven wrapper over Bits UI Select (`value`, `options`, `label`, `placeholder`, `error`, `size`, `onValueChange`, `onchange`) plus optional `.hiai-native-select` token class.
+- **Content primitives (`./content`):** `Chip`, `MetaLabel`, `MetaRow`, `Timeline`, and `ArticleGrid` (with skeletons, empty state, and pagination).
+- **4-side `Sheet` (`./mobile`):** Accessible `top | bottom | left | right` slide-over using `.hiai-popover-surface`, `portal`, `focusTrap`, safe-area padding, backdrop click, and `Escape` close.
+- **`SiteFooter` optional contact/social props:** Added optional `brand.contactEmail` and `socialLinks`.
+- **`@hiai-gg/hiai-ui/auth` (new subpath):** Backend-agnostic `AuthSignInForm` and `AuthSignUpForm`.
+- **`@hiai-gg/hiai-ui/sections` (new subpath):** 7 token-driven landing blocks — `HeroSection`, `FeatureGrid`, `PricingSection`, `CtaSection`, `StatsSection`, `TestimonialsSection`, and `ProblemSolutionSection`.
+
+### Changed
+- **Playground & Docs:** Added interactive `v1.9.0` showcases in `ControlsTab` and `CommerceTab`, updated `LegalApiTab` subpath catalog, manifests, OpenAPI, `llms.txt`, `README.md`, and `@webs/ui` migration table in `MIGRATION.md` (explicitly excluding legacy 48 site themes).
+
 ## [1.8.5] - 2026-12-26
 
 ### Fixed

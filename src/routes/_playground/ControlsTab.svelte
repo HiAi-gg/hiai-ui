@@ -27,7 +27,11 @@
 	import { Checkbox } from '../../components/ui/checkbox/index.js';
 	import { Switch } from '../../components/ui/switch/index.js';
 	import { RadioGroup, RadioGroupItem } from '../../components/ui/radio-group/index.js';
-	import { SelectRoot, SelectTrigger, SelectContent, SelectItem } from '../../components/ui/select/index.js';
+	import { SelectRoot, SelectTrigger, SelectContent, SelectItem, SimpleSelect } from '../../components/ui/select/index.js';
+	import { Chip, MetaLabel, MetaRow } from '../../content/index.js';
+	import { Sheet, type SheetSide } from '../../mobile/index.js';
+	import { ShareLinks } from '../../chrome/index.js';
+	import { AuthSignInForm } from '../../auth/index.js';
 	import * as Combobox from '../../components/ui/combobox/index.js';
 	import * as DropdownMenu from '../../components/ui/dropdown-menu/index.js';
 	import * as Popover from '../../components/ui/popover/index.js';
@@ -73,6 +77,21 @@
 	let formErrors = $state<{ name?: string; email?: string; agree?: string }>({});
 	let formBanner = $state<{ kind: 'success' | 'error' | 'info'; message: string } | null>(null);
 	let popoverCompact = $state(false);
+	let simplePlan = $state('full-platform');
+	let activeChips = $state<string[]>(['ui', 'oss']);
+	let sheetOpen = $state(false);
+	let sheetSide = $state<SheetSide>('right');
+
+	function toggleChip(id: string) {
+		activeChips = activeChips.includes(id)
+			? activeChips.filter((c) => c !== id)
+			: [...activeChips, id];
+	}
+
+	function openSheet(side: SheetSide) {
+		sheetSide = side;
+		sheetOpen = true;
+	}
 
 	const PLAN_OPTIONS = [
 		{ value: 'design-system', label: 'Design System (UI Tokens)' },
@@ -376,4 +395,96 @@
 			<Button size="sm" variant="secondary" onclick={() => toast.error('Network request failed')}>Toast Error</Button>
 		</div>
 	</div>
+
+	<!-- Card 3: v1.9.0 Essentials (SimpleSelect · Chip · 4-Side Sheet · Meta · Share · Auth) -->
+	<div class="hiai-surface space-y-5 p-5 lg:col-span-2" data-slot="card">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<div class="space-y-0.5">
+				<MetaLabel>Added in v1.9.0</MetaLabel>
+				<h3 class="text-lg font-bold text-foreground">SimpleSelect, Chips, 4-Side Sheet, Meta, ShareLinks &amp; Auth</h3>
+			</div>
+			<ShareLinks title="HiAi-UI v1.9.0" url="https://hiai.gg/ui/" />
+		</div>
+
+		<div class="grid gap-5 lg:grid-cols-3">
+			<div class="space-y-4">
+				<SimpleSelect
+					id="pg-simple-select"
+					label="SimpleSelect (1-line Bits UI wrapper)"
+					bind:value={simplePlan}
+					options={[
+						{ value: 'design-system', label: 'Design System (UI Tokens)' },
+						{ value: 'docsmint-editor', label: 'DocsMint Editor Pack' },
+						{ value: 'full-platform', label: 'Full Platform (UI + SDK)' },
+					]}
+					onValueChange={(v) => toast.info(`SimpleSelect: ${v}`)}
+				/>
+
+				<div class="space-y-2">
+					<MetaLabel>Chips (toggle &amp; link)</MetaLabel>
+					<div class="flex flex-wrap gap-1.5">
+						{#each [
+							{ id: 'ui', label: 'UI Kit' },
+							{ id: 'oss', label: 'MIT OSS' },
+							{ id: 'rtl', label: 'Arabic RTL' },
+						] as chip (chip.id)}
+							<Chip selected={activeChips.includes(chip.id)} onclick={() => toggleChip(chip.id)}>
+								{chip.label}
+							</Chip>
+						{/each}
+						<Chip href="#integration" size="sm">Docs Link ↗</Chip>
+					</div>
+				</div>
+
+				<div class="space-y-2">
+					<MetaLabel>4-Side Sheet</MetaLabel>
+					<div class="flex flex-wrap gap-1.5">
+						{#each (['top', 'right', 'bottom', 'left'] as const) as side (side)}
+							<Button size="sm" variant="outline" class="capitalize" onclick={() => openSheet(side)}>
+								{side}
+							</Button>
+						{/each}
+					</div>
+				</div>
+			</div>
+
+			<div class="space-y-3 rounded-[var(--radius-control)] border border-[var(--surface-border)] bg-[var(--surface-bg)] p-4">
+				<MetaLabel>MetaLabel + MetaRow</MetaLabel>
+				<MetaRow
+					rows={[
+						{ label: 'Package', value: '@hiai-gg/hiai-ui@1.9.0', tone: 'info' },
+						{ label: 'Styles', value: '11 surface presets', tone: 'default' },
+						{ label: 'Contrast', value: 'WCAG AA (76 schemes)', tone: 'success' },
+						{ label: 'Legacy Themes', value: 'Removed', tone: 'danger' },
+					]}
+				/>
+			</div>
+
+			<AuthSignInForm
+				title="AuthSignInForm"
+				subtitle="Backend-agnostic form from @hiai-gg/hiai-ui/auth"
+				class="max-w-none"
+				onSignIn={({ email }) => {
+					toast.success(`Demo sign-in submitted for ${email}`);
+				}}
+			/>
+		</div>
+	</div>
 </section>
+
+<Sheet bind:open={sheetOpen} side={sheetSide} title="Sheet — {sheetSide}">
+	<div class="space-y-3 text-sm text-muted-foreground">
+		<p>
+			Accessible 4-side slide-over sheet from <code class="rounded bg-muted px-1 py-0.5 text-xs">@hiai-gg/hiai-ui/mobile</code> using <code class="rounded bg-muted px-1 py-0.5 text-xs">.hiai-popover-surface</code>, portal, focus trap, backdrop click, and Escape close.
+		</p>
+		<MetaRow
+			rows={[
+				{ label: 'Side', value: sheetSide, tone: 'info' },
+				{ label: 'Safe-area', value: 'Enabled', tone: 'success' },
+			]}
+		/>
+	</div>
+	{#snippet footer()}
+		<Button class="w-full" onclick={() => (sheetOpen = false)}>Close Sheet</Button>
+	{/snippet}
+</Sheet>

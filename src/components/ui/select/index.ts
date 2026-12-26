@@ -43,6 +43,7 @@ import Item from "./select-item.svelte";
 import Separator from "./select-separator.svelte";
 import Trigger from "./select-trigger.svelte";
 import Value from "./select-value.svelte";
+import SimpleSelect, { type SimpleSelectOption } from "./SimpleSelect.svelte";
 
 const Group = SelectPrimitive.Group;
 const GroupHeading = SelectPrimitive.GroupHeading;
@@ -60,8 +61,10 @@ export {
 	Root as SelectRoot,
 	Separator,
 	Separator as SelectSeparator,
+	SimpleSelect,
 	Trigger,
 	Trigger as SelectTrigger,
 	Value,
 	Value as SelectValue,
+	type SimpleSelectOption,
 };

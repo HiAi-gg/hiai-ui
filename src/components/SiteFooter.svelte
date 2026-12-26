@@ -18,8 +18,10 @@
 			name: string;
 			logo?: string;
 			tagline?: string;
+			contactEmail?: string;
 		};
 		columns: FooterColumn[];
+		socialLinks?: ReadonlyArray<{ label: string; href: string }>;
 		asideSlot?: Snippet;
 		copyright?: string;
 	}
@@ -53,6 +55,25 @@
 						<p class="text-sm text-muted-foreground">
 							{config.brand.tagline}
 						</p>
+					{/if}
+					{#if config.brand.contactEmail}
+						<a href="mailto:{config.brand.contactEmail}" class="text-sm font-medium text-primary hover:underline">
+							{config.brand.contactEmail}
+						</a>
+					{/if}
+					{#if config.socialLinks?.length}
+						<div class="mt-1 flex flex-wrap gap-2">
+							{#each config.socialLinks as s (s.href)}
+								<a
+									href={s.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="text-xs text-muted-foreground transition-colors hover:text-foreground"
+								>
+									{s.label}
+								</a>
+							{/each}
+						</div>
 					{/if}
 				</div>
 			{/if}
