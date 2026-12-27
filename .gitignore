@@ -1,0 +1,8 @@
+node_modules/
+.svelte-kit/
+dist/
+build-playground/
+.env
+.env.*
+*.tsbuildinfo
+todo.md

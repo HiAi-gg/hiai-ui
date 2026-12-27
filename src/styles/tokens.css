@@ -1,0 +1,844 @@
+/* @hiai-gg/hiai-ui — Canonical Design Tokens v1 (OKLCH, Tailwind CSS v4)
+ *
+ * 4-axis theming contract on <html>:
+ *   <html class="dark" data-mode="dark" data-style="hiai" data-palette="mint-canon" data-font="hiai">
+ *
+ * Import order in consuming app's root CSS:
+ *   @import "tailwindcss";
+ *   @import "@hiai-gg/hiai-ui/styles/tokens.css";
+ *   @import "@hiai-gg/hiai-ui/styles/all-styles.css";   // or pick individual styles/*.css
+ *   @import "@hiai-gg/hiai-ui/styles/palettes/core.css"; // 16 WCAG-checked dual-mode palettes
+ *   @import "@hiai-gg/hiai-ui/styles/fonts.css";        // EN/PT/RU font presets
+ *   @import "@hiai-gg/hiai-ui/styles/compat-webs.css";  // optional migration bridge
+ */
+
+@source "../**/*.svelte";
+
+/* ============================================
+   1. Canonical base — Light (mint-canon)
+   ============================================ */
+:root {
+	color-scheme: light;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0.013 285.82);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0.013 285.82);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0.013 285.82);
+	/* Brand accent (light): accessible teal */
+	--primary: #127d77;
+	--primary-foreground: #ffffff;
+	--primary-hover: #0e6661;
+	--secondary: oklch(0.97 0.004 264.54);
+	--secondary-foreground: oklch(0.205 0.042 265.76);
+	--muted: oklch(0.96 0.004 264.54);
+	--muted-foreground: oklch(0.42 0.019 270.87);
+	--accent: oklch(0.96 0.004 264.54);
+	--accent-foreground: oklch(0.205 0.042 265.76);
+	--destructive: oklch(0.54 0.23 27.33);
+	--destructive-foreground: #ffffff;
+	--border: oklch(0.89 0.007 264.54);
+	--input: oklch(0.86 0.007 264.54);
+	--ring: #127d77;
+	--radius: 0.625rem;
+
+	/* Semantic status tokens */
+	--success: #166534;
+	--success-foreground: #ffffff;
+	--warning: #b45309;
+	--warning-foreground: #ffffff;
+	--info: #1d4ed8;
+	--info-foreground: #ffffff;
+	--violet: #6d28d9;
+
+	/* Surface & geometry tokens (overridden by [data-style="..."]) */
+	--surface-bg: var(--card);
+	--surface-elevated: var(--popover);
+	--surface-container-low: color-mix(in oklch, var(--background) 97%, var(--foreground));
+	--surface-container: color-mix(in oklch, var(--background) 94%, var(--foreground));
+	--surface-container-high: color-mix(in oklch, var(--background) 90%, var(--foreground));
+	--surface-blur: 0px;
+	--surface-saturate: 100%;
+	--surface-border: var(--border);
+	--surface-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--surface-shadow-lg: 0 10px 28px -8px rgb(0 0 0 / 0.14);
+	--surface-highlight: none;
+	--border-width: 1px;
+	--radius-control: var(--radius);
+	--radius-card: calc(var(--radius) + 2px);
+	--radius-panel: calc(var(--radius) + 6px);
+	--radius-pill: 9999px;
+
+	/* Native mobile & touch ergonomics (Capacitor / Tauri Mobile / WebView) */
+	button,
+	a,
+	[role="button"] {
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	/* Scrollbar customization tokens (overridden by :root[data-scrollbar] and [data-style]) */
+	--scrollbar-size: 8px;
+	--scrollbar-radius: 9999px;
+	--scrollbar-track: transparent;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 24%, transparent);
+	--scrollbar-thumb-hover: color-mix(in oklch, var(--primary) 72%, var(--foreground));
+	--scrollbar-border: 2px solid transparent;
+
+	/* Layout & layering tokens */
+	--z-header: 40;
+	--z-bottom-dock: 45;
+	--z-compare: 48;
+	--z-floating: 50;
+	--z-popover: 80;
+	--z-modal: 90;
+	--z-toast: 100;
+	--bottom-nav-offset: 0px;
+	--compare-tray-offset: 0px;
+	--header-height: 3.5rem;
+
+	/* Typography defaults (EN + PT + RU) */
+	--font-heading: "Inter Variable", "Inter", "Onest", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Editor highlight & syntax highlighting — light */
+	--highlight-default: #fde68a;
+	--hljs-keyword: #cf222e;
+	--hljs-string: #0a3069;
+	--hljs-number: #0550ae;
+	--hljs-function: #8250df;
+	--hljs-title: #8250df;
+	--hljs-comment: #57606a;
+	--hljs-built_in: #953800;
+	--hljs-type: #0550ae;
+	--hljs-attr: #953800;
+	--hljs-variable: #953800;
+	--hljs-literal: #cf222e;
+
+	/* Legacy app-level aliases (preserved for 0.x consumers) */
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-bg: var(--background);
+	--color-surface: var(--card);
+}
+
+/* ============================================
+   1. Canonical base — Dark (mint-canon)
+   ============================================ */
+.dark,
+[data-mode="dark"] {
+	color-scheme: dark;
+	--background: oklch(0.16 0 0);
+	--foreground: oklch(0.96 0 0);
+	--card: oklch(0.20 0 0);
+	--card-foreground: oklch(0.96 0 0);
+	--popover: oklch(0.24 0 0);
+	--popover-foreground: oklch(0.96 0 0);
+	--primary: #9932cc;
+	--primary-foreground: #ffffff;
+	--primary-hover: #a94ed6;
+	--secondary: oklch(0.24 0 0);
+	--secondary-foreground: oklch(0.96 0 0);
+	--muted: oklch(0.26 0 0);
+	--muted-foreground: oklch(0.76 0 0);
+	--accent: oklch(0.28 0 0);
+	--accent-foreground: oklch(0.96 0 0);
+	--destructive: oklch(0.7 0.17 25);
+	--destructive-foreground: oklch(0.18 0.03 25);
+	--border: oklch(0.32 0 0);
+	--input: oklch(0.34 0 0);
+	--ring: #b35ee0;
+
+	--success: #22c55e;
+	--success-foreground: #052e16;
+	--warning: #f59e0b;
+	--warning-foreground: #1c1917;
+	--info: #60a5fa;
+	--info-foreground: #0f172a;
+	--violet: #a78bfa;
+
+	--surface-container-low: color-mix(in oklch, var(--background) 92%, #ffffff);
+	--surface-container: color-mix(in oklch, var(--background) 87%, #ffffff);
+	--surface-container-high: color-mix(in oklch, var(--background) 81%, #ffffff);
+	--surface-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.35);
+	--surface-shadow-lg: 0 14px 34px -8px rgb(0 0 0 / 0.55);
+
+	--highlight-default: #78350f;
+	--hljs-keyword: #c792ea;
+	--hljs-string: #c3e88d;
+	--hljs-number: #f78c6c;
+	--hljs-function: #82aaff;
+	--hljs-title: #82aaff;
+	--hljs-comment: #8590b8;
+	--hljs-built_in: #ffcb6b;
+	--hljs-type: #ffcb6b;
+	--hljs-attr: #ffcb6b;
+	--hljs-variable: #f07178;
+	--hljs-literal: #ff5370;
+
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-bg: var(--background);
+	--color-surface: var(--card);
+}
+
+/* ============================================
+   2. Observe variant (kept for backwards compatibility)
+   ============================================ */
+.theme-observe {
+	color-scheme: dark;
+	--background: oklch(0.16 0 0);
+	--foreground: oklch(0.96 0 0);
+	--card: oklch(0.20 0 0);
+	--card-foreground: oklch(0.96 0 0);
+	--popover: oklch(0.24 0 0);
+	--popover-foreground: oklch(0.96 0 0);
+	--primary: #20b2aa;
+	--primary-foreground: #051f1e;
+	--primary-hover: #2bc4bc;
+	--secondary: oklch(0.24 0 0);
+	--secondary-foreground: oklch(0.96 0 0);
+	--muted: oklch(0.26 0 0);
+	--muted-foreground: oklch(0.76 0 0);
+	--accent: oklch(0.28 0 0);
+	--accent-foreground: oklch(0.96 0 0);
+	--destructive: oklch(0.7 0.17 25);
+	--destructive-foreground: oklch(0.18 0.03 25);
+	--border: oklch(0.32 0 0);
+	--input: oklch(0.34 0 0);
+	--ring: #20b2aa;
+}
+
+/* ============================================
+   3. Tailwind v4 @theme inline mapping
+   ============================================ */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-hover: var(--primary-hover);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-violet: var(--violet);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius: var(--radius);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius-card);
+	--radius-xl: var(--radius-panel);
+	--radius-control: var(--radius-control);
+	--font-sans: var(--font-body);
+	--font-heading: var(--font-heading);
+	--font-mono: var(--font-mono);
+}
+
+/* ============================================
+   4. Base document styles & utilities
+   ============================================ */
+html,
+body {
+	background-color: var(--background);
+	color: var(--foreground);
+	accent-color: var(--primary);
+	font-family: var(--font-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+}
+
+html {
+	--click-x: 50%;
+	--click-y: 50%;
+}
+
+/* View Transitions circular theme reveal */
+html.theme-spread-active,
+html.theme-spread-active *,
+html.theme-transitioning,
+html.theme-transitioning * {
+	transition: none !important;
+}
+
+::view-transition-old(root) {
+	animation: none;
+	z-index: 1;
+	mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+	animation: theme-clip-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	z-index: 2;
+	mix-blend-mode: normal;
+}
+
+@keyframes theme-clip-reveal {
+	from {
+		clip-path: circle(0px at var(--click-x) var(--click-y));
+	}
+	to {
+		clip-path: circle(150vmax at var(--click-x) var(--click-y));
+	}
+}
+
+/* Global reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none !important;
+	}
+}
+
+input,
+select,
+textarea {
+	accent-color: var(--primary);
+}
+
+::selection {
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.skip-link {
+	position: absolute;
+	top: -100%;
+	left: 0;
+	z-index: 9999;
+	padding: 8px 16px;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	text-decoration: none;
+	border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+	top: 0;
+}
+
+/* Reusable surface helper driven by [data-style] */
+@layer components {
+	.hiai-surface {
+		background-color: var(--surface-bg);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-card);
+		box-shadow: var(--surface-shadow), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	}
+
+	.hiai-popover-surface {
+		background-color: var(--surface-elevated);
+		border: var(--border-width) solid var(--surface-border);
+		border-radius: var(--radius-card);
+		box-shadow: var(--surface-shadow-lg), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.hiai-bar-surface {
+		background-color: var(--surface-bg);
+		border-color: var(--surface-border);
+		box-shadow: var(--surface-shadow), var(--surface-highlight);
+		backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+		-webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturate));
+	}
+
+	.hiai-native-select {
+		height: 2.25rem;
+		border-radius: var(--radius-control);
+		border: 1px solid var(--input);
+		background-color: var(--surface-bg);
+		color: var(--foreground);
+		padding: 0 2rem 0 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		outline: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.hiai-native-select:focus-visible {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 40%, transparent);
+	}
+}
+
+/* Isolated preview scope defaults — lets a light ThemeScope live inside a dark host page */
+[data-theme-scope] {
+	font-family: var(--font-body);
+	color: var(--foreground);
+	background-color: var(--background);
+}
+[data-theme-scope][data-mode="light"] {
+	color-scheme: light;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0.013 285.82);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0.013 285.82);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0.013 285.82);
+	--muted: oklch(0.96 0.004 264.54);
+	--muted-foreground: oklch(0.42 0.019 270.87);
+	--border: oklch(0.89 0.007 264.54);
+	--input: oklch(0.86 0.007 264.54);
+}
+[data-theme-scope] h1,
+[data-theme-scope] h2,
+[data-theme-scope] h3,
+[data-theme-scope] h4 {
+	font-family: var(--font-heading);
+}
+
+/* Layout width, radius & motion tokens */
+[data-width="compact"] { --layout-max-width: 48rem; }
+[data-width="standard"] { --layout-max-width: 72rem; }
+[data-width="wide"] { --layout-max-width: 90rem; }
+
+[data-radius="sharp"] {
+	--radius: 0px;
+	--radius-control: 0px;
+	--radius-card: 0px;
+	--radius-panel: 0px;
+}
+[data-radius="balanced"] {
+	--radius: 0.625rem;
+	--radius-control: 0.5rem;
+	--radius-card: 0.75rem;
+	--radius-panel: 1rem;
+}
+[data-radius="rounded"] {
+	--radius: 1rem;
+	--radius-control: 0.875rem;
+	--radius-card: 1.25rem;
+	--radius-panel: 1.5rem;
+}
+[data-radius="pill"] {
+	--radius: 1.5rem;
+	--radius-control: 9999px;
+	--radius-card: 1.75rem;
+	--radius-panel: 2rem;
+}
+
+[data-motion="none"],
+[data-motion="none"] *,
+[data-motion="none"] *::before,
+[data-motion="none"] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
+}
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+	transition-duration: 0.08s !important;
+}
+
+/* Hide scrollbars cleanly (for scrollable MobileBottomDock, rails) */
+.hiai-no-scrollbar {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+.hiai-no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Metric card helpers (StatsCard) */
+.metric-card {
+	background-color: var(--surface-bg);
+	border: var(--border-width) solid var(--surface-border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--surface-shadow);
+	padding: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.metric-card:hover {
+	border-color: var(--ring);
+}
+.metric-label {
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: var(--muted-foreground);
+}
+.metric-value {
+	font-size: 1.75rem;
+	font-weight: 700;
+	color: var(--foreground);
+	line-height: 1.2;
+}
+
+/* Theme-adaptive customizable scrollbar (controlled via [data-scrollbar] & [data-style]).
+ * NOTE: In Chromium 121+, setting `scrollbar-width`/`scrollbar-color` disables `::-webkit-scrollbar`!
+ * Standard properties are therefore scoped strictly to Firefox via `@supports not selector(::-webkit-scrollbar)`.
+ */
+::-webkit-scrollbar {
+	width: var(--scrollbar-size);
+	height: var(--scrollbar-size);
+}
+::-webkit-scrollbar-track {
+	background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+	background-color: var(--scrollbar-thumb);
+	border-radius: var(--scrollbar-radius);
+	border: var(--scrollbar-border);
+	background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+	}
+	:root[data-scrollbar="thin"] {
+		scrollbar-width: thin;
+	}
+	:root[data-scrollbar="bold"] {
+		scrollbar-width: auto;
+	}
+	:root[data-scrollbar="accent"] {
+		scrollbar-color: var(--primary) var(--scrollbar-track);
+	}
+	:root[data-scrollbar="hidden"],
+	:root[data-scrollbar="hidden"] * {
+		scrollbar-width: none;
+	}
+}
+
+/* Higher-specificity :root[data-scrollbar] overrides so user choice always beats [data-style] defaults */
+:root[data-scrollbar="thin"] {
+	--scrollbar-size: 4px;
+	--scrollbar-border: 0px solid transparent;
+	--scrollbar-radius: 9999px;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 32%, transparent);
+	--scrollbar-track: transparent;
+}
+:root[data-scrollbar="bold"] {
+	--scrollbar-size: 14px;
+	--scrollbar-border: 2px solid var(--background);
+	--scrollbar-radius: 6px;
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 58%, transparent);
+	--scrollbar-track: color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+:root[data-scrollbar="accent"] {
+	--scrollbar-size: 12px;
+	--scrollbar-border: 2px solid transparent;
+	--scrollbar-radius: 9999px;
+	--scrollbar-thumb: var(--primary);
+	--scrollbar-thumb-hover: var(--primary-hover, var(--primary));
+	--scrollbar-track: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+:root[data-scrollbar="hidden"] {
+	--scrollbar-size: 0px;
+	scrollbar-width: none;
+}
+:root[data-scrollbar="hidden"]::-webkit-scrollbar,
+:root[data-scrollbar="hidden"] ::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+/* ============================================================================
+ * Motion Tokens, Expanding Inputs, Tactile Buttons & Scroll-Driven Animations
+ * Compositor-friendly (transform, opacity, clip-path) & reduced-motion safe.
+ * ============================================================================ */
+
+.hiai-expand-input {
+	max-width: 100%;
+	transition:
+		width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+		max-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 180ms ease,
+		background-color 180ms ease,
+		box-shadow 220ms ease;
+}
+
+.hiai-btn-motion {
+	transition:
+		color 180ms ease,
+		background-color 180ms ease,
+		border-color 180ms ease,
+		box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hiai-btn-motion:not(:disabled):hover {
+		transform: translateY(-1px);
+	}
+	.hiai-btn-motion:not(:disabled):active {
+		transform: translateY(0) scale(0.97);
+	}
+	.hiai-btn-motion:not(:disabled):hover svg:last-child {
+		transform: translateX(1.5px);
+	}
+	:dir(rtl) .hiai-btn-motion:not(:disabled):hover svg:last-child {
+		transform: translateX(-1.5px);
+	}
+	.hiai-btn-motion:not(:disabled):hover svg:first-child:not(:last-child) {
+		transform: scale(1.06);
+	}
+}
+
+@keyframes hiai-autoplay-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.hiai-autoplay-progress {
+	transform-origin: left center;
+	animation: hiai-autoplay-progress var(--hiai-autoplay-ms, 4000ms) linear infinite;
+}
+:dir(rtl) .hiai-autoplay-progress {
+	transform-origin: right center;
+}
+.hiai-autoplay-progress[data-paused="true"] {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hiai-autoplay-progress {
+		animation: none;
+		transform: scaleX(1);
+	}
+}
+
+@keyframes hiai-reveal-fade-up {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 26px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-scale-in {
+	from {
+		opacity: 0;
+		transform: scale(0.92) translate3d(0, 14px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-slide-left {
+	from {
+		opacity: 0;
+		transform: translate3d(32px, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-slide-right {
+	from {
+		opacity: 0;
+		transform: translate3d(-32px, 0, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-clip {
+	from {
+		opacity: 0.25;
+		clip-path: inset(14% 0% 0% 0% round var(--radius-card));
+		transform: translate3d(0, 18px, 0);
+	}
+	to {
+		opacity: 1;
+		clip-path: inset(0% 0% 0% 0% round var(--radius-card));
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-reveal-cinematic {
+	from {
+		opacity: 0.2;
+		transform: perspective(1000px) rotateX(9deg) scale(0.93) translate3d(0, 24px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: perspective(1000px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+	}
+}
+
+@keyframes hiai-carousel-slide-scale {
+	0% {
+		transform: scale(0.94);
+		opacity: 0.82;
+	}
+	50% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(0.94);
+		opacity: 0.82;
+	}
+}
+
+@keyframes hiai-carousel-slide-depth {
+	0% {
+		transform: perspective(900px) rotateY(4deg) scale(0.93);
+		opacity: 0.78;
+	}
+	50% {
+		transform: perspective(900px) rotateY(0deg) scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: perspective(900px) rotateY(-4deg) scale(0.93);
+		opacity: 0.78;
+	}
+}
+
+@keyframes hiai-parallax-shift {
+	from {
+		transform: translate3d(0, calc(var(--parallax-distance, 42px) * -1), 0);
+	}
+	to {
+		transform: translate3d(0, var(--parallax-distance, 42px), 0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		[data-scroll-reveal="fade-up"] {
+			animation: hiai-reveal-fade-up auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="scale-in"] {
+			animation: hiai-reveal-scale-in auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="slide-left"] {
+			animation: hiai-reveal-slide-left auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="slide-right"] {
+			animation: hiai-reveal-slide-right auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 82%;
+		}
+		[data-scroll-reveal="clip-reveal"] {
+			animation: hiai-reveal-clip auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 88%;
+		}
+		[data-scroll-reveal="cinematic-zoom"] {
+			animation: hiai-reveal-cinematic auto linear both;
+			animation-timeline: view(block);
+			animation-range: entry 0% entry 90%;
+		}
+
+		[data-carousel-slide-fx="scale"] {
+			animation: hiai-carousel-slide-scale auto linear both;
+			animation-timeline: view(inline);
+		}
+		[data-carousel-slide-fx="depth"] {
+			animation: hiai-carousel-slide-depth auto linear both;
+			animation-timeline: view(inline);
+		}
+
+		[data-parallax-native="true"] {
+			view-timeline: --hiai-parallax block;
+		}
+		[data-parallax-native="true"] [data-parallax-layer] {
+			animation: hiai-parallax-shift auto linear both;
+			animation-timeline: --hiai-parallax;
+			animation-range: entry 0% exit 100%;
+		}
+	}
+}
+
+/* Keep final states visible & calm when data-motion="none" is set explicitly */
+[data-motion="none"] [data-scroll-reveal],
+[data-motion="none"] [data-carousel-slide-fx],
+[data-motion="none"] [data-parallax-layer] {
+	animation: none !important;
+	opacity: 1 !important;
+	transform: none !important;
+	clip-path: none !important;
+}
+[data-motion="none"] .hiai-autoplay-progress {
+	animation: none !important;
+	transform: scaleX(1) !important;
+}
+
+/* Zero-FOUC responsive MobileBottomDock clearance — updates instantly on SSR, mount, resize & dismiss */
+:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="false"]:not([data-hidden="true"])) {
+	--bottom-nav-offset: var(--mobile-dock-height, 68px);
+}
+@media (max-width: 1023px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="lg"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}
+@media (max-width: 767px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="md"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}
+@media (max-width: 639px) {
+	:root:has([data-slot="mobile-bottom-dock"][data-publish-offset="true"][data-mobile-only="sm"]:not([data-hidden="true"])) {
+		--bottom-nav-offset: var(--mobile-dock-height, 68px);
+	}
+}
