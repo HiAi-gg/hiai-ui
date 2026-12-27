@@ -49,7 +49,7 @@ npm install @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 ```json
 {
   "dependencies": {
-    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.9.0"
+    "@hiai-gg/hiai-ui": "github:HiAi-gg/hiai-ui#v1.10.0"
   }
 }
 ```
@@ -147,7 +147,7 @@ Use `<ThemeScope mode="dark" style="chamfer" palette="cobalt-pro">` whenever you
 
 | Subpath | Key Exports / Purpose |
 |---|---|
-| `@hiai-gg/hiai-ui` | Core composites (`SiteHeader`, `SiteFooter`, `SimpleSelect`, `AdminSidebar`, `DataTable`, `DatePicker`, `DateRangePicker`, `EmptyState`, `HeaderNav`) |
+| `@hiai-gg/hiai-ui` | Core composites (`SiteHeader`, `SiteFooter`, `SimpleSelect`, `Pagination`, `AdminSidebar`, `AdminHeader`, `StatusBadge`, `DataTable`, `DatePicker`, `DateRangePicker`, `EmptyState`, `HeaderNav`) |
 | `@hiai-gg/hiai-ui/components/ui/<name>/index` | Deep-path shadcn-svelte / Bits UI primitives (tree-shakeable, SSR-safe) |
 | `@hiai-gg/hiai-ui/theme` | `ThemeProvider`, `ThemeScope`, `ThemeModeToggle`, `ThemeCustomizer`, palettes, contrast & iframe init helpers |
 | `@hiai-gg/hiai-ui/styles/tokens.css` | OKLCH semantic tokens, surface variables, z-index layers, customizable scrollbars |

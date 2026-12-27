@@ -37,6 +37,9 @@ export default defineConfig({
   ],
   resolve: {
     conditions: ["svelte", "browser", "import", "module", "default"],
+    alias: {
+      "$app/state": resolve(root, "src/__tests__/fixtures/app-state.ts"),
+    },
   },
   test: {
     // jsdom environment for @testing-library/svelte + axe-core DOM tests.

@@ -5,6 +5,24 @@ All notable changes to @hiai-gg/hiai-ui will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2026-12-27
+
+### Added
+- **`Pagination` (`@hiai-gg/hiai-ui`, `./admin`, `./content`, `./chrome`):** Accessible page navigation with smart ellipsis windowing, `aria-current="page"`, button callbacks (`onPageChange`) or SSR links (`buildHref`), `totalItems`/`pageSize` calculation, and optional summary text.
+- **`StatusBadge` `label` prop:** Renders translated or human-friendly `label` text while resolving color styles from `status`.
+- **Segment-boundary nav matching (`findActiveNavHref`, `normalizeNavPath`):** Exported from root and `./admin` so `/` matches only `/` and `/crm` never highlights `/crm-forms`.
+- **`AdminSidebar` customization & tree-shaking:** Optional `iconMap`, `poweredByLabel`, `poweredByHref`, and `footer` snippet props.
+
+### Fixed
+- **`AdminSidebar`:** Longest path-segment active matching (`aria-current="page"`), removed `import * as Icons from 'lucide-svelte'` (tree-shakeable named imports only), and removed the hardcoded `"Powered by HiAi-Admin"` footer text.
+- **`AdminHeader`:** Renders the mobile/sidebar toggle button (`[data-slot="sidebar-toggle"]`) when `onToggleSidebar` is passed, and raised breadcrumb separator contrast from `text-muted-foreground/50` to `text-muted-foreground`.
+- **`ThemeToggle`:** No longer calls `applyTheme()` by default (no inline CSS variables overwriting active 4-axis styles/palettes); delegates to `ThemeProvider` context when present or toggles `.dark` / `data-mode` / `color-scheme` standalone.
+- **`Sonner`:** Syncs toast theme dynamically with `ThemeProvider` / `document.documentElement` (`.dark` / `data-mode` via `MutationObserver`) instead of hardcoding `theme="system"`.
+- **Dark `--destructive` contrast (`tokens.css`):** Updated dark `--destructive` to `oklch(0.7 0.17 25)` and `--destructive-foreground` to `oklch(0.18 0.03 25)`.
+
+### Changed
+- **Migration docs:** Clarified in `MIGRATION.md` that `HiAiEditor` is exported solely from `@hiai-gg/hiai-ui/editor` (not package root) to keep SSR and non-editor apps free of TipTap/ProseMirror.
+
 ## [1.9.0] - 2026-12-26
 
 ### Added

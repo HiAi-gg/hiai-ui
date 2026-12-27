@@ -1,6 +1,6 @@
 {
   "name": "HiAi-UI",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "license": "MIT",
   "homepage": "https://hiai.gg/ui",
   "docs": {
@@ -16,7 +16,7 @@
   "packages": {
     "ui": {
       "name": "@hiai-gg/hiai-ui",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "repository": "https://github.com/HiAi-gg/hiai-ui",
       "install": "bun add @hiai-gg/hiai-ui"
     },

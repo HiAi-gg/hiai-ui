@@ -32,6 +32,8 @@
 	import { Sheet, type SheetSide } from '../../mobile/index.js';
 	import { ShareLinks } from '../../chrome/index.js';
 	import { AuthSignInForm } from '../../auth/index.js';
+	import StatusBadge from '../../components/StatusBadge.svelte';
+	import Pagination from '../../components/Pagination.svelte';
 	import * as Combobox from '../../components/ui/combobox/index.js';
 	import * as DropdownMenu from '../../components/ui/dropdown-menu/index.js';
 	import * as Popover from '../../components/ui/popover/index.js';
@@ -81,6 +83,7 @@
 	let activeChips = $state<string[]>(['ui', 'oss']);
 	let sheetOpen = $state(false);
 	let sheetSide = $state<SheetSide>('right');
+	let demoPage = $state(2);
 
 	function toggleChip(id: string) {
 		activeChips = activeChips.includes(id)
@@ -400,10 +403,10 @@
 	<div class="hiai-surface space-y-5 p-5 lg:col-span-2" data-slot="card">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="space-y-0.5">
-				<MetaLabel>Added in v1.9.0</MetaLabel>
-				<h3 class="text-lg font-bold text-foreground">SimpleSelect, Chips, 4-Side Sheet, Meta, ShareLinks &amp; Auth</h3>
+				<MetaLabel>Added in v1.9.0 / v1.10.0</MetaLabel>
+				<h3 class="text-lg font-bold text-foreground">SimpleSelect, Chips, Sheet, StatusBadge, Pagination, ShareLinks &amp; Auth</h3>
 			</div>
-			<ShareLinks title="HiAi-UI v1.9.0" url="https://hiai.gg/ui/" />
+			<ShareLinks title="HiAi-UI v1.10.0" url="https://hiai.gg/ui/" />
 		</div>
 
 		<div class="grid gap-5 lg:grid-cols-3">
@@ -452,12 +455,31 @@
 				<MetaLabel>MetaLabel + MetaRow</MetaLabel>
 				<MetaRow
 					rows={[
-						{ label: 'Package', value: '@hiai-gg/hiai-ui@1.9.0', tone: 'info' },
+						{ label: 'Package', value: '@hiai-gg/hiai-ui@1.10.0', tone: 'info' },
 						{ label: 'Styles', value: '11 surface presets', tone: 'default' },
 						{ label: 'Contrast', value: 'WCAG AA (76 schemes)', tone: 'success' },
 						{ label: 'Legacy Themes', value: 'Removed', tone: 'danger' },
 					]}
 				/>
+				<div class="space-y-2 border-t border-[var(--surface-border)] pt-3">
+					<MetaLabel>StatusBadge (translated label prop)</MetaLabel>
+					<div class="flex flex-wrap gap-1.5">
+						<StatusBadge status="active" label="Live" />
+						<StatusBadge status="past_due" label="Past due" />
+						<StatusBadge status="failed" label="Needs retry" />
+						<StatusBadge status="published" />
+					</div>
+				</div>
+				<div class="space-y-2 border-t border-[var(--surface-border)] pt-3">
+					<MetaLabel>Pagination</MetaLabel>
+					<Pagination
+						bind:page={demoPage}
+						totalPages={10}
+						showSummary={true}
+						class="justify-start"
+						onPageChange={(p) => toast.info(`Page ${p}`)}
+					/>
+				</div>
 			</div>
 
 			<AuthSignInForm

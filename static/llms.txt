@@ -33,7 +33,7 @@ bun add @hiai-gg/hiai-ui @hiai-gg/hiai-sdk
 
 ## Subpath Exports (`@hiai-gg/hiai-ui`)
 
-- `@hiai-gg/hiai-ui` — core components (`SimpleSelect`, `SiteFooter`, `SiteHeader`, `DataTable`) & UI primitives
+- `@hiai-gg/hiai-ui` — core components (`SimpleSelect`, `Pagination`, `StatusBadge`, `AdminSidebar`, `AdminHeader`, `SiteFooter`, `SiteHeader`, `DataTable`) & UI primitives
 - `@hiai-gg/hiai-ui/auth` — backend-agnostic `AuthSignInForm`, `AuthSignUpForm`
 - `@hiai-gg/hiai-ui/sections` — `HeroSection`, `FeatureGrid`, `PricingSection`, `CtaSection`, `StatsSection`, `TestimonialsSection`, `ProblemSolutionSection`
 - `@hiai-gg/hiai-ui/content` — `Chip`, `MetaLabel`, `MetaRow`, `Timeline`, `ArticleGrid`, `CalendarGrid`, `FaqAccordion`, `NewsletterBanner`, `TelemetryBar`

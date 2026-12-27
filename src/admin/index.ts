@@ -8,4 +8,6 @@ export { default as AnsiText } from '../components/AnsiText.svelte';
 export { default as SettingsForm } from '../components/SettingsForm.svelte';
 export { default as DatePicker } from '../components/DatePicker.svelte';
 export { default as ConfirmModal } from '../components/ConfirmModal.svelte';
+export { default as Pagination } from '../components/Pagination.svelte';
+export { findActiveNavHref, normalizeNavPath } from '../lib/nav-active.js';
 export { drawTimeSeriesChart, drawBarChart, drawDonutChart } from '../lib/chart-utils.js';

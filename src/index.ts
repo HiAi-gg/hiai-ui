@@ -77,4 +77,6 @@ export { default as SkeletonText } from './components/ui/skeleton/SkeletonText.s
 export { default as Sonner } from './components/ui/sonner/sonner.svelte';
 export { toast } from './components/ui/sonner/index.js';
 export { default as SimpleSelect, type SimpleSelectOption } from './components/ui/select/SimpleSelect.svelte';
+export { default as Pagination } from './components/Pagination.svelte';
+export { findActiveNavHref, normalizeNavPath } from './lib/nav-active.js';
 

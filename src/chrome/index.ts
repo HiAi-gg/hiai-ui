@@ -44,3 +44,4 @@ export { default as Breadcrumbs, type BreadcrumbItem } from '../components/ui/na
 export { default as GeoBanner, type GeoBannerVariant } from './GeoBanner.svelte';
 export { default as ShareLinks } from './ShareLinks.svelte';
 export { default as AnalyticsGtm } from './AnalyticsGtm.svelte';
+export { default as Pagination } from '../components/Pagination.svelte';

@@ -1,7 +1,8 @@
 <script lang="ts">
 import { page } from '$app/state';
 import type { Snippet } from 'svelte';
-import { LogOut, User } from 'lucide-svelte';
+import { LogOut, Menu, User } from 'lucide-svelte';
+import { cn } from '../lib/utils.js';
 import * as DropdownMenu from './ui/dropdown-menu/index.js';
 
 type Crumb = { label: string; href: string; current: boolean };
@@ -19,6 +20,8 @@ let {
   user,
   roleLabel,
   onToggleSidebar,
+  sidebarToggleLabel = 'Toggle navigation',
+  sidebarToggleClass = '',
   actions,
   breadcrumbs: breadcrumbsProp,
   title,
@@ -28,6 +31,8 @@ let {
   user?: { name?: string; avatarUrl?: string; email?: string; role?: string | null } | null;
   roleLabel?: string;
   onToggleSidebar?: () => void;
+  sidebarToggleLabel?: string;
+  sidebarToggleClass?: string;
   actions?: Snippet;
   breadcrumbs?: Crumb[];
   title?: string;
@@ -61,7 +66,21 @@ const derivedBreadcrumbs: Crumb[] = $derived.by((): Crumb[] => {
 </script>
 
 <header class="flex h-14 items-center justify-between border-b border-border bg-card px-4">
-  <div class="flex items-center gap-4">
+  <div class="flex items-center gap-3">
+    {#if onToggleSidebar}
+      <button
+        type="button"
+        onclick={onToggleSidebar}
+        aria-label={sidebarToggleLabel}
+        data-slot="sidebar-toggle"
+        class={cn(
+          'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          sidebarToggleClass,
+        )}
+      >
+        <Menu class="h-5 w-5" aria-hidden="true" />
+      </button>
+    {/if}
     {#if title}
       <h1 class="text-lg font-semibold">{title}</h1>
     {:else if derivedBreadcrumbs.length > 0}
@@ -69,7 +88,7 @@ const derivedBreadcrumbs: Crumb[] = $derived.by((): Crumb[] => {
         <ol class="flex items-center gap-2 text-sm">
           {#each derivedBreadcrumbs as crumb, i (i)}
             {#if i > 0}
-              <li class="text-muted-foreground/50">/</li>
+              <li class="text-muted-foreground" aria-hidden="true">/</li>
             {/if}
             <li>
               {#if crumb.current}

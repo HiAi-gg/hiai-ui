@@ -14,3 +14,4 @@ export { default as MetaLabel } from './MetaLabel.svelte';
 export { default as MetaRow, type MetaRowItem } from './MetaRow.svelte';
 export { default as Timeline, type TimelineItem } from './Timeline.svelte';
 export { default as ArticleGrid, type ArticleGridItem } from './ArticleGrid.svelte';
+export { default as Pagination } from '../components/Pagination.svelte';
