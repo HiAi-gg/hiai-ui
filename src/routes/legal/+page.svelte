@@ -13,6 +13,7 @@
 <SeoHead
 	title="HiAi-UI Legal Center — Privacy, Terms & Cookies"
 	description="Shared 3-tab legal page template for @hiai-gg/hiai-ui with hash routing (#privacy, #terms, #cookies) and live cookie consent sync."
+	image="https://hiai.gg/ui/icon-512.png"
 	canonical="https://hiai.gg/ui/legal"
 />
 

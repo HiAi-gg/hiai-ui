@@ -22,7 +22,7 @@ description: Build Svelte 5 + Tailwind CSS v4 apps with @hiai-gg/hiai-ui and @hi
 8. **RTL & Top 10 Languages**: Always set `<html lang={code} dir={getLanguageDir(code)}>` using `getLanguageDir` from `@hiai-gg/hiai-ui/flags` or `@hiai-gg/hiai-sdk`.
 9. **Overlays & Dismissal**: Every `BottomSheet`, `MobileDrawer`, `CookieConsentBanner`, `CompareTray`, `FeedbackWindow`, and `AiAssistantWindow` must portal above sticky headers and provide an explicit close (`×`) button + `Escape` dismissal.
 10. **Docs & Endpoints**:
-    - Playground: `https://hiai.gg/ui`
+    - Playground: `https://hiai.gg/ui/`
     - LLM Summary: `https://hiai.gg/ui/llms.txt`
     - JSON Manifest: `https://hiai.gg/ui/hiai-ui-manifest.json`
     - GitHub UI: `https://github.com/HiAi-gg/hiai-ui`

@@ -2,7 +2,7 @@
 
 > Canonical Svelte 5 + Tailwind CSS v4 + Bits UI design system (`@hiai-gg/hiai-ui`) and zero-Svelte TypeScript SDK (`@hiai-gg/hiai-sdk`), MIT licensed.
 
-- Playground: https://hiai.gg/ui
+- Playground: https://hiai.gg/ui/
 - Legal Demo: https://hiai.gg/ui/legal
 - UI Repository: https://github.com/HiAi-gg/hiai-ui
 - SDK Repository: https://github.com/HiAi-gg/hiai-sdk
