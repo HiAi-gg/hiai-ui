@@ -465,7 +465,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 			alternateName: '@hiai-gg/hiai-ui',
 			applicationCategory: 'DeveloperApplication',
 			operatingSystem: 'Web',
-			url: 'https://hiai.gg/ui',
+			url: 'https://hiai.gg/ui/',
 			codeRepository: 'https://github.com/HiAi-gg/hiai-ui',
 			license: 'https://opensource.org/licenses/MIT',
 			description: 'Unified Svelte 5 + Tailwind CSS v4 + Bits UI design system with 11 surface styles, 38 WCAG AA dual-mode palettes (76 schemes), 13 font presets, ThemeScope isolation, Studio/Discover/Hotspot/Directory/Travel kits, carousels, maps, charts, 7 emoji packs (Lark 60), and synced DocsMint.com TipTap editor.',
@@ -578,7 +578,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				thinking: 'Mapped question to 4-axis token contract in src/theme/.',
 				content:
 					'## 4-Axis + Scrollbar Architecture\n\n- **`data-style`**: 11 styles (`hiai`, `glass`, `material`, `minimal`, `brutal`, `editorial`, `cyber`, `pop`, `chamfer`, `clay`, `wire`)\n- **`data-palette`**: **38** WCAG AA palettes (**76** dual-mode schemes)\n- **`data-font`**: **13** presets across 10 world languages\n- **`data-scrollbar`**: `thin` | `default` | `bold` | `accent` | `hidden`',
-				citations: [{ label: 'HiAi-UI Playground', href: 'https://hiai.gg/ui#overview' }],
+				citations: [{ label: 'HiAi-UI Playground', href: 'https://hiai.gg/ui/#overview' }],
 				suggestions: ['What carousels are included?', 'How does editor emoji sync work?'],
 			};
 		}
@@ -588,7 +588,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 				content:
 					'### Synced Emoji Packs inside DocsMint.com Editor\n\nSwitching the active emoji pack updates **both** the toolbar emoji picker and every inline `HiAiEmoji` node inside the document.\n\n- **7 built-in packs** including **Lark Stickers (60 unified SVGs from Lark.Tours)**\n- Markdown export stays clean & portable.',
 				citations: [
-					{ label: 'Editor Workspace', href: 'https://hiai.gg/ui#editor' },
+					{ label: 'Editor Workspace', href: 'https://hiai.gg/ui/#editor' },
 					{ label: 'DocsMint.com', href: 'https://docsmint.com' },
 				],
 				suggestions: ['What carousels are included?', 'How do 4-axis themes work?'],
@@ -598,7 +598,7 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 			thinking: `Prepared response for "${userText}".`,
 			content:
 				`HiAi-UI v1.8 includes:\n\n- **\`@hiai-gg/hiai-ui/studio\` & \`./hotspot\`**: SortableList drag-and-drop, ThemeScope isolation, interactive photo hotspots\n- **\`@hiai-gg/hiai-ui/discover\` / \`./directory\` / \`./travel\`**: modular vertical kits\n- **\`@hiai-gg/hiai-ui/carousel\` & \`./commerce\`**: universal carousels, ProductCard/ServiceCard v2 & details\n- **\`@hiai-gg/hiai-ui/interactions\`**: swipe, rovingTabindex, focusTrap & registerShortcuts`,
-			citations: [{ label: 'Carousels', href: 'https://hiai.gg/ui#carousels' }],
+			citations: [{ label: 'Carousels', href: 'https://hiai.gg/ui/#carousels' }],
 			suggestions: ['How do 4-axis themes work?', 'How does editor emoji sync work?'],
 		};
 	}
@@ -693,7 +693,8 @@ Write cleanly with **bold**, *italic*, \`inline code\`, links like [DocsMint.com
 <SeoHead
 	title="HiAi-UI — Svelte 5 Design System · 11 Styles · 38 Palettes · Studio Kits & DocsMint.com Editor"
 	description="Unified OSS showcase for @hiai-gg/hiai-ui and @hiai-gg/hiai-sdk v1.8.0: 11 surface styles, 38 WCAG AA palettes (76 schemes), 13 font presets, ThemeScope isolation, Studio/Discover/Hotspot/Directory/Travel kits, carousels, maps, charts, and DocsMint.com editor with synced emoji packs."
-	canonical="https://hiai.gg/ui"
+	image="https://hiai.gg/ui/icon-512.png"
+	canonical="https://hiai.gg/ui/"
 	{locale}
 	jsonLd={SEO_JSON_LD}
 />
